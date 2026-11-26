@@ -142,15 +142,25 @@ class AutonomousApplicant:
                 page.goto(apply_url, wait_until="domcontentloaded", timeout=25000)
                 time.sleep(2)
 
-                # Step 2: Check for external ATS redirects (Greenhouse, Lever, Workable, Ashby, etc.)
+                # Step 2: Check for external ATS redirects (Greenhouse, Lever, Workable, Ashby, Personio, etc.)
                 ats_selectors = [
                     'a[href*="greenhouse.io"]',
                     'a[href*="jobs.lever.co"]',
                     'a[href*="workable.com"]',
                     'a[href*="ashbyhq.com"]',
+                    'a[href*="personio.de"]',
+                    'a[href*="personio.com"]',
+                    'a[href*="bamboohr.com"]',
+                    'a[href*="smartrecruiters.com"]',
+                    'a[href*="join.com"]',
+                    'a[href*="recruitee.com"]',
+                    'a[href*="wellfound.com"]',
+                    'a[href*="arc.dev"]',
                     'a[href*="/apply"]',
                     'a:has-text("Apply for this job")',
-                    'a:has-text("Apply Now")'
+                    'a:has-text("Apply Now")',
+                    'a:has-text("Apply Online")',
+                    'a:has-text("Bewerben")'
                 ]
                 for ats_sel in ats_selectors:
                     try:

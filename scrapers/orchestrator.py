@@ -10,6 +10,11 @@ from scrapers.weworkremotely import WeWorkRemotelyScraper
 from scrapers.jobicy import JobicyScraper
 from scrapers.arbeitnow import ArbeitnowScraper
 from scrapers.himalayas import HimalayasScraper
+from scrapers.dailyremote import DailyRemoteScraper
+from scrapers.workingnomads import WorkingNomadsScraper
+from scrapers.nodesk import NoDeskScraper
+from scrapers.berlinstartupjobs import BerlinStartupJobsScraper
+from scrapers.dach_jobs import DachJobsScraper
 from scrapers.autonomous_applicant import AutonomousApplicant
 from ai_engine.gemini_matcher import GeminiJobMatcher
 from ai_engine.doc_tailor import DocumentTailor
@@ -20,9 +25,16 @@ class JobHunterOrchestrator:
     def __init__(self, log_callback: Optional[Callable[[str], None]] = None):
         self.log_callback = log_callback or (lambda msg: print(f"[Hunter] {msg}"))
         self.scrapers = [
+            # Germany & DACH Platforms
             ArbeitnowScraper(),
-            WeWorkRemotelyScraper(),
+            BerlinStartupJobsScraper(),
+            DachJobsScraper(),
+            # Global & Remote-First Boards
+            DailyRemoteScraper(),
             HimalayasScraper(),
+            WeWorkRemotelyScraper(),
+            WorkingNomadsScraper(),
+            NoDeskScraper(),
             RemotiveScraper(),
             RemoteOKScraper(),
             JobicyScraper()

@@ -34,6 +34,11 @@
       "United Kingdom",
       "Europe",
       "Germany",
+      "DACH",
+      "Berlin",
+      "Munich",
+      "Switzerland",
+      "Austria",
       "Netherlands",
       "UAE",
       "Dubai",
@@ -42,7 +47,7 @@
       "Visa Sponsorship",
       "Relocation"
     ],
-    "min_match_score": 75,
+    "min_match_score": 55,
     "job_types": ["Full-time", "Contract", "Remote"]
   },
   "skills": {
