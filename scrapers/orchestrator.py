@@ -107,53 +107,59 @@ class JobHunterOrchestrator:
         for idx, job in enumerate(all_scraped, start=1):
             try:
                 job_id, is_new = save_job(job)
-                if not is_new:
-                    continue
-
-                new_jobs_count += 1
                 job["id"] = job_id
 
-                age_info = f" (Posted {job.get('age_hours', 0)}h ago)" if "age_hours" in job else ""
-                self.log(f"⚡ [{new_jobs_count}] Evaluating with AI Brain: {job['title']} @ {job['company']}{age_info}")
+                from database.db import get_job_by_id
+                existing_row = get_job_by_id(job_id) if not is_new else None
+                if existing_row and existing_row.get("status") == "applied":
+                    continue
 
-                # 3. AI Skill Matching & Scoring Agent
-                match_result = self.matcher.match_job(
-                    job_title=job["title"],
-                    company=job["company"],
-                    job_description=job["description"],
-                    cv_text=master_cv
-                )
+                cv_path = existing_row.get("tailored_cv_path") if existing_row else None
+                cl_path = existing_row.get("tailored_cl_path") if existing_row else None
+                cl_text = existing_row.get("tailored_cover_letter_text") if existing_row else None
+                res_summary = existing_row.get("tailored_resume_summary") if existing_row else None
 
-                score = match_result.get("match_score", 0)
-                reasons = match_result.get("match_reasons", [])
-                gaps = match_result.get("skill_gaps", [])
+                if existing_row and existing_row.get("match_score", 0) > 0:
+                    score = existing_row["match_score"]
+                    reasons = json.loads(existing_row.get("match_reasons", "[]")) if isinstance(existing_row.get("match_reasons"), str) else []
+                    gaps = json.loads(existing_row.get("skill_gaps", "[]")) if isinstance(existing_row.get("skill_gaps"), str) else []
+                else:
+                    new_jobs_count += 1
+                    age_info = f" (Posted {job.get('age_hours', 0)}h ago)" if "age_hours" in job else ""
+                    self.log(f"⚡ [{new_jobs_count}] Evaluating with AI Brain: {job['title']} @ {job['company']}{age_info}")
 
-                cv_path = None
-                cl_path = None
-                cl_text = None
-                res_summary = None
-                is_applied = False
-
-                # 4. Tailoring for High Matches (>= MATCH_THRESHOLD)
-                if score >= settings.MATCH_THRESHOLD:
-                    high_matches_count += 1
-                    self.log(f"🌟 HIGH MATCH ({score}%): {job['title']} @ {job['company']}! Tailoring ATS Package...")
-
-                    tailored_docs = self.tailor.tailor_documents(
+                    # 3. AI Skill Matching & Scoring Agent
+                    match_result = self.matcher.match_job(
                         job_title=job["title"],
                         company=job["company"],
                         job_description=job["description"],
                         cv_text=master_cv
                     )
+                    score = match_result.get("match_score", 0)
+                    reasons = match_result.get("match_reasons", [])
+                    gaps = match_result.get("skill_gaps", [])
 
-                    cl_text = tailored_docs.get("cover_letter")
-                    res_summary = tailored_docs.get("resume_summary")
+                is_applied = False
+                final_app_status = existing_row.get("status") if existing_row else "discovered"
 
-                    cv_path, cl_path = self.pdf_gen.generate_tailored_pdf_package(
-                        company=job["company"],
-                        job_title=job["title"],
-                        tailored_data=tailored_docs
-                    )
+                # 4. Tailoring for High Matches (>= MATCH_THRESHOLD)
+                if score >= settings.MATCH_THRESHOLD:
+                    high_matches_count += 1
+                    if not cv_path:
+                        self.log(f"🌟 HIGH MATCH ({score}%): {job['title']} @ {job['company']}! Tailoring ATS Package...")
+                        tailored_docs = self.tailor.tailor_documents(
+                            job_title=job["title"],
+                            company=job["company"],
+                            job_description=job["description"],
+                            cv_text=master_cv
+                        )
+                        cl_text = tailored_docs.get("cover_letter")
+                        res_summary = tailored_docs.get("resume_summary")
+                        cv_path, cl_path = self.pdf_gen.generate_tailored_pdf_package(
+                            company=job["company"],
+                            job_title=job["title"],
+                            tailored_data=tailored_docs
+                        )
 
                     job["tailored_cv_path"] = cv_path
                     job["tailored_cl_path"] = cl_path
@@ -207,9 +213,33 @@ class JobHunterOrchestrator:
                 for unapp in unapplied_matching:
                     # Only re-try backlog jobs that are STILL < 24h old
                     posted_epoch = unapp.get("posted_epoch")
-                    if not posted_epoch or (time.time() - float(posted_epoch)) / 3600.0 >= settings.MAX_JOB_AGE_HOURS:
+                    if posted_epoch and (time.time() - float(posted_epoch)) / 3600.0 >= settings.MAX_JOB_AGE_HOURS:
                         continue
-                    if unapp.get("status") not in ("applied", "prefilled_ready", "captcha_paused"):
+                    if unapp.get("status") != "applied":
+                        self.log(f"⚡ [Backlog Auto-Apply] Processing qualified matching job: {unapp['title']} @ {unapp['company']} ({unapp['match_score']}%)")
+                        if not unapp.get("tailored_cv_path"):
+                            tailored_docs = self.tailor.tailor_documents(
+                                job_title=unapp["title"],
+                                company=unapp["company"],
+                                job_description=unapp["description"],
+                                cv_text=master_cv
+                            )
+                            cv_path, cl_path = self.pdf_gen.generate_tailored_pdf_package(
+                                company=unapp["company"],
+                                job_title=unapp["title"],
+                                tailored_data=tailored_docs
+                            )
+                            unapp["tailored_cv_path"] = cv_path
+                            unapp["tailored_cl_path"] = cl_path
+                        
+                        apply_res = self.applicant.apply_job(unapp)
+                        if apply_res.get("status") == "applied":
+                            auto_applied_count += 1
+                            mark_job_status(unapp["id"], "applied")
+                        elif apply_res.get("status") in ("prefilled_ready", "email_prepared"):
+                            mark_job_status(unapp["id"], "prefilled_ready")
+                        elif apply_res.get("status") == "captcha_paused":
+                            mark_job_status(unapp["id"], "captcha_paused")
                         self.log(f"⚡ [Backlog Auto-Apply] Processing qualified matching job: {unapp['title']} @ {unapp['company']} ({unapp['match_score']}%)")
                         if not unapp.get("tailored_cv_path"):
                             tailored_docs = self.tailor.tailor_documents(

@@ -103,6 +103,9 @@ def save_job(job: Dict[str, Any]) -> Tuple[int, bool]:
     )
     existing = cursor.fetchone()
     if existing:
+        if job.get("posted_epoch"):
+            cursor.execute("UPDATE jobs SET posted_epoch = ? WHERE id = ?", (job["posted_epoch"], existing["id"]))
+            conn.commit()
         conn.close()
         return existing["id"], False
 

@@ -143,6 +143,16 @@ class AutonomousApplicant:
                 page.goto(apply_url, wait_until="domcontentloaded", timeout=25000)
                 time.sleep(2)
 
+                # Special: For Arbeitnow, if URL doesn't end with /apply, try the direct apply endpoint or button
+                if "arbeitnow." in apply_url and not apply_url.rstrip("/").endswith("/apply"):
+                    direct_apply = apply_url.rstrip("/") + "/apply"
+                    try:
+                        self.log(f"🔗 [Arbeitnow Apply] Checking direct application endpoint: {direct_apply}...")
+                        page.goto(direct_apply, wait_until="domcontentloaded", timeout=20000)
+                        time.sleep(2.5)
+                    except Exception:
+                        pass
+
                 # Step 2: Check for external ATS redirects (Greenhouse, Lever, Workable, Ashby, Personio, etc.)
                 ats_selectors = [
                     'a[href*="greenhouse.io"]',
@@ -159,13 +169,11 @@ class AutonomousApplicant:
                     'a[href*="arc.dev"]',
                     'a.action-apply',
                     'a[href*="/l/"]',
-                    'a#job-cta',
-                    'a#job-cta-alt',
                     'a.btn-apply',
                     'a[href*="/apply"]',
+                    'a:has-text("Apply on company website")',
                     'a:has-text("Apply for this job")',
                     'a:has-text("Apply for this position")',
-                    'a:has-text("Apply on company website")',
                     'a:has-text("Apply Now")',
                     'a:has-text("Apply Online")',
                     'a:has-text("Bewerben")'
@@ -175,35 +183,51 @@ class AutonomousApplicant:
                         ats_link = page.query_selector(ats_sel)
                         if ats_link and ats_link.is_visible():
                             target_href = ats_link.get_attribute("href")
+                            # Ignore login / register walls
+                            if target_href and any(bad in target_href.lower() for bad in ["register", "login", "signin", "account/new", "job-copilot", "blog/"]):
+                                continue
                             if target_href:
                                 full_target = urljoin(page.url, target_href)
                                 if full_target.startswith("http") and full_target != page.url:
                                     self.log(f"🔗 [ATS Redirect] Following external company portal link: {full_target[:65]}...")
                                     page.goto(full_target, wait_until="domcontentloaded", timeout=20000)
-                                    time.sleep(2)
+                                    time.sleep(2.5)
                                     break
                     except Exception:
                         continue
 
-                # Step 3: Anti-Bot / CAPTCHA Check
-                page_html = page.content().lower()
-                captcha_sigs = ["cf-turnstile", "hcaptcha", "recaptcha", "g-recaptcha", "verify you are human", "security check", "datadome"]
-                for sig in captcha_sigs:
-                    if sig in page_html:
-                        self.log(f"⚠️ [Anti-Bot Safe Pause] Security challenge ({sig}) detected on {company} page. Paused safely to protect your candidate account.")
-                        browser.close()
-                        return {"status": "captcha_paused", "message": f"CAPTCHA detected ({sig})"}
+                # Wait briefly for React / Vue SPA forms to mount (e.g. Ashby, Greenhouse, Lever)
+                try:
+                    page.wait_for_selector('input, form', timeout=6000)
+                except Exception:
+                    pass
+
+                # Step 3: Anti-Bot Active Block Check (Only block if real interactive challenge screen is active)
+                page_title = page.title().lower()
+                active_block_titles = ["just a moment...", "security check", "attention required! | cloudflare", "ddos protection"]
+                has_active_cf = False
+                try:
+                    cf_frame = page.query_selector("iframe[src*='challenges.cloudflare.com']")
+                    if cf_frame and cf_frame.is_visible():
+                        has_active_cf = True
+                except Exception:
+                    pass
+
+                if any(bt in page_title for bt in active_block_titles) or has_active_cf:
+                    self.log(f"⚠️ [Anti-Bot Safe Pause] Active security challenge screen detected on {company}. Paused safely.")
+                    browser.close()
+                    return {"status": "captcha_paused", "message": "Active security challenge detected"}
 
                 # Step 4: Populate Candidate Profile Fields
                 filled = []
                 # First Name / Last Name / Full Name
-                self._fill(page, ['#first_name', 'input[name="first_name"]', 'input[id*="first_name" i]', 'input[autocomplete="given-name"]'], first_name, "First Name", filled)
+                self._fill(page, ['#first_name', 'input[name="_systemfield_name"]', 'input[name="first_name"]', 'input[id*="first_name" i]', 'input[autocomplete="given-name"]'], first_name, "First Name", filled)
                 self._fill(page, ['#last_name', 'input[name="last_name"]', 'input[id*="last_name" i]', 'input[autocomplete="family-name"]'], last_name, "Last Name", filled)
-                self._fill(page, ['input[name="name"]', 'input[id="name"]', 'input[placeholder*="full name" i]'], full_name, "Full Name", filled)
+                self._fill(page, ['input[name="_systemfield_name"]', 'input[name="name"]', 'input[id="name"]', 'input[placeholder*="full name" i]', 'input[id*="name" i]'], full_name, "Full Name", filled)
 
                 # Email & Phone
-                self._fill(page, ['#email', 'input[type="email"]', 'input[name="email"]', 'input[id*="email" i]'], email, "Email", filled)
-                self._fill(page, ['#phone', 'input[type="tel"]', 'input[name="phone"]', 'input[id*="phone" i]'], phone, "Phone", filled)
+                self._fill(page, ['#email', 'input[name="_systemfield_email"]', 'input[type="email"]', 'input[name*="email" i]', 'input[id*="email" i]'], email, "Email", filled)
+                self._fill(page, ['#phone', 'input[type="tel"]', 'input[name*="phone" i]', 'input[id*="phone" i]'], phone, "Phone", filled)
 
                 # Location & Country
                 self._fill(page, ['#candidate-location', 'input[name*="location" i]', 'input[placeholder*="city" i]'], location, "Location", filled)
@@ -220,6 +244,7 @@ class AutonomousApplicant:
                 # Step 5: Attach Tailored ATS Resume PDF
                 if cv_path and os.path.exists(cv_path):
                     file_selectors = [
+                        'input[type="file"]#_systemfield_resume',
                         'input[type="file"]#resume',
                         'input[type="file"][name*="resume" i]',
                         'input[type="file"]#attach-resume',
