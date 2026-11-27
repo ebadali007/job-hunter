@@ -103,6 +103,7 @@ class AutonomousApplicant:
         company = job.get("company", "")
         title = job.get("title", "")
 
+        from urllib.parse import urljoin
         from playwright.sync_api import sync_playwright
 
         profile = settings.get_profile()
@@ -156,8 +157,15 @@ class AutonomousApplicant:
                     'a[href*="recruitee.com"]',
                     'a[href*="wellfound.com"]',
                     'a[href*="arc.dev"]',
+                    'a.action-apply',
+                    'a[href*="/l/"]',
+                    'a#job-cta',
+                    'a#job-cta-alt',
+                    'a.btn-apply',
                     'a[href*="/apply"]',
                     'a:has-text("Apply for this job")',
+                    'a:has-text("Apply for this position")',
+                    'a:has-text("Apply on company website")',
                     'a:has-text("Apply Now")',
                     'a:has-text("Apply Online")',
                     'a:has-text("Bewerben")'
@@ -167,11 +175,13 @@ class AutonomousApplicant:
                         ats_link = page.query_selector(ats_sel)
                         if ats_link and ats_link.is_visible():
                             target_href = ats_link.get_attribute("href")
-                            if target_href and target_href.startswith("http") and not target_href.startswith(apply_url):
-                                self.log(f"🔗 [ATS Redirect] Following external company portal link: {target_href[:65]}...")
-                                page.goto(target_href, wait_until="domcontentloaded", timeout=20000)
-                                time.sleep(2)
-                                break
+                            if target_href:
+                                full_target = urljoin(page.url, target_href)
+                                if full_target.startswith("http") and full_target != page.url:
+                                    self.log(f"🔗 [ATS Redirect] Following external company portal link: {full_target[:65]}...")
+                                    page.goto(full_target, wait_until="domcontentloaded", timeout=20000)
+                                    time.sleep(2)
+                                    break
                     except Exception:
                         continue
 
@@ -231,7 +241,14 @@ class AutonomousApplicant:
 
                 self.log(f"📝 [Auto-Apply Web] Form populated with {len(filled)} candidate data fields.")
 
-                # Step 7: Safe Submission Attempt
+                # If fewer than 2 fields populated (e.g. not an ATS form page, or requires login/account),
+                # do NOT attempt blind click submit.
+                if len(filled) < 2:
+                    browser.close()
+                    self.log(f"ℹ️ [Auto-Apply Web] External page requires manual login or navigation for {company}. Saved for 1-click review.")
+                    return {"status": "prefilled_ready", "channel": "web_form", "fields_filled": filled}
+
+                # Step 7: Safe Submission Attempt with Verified Confirmation
                 submit_selectors = [
                     '#submit_app',
                     'button[type="submit"]',
@@ -253,21 +270,35 @@ class AutonomousApplicant:
 
                             self.log(f"🚀 [Auto-Apply Web] Submitting application to {company} ('{btn_text}')...")
                             btn.click()
-                            time.sleep(3.5)
-                            submitted = True
-                            break
+                            time.sleep(4)
+
+                            # Verify Submission Confirmation Signals
+                            current_url = page.url.lower()
+                            post_submit_html = page.content().lower()
+
+                            confirm_signals = [
+                                "thank you for applying", "application received", "application submitted",
+                                "we have received your application", "application has been submitted",
+                                "vielen dank", "erfolgreich beworben", "/thank", "/success", "/confirmation"
+                            ]
+
+                            if any(sig in current_url or sig in post_submit_html for sig in confirm_signals):
+                                submitted = True
+                                break
                     except Exception:
                         continue
 
                 browser.close()
 
                 if submitted:
-                    self.log(f"🎉 [Auto-Apply Success] Application for {title} @ {company} submitted autonomously!")
+                    self.log(f"🎉 [Auto-Apply Success] Application for {title} @ {company} VERIFIED & SUBMITTED!")
                     if job_id:
                         mark_job_status(job_id, "applied")
                     return {"status": "applied", "channel": "web_form", "fields_filled": filled}
                 else:
-                    self.log(f"✅ [Auto-Apply Web] Pre-filled application for {company}. Ready in queue for 1-click submit.")
+                    self.log(f"✅ [Auto-Apply Web] Candidate data populated for {company}. Ready in queue for 1-click submit.")
+                    if job_id:
+                        mark_job_status(job_id, "prefilled_ready")
                     return {"status": "prefilled_ready", "channel": "web_form", "fields_filled": filled}
 
         except Exception as e:

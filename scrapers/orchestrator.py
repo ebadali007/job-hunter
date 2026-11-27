@@ -149,13 +149,22 @@ class JobHunterOrchestrator:
                     self.log(f"📄 Tailored ATS Resume & Cover Letter PDF ready for {job['company']}.")
 
                     # 5. AUTONOMOUS AUTO-APPLY
+                    final_app_status = "tailored"
                     if settings.AUTO_APPLY_ENABLED and score >= settings.AUTO_APPLY_MIN_SCORE:
                         self.log(f"🚀 [Auto-Apply Trigger] Automatically submitting application for {job['company']}...")
                         apply_res = self.applicant.apply_job(job)
-                        if apply_res.get("status") in ("applied", "prefilled_ready"):
+                        res_status = apply_res.get("status")
+                        if res_status == "applied":
                             auto_applied_count += 1
                             is_applied = True
+                            final_app_status = "applied"
                             mark_job_status(job_id, "applied")
+                        elif res_status in ("prefilled_ready", "email_prepared"):
+                            final_app_status = "prefilled_ready"
+                            mark_job_status(job_id, "prefilled_ready")
+                        elif res_status == "captcha_paused":
+                            final_app_status = "captcha_paused"
+                            mark_job_status(job_id, "captcha_paused")
 
                 # Update job in database
                 update_job_match(
@@ -167,7 +176,7 @@ class JobHunterOrchestrator:
                     tailored_cl_path=cl_path,
                     cover_letter_text=cl_text,
                     resume_summary=res_summary,
-                    status="applied" if is_applied else None
+                    status=final_app_status if score >= settings.MATCH_THRESHOLD else None
                 )
 
             except Exception as item_err:
@@ -179,7 +188,7 @@ class JobHunterOrchestrator:
                 from database.db import get_jobs
                 unapplied_matching = get_jobs(min_score=settings.AUTO_APPLY_MIN_SCORE, limit=20)
                 for unapp in unapplied_matching:
-                    if unapp.get("status") != "applied":
+                    if unapp.get("status") not in ("applied", "prefilled_ready", "captcha_paused"):
                         self.log(f"⚡ [Backlog Auto-Apply] Processing qualified matching job: {unapp['title']} @ {unapp['company']} ({unapp['match_score']}%)")
                         if not unapp.get("tailored_cv_path"):
                             tailored_docs = self.tailor.tailor_documents(
@@ -197,9 +206,13 @@ class JobHunterOrchestrator:
                             unapp["tailored_cl_path"] = cl_path
                         
                         apply_res = self.applicant.apply_job(unapp)
-                        if apply_res.get("status") in ("applied", "prefilled_ready"):
+                        if apply_res.get("status") == "applied":
                             auto_applied_count += 1
                             mark_job_status(unapp["id"], "applied")
+                        elif apply_res.get("status") in ("prefilled_ready", "email_prepared"):
+                            mark_job_status(unapp["id"], "prefilled_ready")
+                        elif apply_res.get("status") == "captcha_paused":
+                            mark_job_status(unapp["id"], "captcha_paused")
             except Exception as back_err:
                 self.log(f"⚠️ [Backlog Sweep Notice] {back_err}")
 

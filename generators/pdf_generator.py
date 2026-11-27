@@ -84,21 +84,22 @@ class PDFGenerator:
         # Tailored summary or fallback
         summary = tailored_data.get("resume_summary") or profile.get("summary", "")
 
-        # Prepare experience with tailored bullets injected
+        # Prepare experience with tailored bullets injected (capped for clean 2-page layout)
         experience = list(profile.get("experience", []))
         tailored_bullets = tailored_data.get("tailored_bullets", [])
         if tailored_bullets and len(experience) > 0:
             exp_copy = dict(experience[0])
             original_highlights = exp_copy.get("highlights", [])
             merged_highlights = []
-            for b in tailored_bullets:
+            for b in tailored_bullets[:3]:
                 clean_b = b.strip()
                 if not clean_b.startswith("<strong>") and ":" in clean_b:
                     prefix, rest = clean_b.split(":", 1)
                     clean_b = f"<strong>{prefix}:</strong>{rest}"
                 merged_highlights.append(clean_b)
-            merged_highlights.extend(original_highlights[:4])
-            exp_copy["highlights"] = merged_highlights
+            # Add up to 2 original highlights to keep total at max 5
+            merged_highlights.extend(original_highlights[:2])
+            exp_copy["highlights"] = merged_highlights[:5]
             experience[0] = exp_copy
 
         skills = profile.get("skills", {
@@ -159,7 +160,7 @@ class PDFGenerator:
                 args=['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
             )
             page = browser.new_page()
-            page.set_content(rendered_html, wait_until='networkidle')
+            page.set_content(rendered_html, wait_until='load')
             page.pdf(
                 path=file_path,
                 format='A4',
@@ -218,7 +219,7 @@ class PDFGenerator:
                 args=['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
             )
             page = browser.new_page()
-            page.set_content(rendered_html, wait_until='networkidle')
+            page.set_content(rendered_html, wait_until='load')
             page.pdf(
                 path=file_path,
                 format='A4',

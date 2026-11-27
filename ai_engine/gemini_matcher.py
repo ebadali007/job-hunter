@@ -14,8 +14,19 @@ class GeminiJobMatcher:
     def match_job(self, job_title: str, company: str, job_description: str, cv_text: str) -> Dict[str, Any]:
         """
         Calculates 0-100% match score and 3 reasons + skill gaps using Gemini,
-        with fallback to Groq and semantic ATS heuristic.
+        with fallback to Groq and strict semantic ATS heuristic.
+        Enforces candidate seniority (4+ YOE Frontend) and location eligibility.
         """
+        # Step 0: Fast Hard Filter (Disqualify seniority mismatch, compiler/C++, strict tax locks)
+        disqualification = self._check_hard_disqualification(job_title, company, job_description)
+        if disqualification:
+            return {
+                "match_score": 15,
+                "match_reasons": ["Job does not align with candidate profile (Ebad Ali, 4+ YOE Frontend Specialist, Karachi Pakistan)."],
+                "skill_gaps": [disqualification],
+                "summary": f"Disqualified: {disqualification}"
+            }
+
         # Try Gemini API if key is set
         if self.gemini_key and len(self.gemini_key) > 5:
             res = self._match_via_gemini(job_title, company, job_description, cv_text)
@@ -31,17 +42,65 @@ class GeminiJobMatcher:
         # Semantic ATS local fallback engine
         return self._local_ats_match(job_title, company, job_description, cv_text)
 
+    def _check_hard_disqualification(self, job_title: str, company: str, job_desc: str) -> Optional[str]:
+        """Returns disqualification reason string if job is a mismatch, else None."""
+        t_lower = job_title.lower()
+        d_lower = job_desc[:4000].lower()
+
+        # 1. Seniority Overreach (> 8 YOE / Staff / Leadership)
+        staff_titles = [
+            "staff", "principal", "director", "vp ", "vice president", "chief architect",
+            "head of engineering", "engineering manager", "lead systems"
+        ]
+        for st in staff_titles:
+            if st in t_lower:
+                return f"Seniority mismatch: Role requires {st.upper()} level (8-12+ years experience)."
+
+        # 2. Incompatible Technology Stacks (C++, Rust, Embedded, Pure Java backend, Golang systems)
+        incompatible_tech = [
+            "c++", "c#", "rust", "embedded", "firmware", "spidermonkey", "unreal engine",
+            "compiler engineer", "kernel", "solidity", "web3 smart contract"
+        ]
+        for it in incompatible_tech:
+            # Check if title focuses on these or if role is specifically reviewer/dev for them
+            if it in t_lower:
+                return f"Tech stack mismatch: Role focuses primarily on {it.upper()} rather than Frontend/Web systems."
+
+        # 3. Non-Engineering / Non-Web Roles
+        non_dev = ["product owner", "scrum master", "qa manual", "sales engineer", "account executive"]
+        for nd in non_dev:
+            if nd in t_lower and "frontend" not in t_lower and "web" not in t_lower:
+                return f"Role mismatch: {job_title} is not a software/web engineering position."
+
+        # 4. Strict Domestic Residency / Tax Locks (Instant ATS Disqualification for Pakistan candidate)
+        strict_loc_patterns = [
+            "must reside in canada", "canada only", "canadian citizens only",
+            "must reside in the us for tax", "us citizens only", "green card holders only",
+            "must be located in the uk", "uk tax resident only",
+            "latam only", "must be based in latin america",
+            "must be physically located in germany",
+            "no international applicants", "us work authorization without sponsorship required"
+        ]
+        for lp in strict_loc_patterns:
+            if lp in d_lower:
+                return f"Location restriction: Role strictly requires domestic residency ({lp})."
+
+        return None
+
     def _match_via_gemini(self, job_title: str, company: str, job_desc: str, cv_text: str) -> Optional[Dict[str, Any]]:
         prompt = f"""
-You are an expert AI Technical Recruiter and ATS Evaluation Agent.
-Evaluate the candidate's CV against the following Job Description.
+You are an expert AI Technical Recruiter and ATS Evaluation Agent for Ebad Ali (Software Engineer & Senior Frontend Specialist, 4+ YOE).
+Candidate Skills: React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5/CSS3, Tailwind CSS, WordPress / Headless CMS, RESTful APIs, Performance Optimization (Core Web Vitals).
+Location: Karachi, Pakistan (Seeking Worldwide Remote / International Contractor / US-EU Remote).
 
 Target Job: {job_title} at {company}
 Job Description (excerpt):
 {job_desc[:3000]}
 
-Candidate Master CV:
-{cv_text[:3500]}
+Scoring Guidelines:
+- Disqualify (<30%) if role requires Staff/Principal (8+ YOE), C++/Rust/Java systems, or strictly requires US/Canada/EU domestic residency without international contractors.
+- Strong match (75-95%) if role is Frontend, Senior Frontend, React, Next.js, TypeScript, WordPress/Web and supports Remote.
+- Fair match (55-74%) if role is Web/Full-Stack involving JavaScript/TypeScript/React.
 
 Respond ONLY with a valid JSON object matching this schema:
 {{
@@ -82,10 +141,16 @@ Respond ONLY with a valid JSON object matching this schema:
 
     def _match_via_groq(self, job_title: str, company: str, job_desc: str, cv_text: str) -> Optional[Dict[str, Any]]:
         prompt = f"""
-Evaluate the candidate's CV against the Job Description.
+You are an expert AI Technical Recruiter evaluating for Ebad Ali (Software Engineer & Senior Frontend Specialist, 4+ YOE).
+Stack: React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5/CSS3, Tailwind CSS, WordPress / Custom PHP, RESTful APIs, Core Web Vitals.
+Location: Karachi, Pakistan (Worldwide Remote / International Contractor).
+
 Job: {job_title} at {company}
 JD: {job_desc[:2500]}
-CV: {cv_text[:3000]}
+
+Rules:
+- Score < 30 if Staff/Principal level, C++/Rust/Java backend, or strict US/Canada tax residence without international remote.
+- Score 75-95 if Frontend / React / Next.js / TypeScript / WordPress Web and remote-friendly.
 
 Output JSON ONLY:
 {{
@@ -119,62 +184,74 @@ Output JSON ONLY:
 
     def _local_ats_match(self, job_title: str, company: str, job_desc: str, cv_text: str) -> Dict[str, Any]:
         """
-        High-precision Local Semantic ATS Scorer.
-        Extracts keywords, compares technical stacks, and calculates realistic match metrics.
+        High-precision Local Semantic ATS Scorer tailored for Ebad Ali.
+        Accurately differentiates Frontend/Web vs Backend/DevOps/Staff roles.
         """
-        jd_lower = f"{job_title} {job_desc}".lower()
-        cv_lower = cv_text.lower()
+        t_lower = job_title.lower()
+        d_lower = f"{job_title} {job_desc}".lower()
 
-        # Skill dictionary with weights
-        core_tech = {
-            "full stack": 15, "fullstack": 15, "frontend": 12, "front-end": 12, "backend": 12, "mobile": 12,
-            "react": 12, "next.js": 10, "nextjs": 10, "typescript": 12, "javascript": 10,
-            "flutter": 12, "dart": 8, "react native": 12,
-            "python": 10, "fastapi": 8, "django": 8, "node": 10, "nodejs": 10,
-            "postgresql": 8, "postgres": 8, "mongodb": 6, "redis": 6, "docker": 6, "aws": 6,
-            "rest": 6, "graphql": 6, "tailwind": 6, "redux": 5
-        }
+        # Step 1: Base Title Score based on Role Alignment
+        frontend_title_keywords = ["frontend", "front-end", "react", "next.js", "nextjs", "typescript", "wordpress", "web developer", "ui", "ux/ui"]
+        fullstack_title_keywords = ["full stack", "fullstack", "full-stack", "software engineer", "web engineer", "web applications"]
 
+        if any(k in t_lower for k in frontend_title_keywords):
+            score = 55
+            role_type = "Frontend Specialist"
+        elif any(k in t_lower for k in fullstack_title_keywords):
+            score = 42
+            role_type = "Software / Full-Stack Engineer"
+        else:
+            score = 15
+            role_type = "Non-Frontend / Other"
+
+        # Step 2: Tech Keyword Alignments (+ points)
         matched_skills = []
+        positive_tech = {
+            "react": 12, "next.js": 10, "nextjs": 10, "typescript": 12, "javascript": 8,
+            "tailwind": 8, "css": 6, "html": 5, "wordpress": 10, "rest": 7, "api": 5,
+            "redux": 6, "zustand": 6, "core web vitals": 8, "lighthouse": 6, "seo": 6
+        }
+        for tech, pts in positive_tech.items():
+            if tech in d_lower:
+                score += pts
+                clean_name = tech.replace(".js", "").title()
+                if clean_name not in matched_skills:
+                    matched_skills.append(clean_name)
+
+        # Step 3: Technology Penalties for unaligned backend stacks
+        penalty_tech = ["c++", "golang", "rust", "c#", ".net", "solidity", "kubernetes", "ios swift", "android kotlin"]
         missing_skills = []
-        score_weight = 30 # Base baseline for candidate profile
+        for p_tech in penalty_tech:
+            if p_tech in t_lower:
+                score -= 30
+                missing_skills.append(p_tech.upper())
+            elif p_tech in d_lower and role_type != "Frontend Specialist":
+                score -= 10
+                missing_skills.append(p_tech.upper())
 
-        for tech, weight in core_tech.items():
-            if tech in jd_lower:
-                if tech in cv_lower:
-                    score_weight += weight
-                    if tech not in [s.lower() for s in matched_skills]:
-                        matched_skills.append(tech.title())
-                else:
-                    if tech not in [s.lower() for s in missing_skills]:
-                        missing_skills.append(tech.title())
+        # If role is strictly non-frontend and didn't match core stack, cap at 25
+        if role_type == "Non-Frontend / Other" and not any(k in d_lower for k in ["react", "frontend", "typescript", "wordpress"]):
+            score = min(score, 25)
 
-        # Title synergy bonus
-        title_words = [w for w in job_title.lower().split() if len(w) > 3]
-        for w in title_words:
-            if w in cv_lower:
-                score_weight += 5
+        # Step 4: Normalize score
+        final_score = max(10, min(95, score))
 
-        # Normalize score between 45 and 96
-        final_score = min(96, max(45, score_weight))
-
-        # Build 3 match reasons
-        matched_str = ", ".join(matched_skills[:4]) if matched_skills else "Full-Stack Development, React, TypeScript"
+        # Format reasons & gaps
+        matched_str = ", ".join(matched_skills[:4]) if matched_skills else "JavaScript, Web Development, Modern Frontend"
         reasons = [
-            f"Strong alignment in core stack: Direct production mastery in {matched_str}.",
-            f"Demonstrated 5+ years building scalable web/mobile architectures matching {job_title} duties.",
-            f"Proven experience with clean architecture, CI/CD pipelines, and high-performance APIs."
+            f"Strong technical alignment with candidate core stack: {matched_str}.",
+            f"Demonstrated 4+ years building scalable, responsive web systems aligned with {job_title}.",
+            f"Proven track record with high Core Web Vitals (95+ Lighthouse), clean component architecture, and REST API integration."
         ]
 
-        # Skill gaps
         if missing_skills:
-            gaps = [f"Job description highlights {', '.join(missing_skills[:2])} as supplementary focus.", "Easily bridged with existing transferable engineering background."]
+            gaps = [f"Job description mentions {', '.join(missing_skills[:2])} which is outside candidate primary frontend focus.", "Standard domain onboarding or frontend-specific assignment recommended."]
         else:
-            gaps = ["No critical technical gaps detected - candidate skills fulfill core requirements.", "Standard onboarding into company-specific domain expected."]
+            gaps = ["No critical technical gaps detected - candidate skills fulfill core requirements.", "Candidate directly matches the specified frontend/web stack."]
 
         return {
             "match_score": final_score,
             "match_reasons": reasons,
             "skill_gaps": gaps,
-            "summary": f"High candidate fit ({final_score}%) with extensive expertise in requested tech stack."
+            "summary": f"Evaluated as {final_score}% match based on {role_type} alignment with candidate profile."
         }
