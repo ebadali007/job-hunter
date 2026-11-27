@@ -82,6 +82,12 @@ def init_db():
     );
     """)
 
+    # Migration: real post timestamp used by the strict < 24h freshness rule
+    cursor.execute("PRAGMA table_info(jobs)")
+    cols = [r[1] for r in cursor.fetchall()]
+    if "posted_epoch" not in cols:
+        cursor.execute("ALTER TABLE jobs ADD COLUMN posted_epoch REAL")
+
     conn.commit()
     conn.close()
 
@@ -104,8 +110,8 @@ def save_job(job: Dict[str, Any]) -> Tuple[int, bool]:
         cursor.execute("""
             INSERT INTO jobs (
                 source, external_id, title, company, location, is_remote, salary,
-                apply_url, description, tags, posted_at, match_score, status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                apply_url, description, tags, posted_at, match_score, status, posted_epoch
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             job.get("source", "unknown"),
             str(job.get("external_id", "")),
@@ -119,7 +125,8 @@ def save_job(job: Dict[str, Any]) -> Tuple[int, bool]:
             job.get("tags", ""),
             job.get("posted_at", ""),
             int(job.get("match_score", 0)),
-            job.get("status", "discovered")
+            job.get("status", "discovered"),
+            job.get("posted_epoch")
         ))
         conn.commit()
         job_id = cursor.lastrowid

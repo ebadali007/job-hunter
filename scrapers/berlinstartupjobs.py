@@ -1,76 +1,73 @@
+import requests
+from bs4 import BeautifulSoup
 from typing import List, Dict, Any
-from scrapers.base_scraper import BaseScraper
+from scrapers.base_scraper import BaseScraper, USER_AGENTS
 from config.settings import settings
+
 
 class BerlinStartupJobsScraper(BaseScraper):
     """
     Scraper for Berlin Startup Jobs (berlinstartupjobs.com).
-    Focuses on Germany & DACH Startup tech ecosystems.
-    Uses headless Playwright Chromium to bypass Cloudflare gracefully.
+    Uses the official engineering RSS feed, which carries a real <pubDate>
+    for every job, so the strict < 24h freshness filter can be verified.
     """
     def __init__(self):
         super().__init__(name="berlinstartupjobs")
-        self.url = "https://berlinstartupjobs.com/engineering/"
+        self.feed_url = "https://berlinstartupjobs.com/engineering/feed/"
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
-
         try:
-            from playwright.sync_api import sync_playwright
-            with sync_playwright() as p:
-                browser = p.chromium.launch(
-                    headless=True,
-                    args=['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
-                )
-                page = browser.new_page(
-                    user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-                )
+            resp = requests.get(self.feed_url, headers={"User-Agent": USER_AGENTS[0]}, timeout=15)
+            if resp.status_code != 200:
+                print(f"[BerlinStartupJobsScraper] Feed HTTP {resp.status_code}")
+                return results
 
-                page.goto(self.url, wait_until="domcontentloaded", timeout=20000)
-                cards = page.query_selector_all("li.bjs-jlid")
-
-                for card in cards:
-                    try:
-                        title_el = card.query_selector("h4.bjs-jlid__h a")
-                        comp_el = card.query_selector("a.bjs-jlid__b")
-                        desc_el = card.query_selector("div.bjs-jlid__description")
-
-                        if not title_el:
-                            continue
-
-                        title = title_el.inner_text().strip()
-                        apply_url = title_el.get_attribute("href")
-                        company = comp_el.inner_text().strip() if comp_el else "Berlin Startup"
-                        raw_desc = desc_el.inner_text().strip() if desc_el else f"{title} at {company}"
-
-                        if not apply_url:
-                            continue
-
-                        # Role match
-                        if not self.is_role_match(title, raw_desc, "germany, berlin, tech", target_roles):
-                            continue
-
-                        location = "Berlin, Germany (Remote / Hybrid)"
-                        ext_id = f"bsj_{apply_url.strip('/').split('/')[-1]}"
-
-                        results.append({
-                            "source": self.name,
-                            "external_id": ext_id,
-                            "title": title,
-                            "company": company,
-                            "location": location,
-                            "is_remote": True,
-                            "salary": "Competitive / Disclosed in JD",
-                            "apply_url": apply_url,
-                            "description": raw_desc,
-                            "tags": "germany, berlin, startups, frontend",
-                            "posted_at": "Recent",
-                            "age_hours": 12.0
-                        })
-                    except Exception:
+            soup = BeautifulSoup(resp.content, "xml")
+            for item in soup.find_all("item"):
+                try:
+                    raw_title = (item.title.get_text() if item.title else "").strip()
+                    apply_url = (item.link.get_text() if item.link else "").strip()
+                    pub_date = (item.pubDate.get_text() if item.pubDate else "").strip()
+                    if not raw_title or not apply_url:
                         continue
 
-                browser.close()
+                    # Strict freshness: real pubDate must be < MAX_JOB_AGE_HOURS
+                    is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                    if not is_fresh:
+                        continue
+
+                    # Titles are usually "Job Title // Company"
+                    if "//" in raw_title:
+                        title, company = [s.strip() for s in raw_title.split("//", 1)]
+                    else:
+                        title, company = raw_title, "Berlin Startup"
+
+                    desc_html = ""
+                    content_tag = item.find("encoded") or item.description
+                    if content_tag:
+                        desc_html = content_tag.get_text()
+                    description = self.clean_html(desc_html) or f"{title} at {company}"
+
+                    if not self.is_role_match(title, description, "germany, berlin, tech", target_roles):
+                        continue
+
+                    results.append({
+                        "source": self.name,
+                        "external_id": f"bsj_{apply_url.strip('/').split('/')[-1]}",
+                        "title": title,
+                        "company": company,
+                        "location": "Berlin, Germany (Remote / Hybrid)",
+                        "is_remote": True,
+                        "salary": "Competitive / Disclosed in JD",
+                        "apply_url": apply_url,
+                        "description": description,
+                        "tags": "germany, berlin, startups",
+                        "posted_at": pub_date,
+                        "age_hours": age_hours
+                    })
+                except Exception:
+                    continue
         except Exception as e:
             print(f"[BerlinStartupJobsScraper] Notice: {e}")
 

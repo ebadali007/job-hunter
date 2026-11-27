@@ -99,53 +99,57 @@ class BaseScraper(ABC):
         Calculates job age and verifies if job was posted within max_hours (strictly under 24 hours).
         Returns (is_under_max_hours, age_hours).
         """
-        if date_val is None or date_val == "":
-            # If no date metadata is provided, treat as fresh (0.0 hours)
-            return True, 0.0
+        # STRICT FRESHNESS: a job without a verifiable post date is REJECTED
+        # (we never assume an unknown-age job is fresh).
+        UNKNOWN = (False, 9999.0)
+        if date_val is None or str(date_val).strip() == "":
+            return UNKNOWN
 
         now_utc = datetime.now(timezone.utc)
 
-        # Handle numeric timestamps (epoch seconds or ms)
-        if isinstance(date_val, (int, float)):
+        # Numeric timestamps (epoch seconds / ms), also when passed as digit strings
+        if isinstance(date_val, (int, float)) or re.fullmatch(r"\d{9,13}(\.\d+)?", str(date_val).strip()):
             try:
                 epoch = float(date_val)
                 if epoch > 1e11:  # milliseconds
                     epoch = epoch / 1000.0
                 dt = datetime.fromtimestamp(epoch, tz=timezone.utc)
-                age_hours = (now_utc - dt).total_seconds() / 3600.0
-                return (age_hours <= max_hours, round(age_hours, 1))
+                age_hours = max(0.0, (now_utc - dt).total_seconds() / 3600.0)
+                return (age_hours < max_hours, round(age_hours, 1))
             except Exception:
-                return True, 0.0
+                return UNKNOWN
 
         date_str = str(date_val).strip()
         lower_str = date_str.lower()
 
-        # Handle relative date strings
+        # Relative date strings ("3 hours ago", "2 days ago", "vor 5 Stunden")
         try:
-            if "just now" in lower_str or "moments ago" in lower_str:
+            if any(k in lower_str for k in ("just now", "moments ago", "just posted", "gerade eben", "new")) and len(lower_str) < 25:
                 return True, 0.1
 
-            # Match "X hours ago", "X mins ago"
-            hr_match = re.search(r'(\d+)\s*(?:hour|hr|h)', lower_str)
-            if hr_match:
-                hours = float(hr_match.group(1))
-                return (hours <= max_hours, round(hours, 1))
+            # Anything measured in weeks / months / years is definitely too old
+            if re.search(r"\b\d+\s*(?:w|wk|wks|week|weeks|mo|mos|month|months|y|yr|yrs|year|years|wochen?|monat(?:en)?|jahr(?:en)?)\b", lower_str):
+                return False, 9999.0
 
-            min_match = re.search(r'(\d+)\s*(?:min|minute|m)', lower_str)
+            min_match = re.search(r"\b(\d+)\s*(?:m|min|mins|minute|minutes|minuten)\b", lower_str)
             if min_match:
                 hours = float(min_match.group(1)) / 60.0
-                return (hours <= max_hours, round(hours, 1))
+                return (hours < max_hours, round(hours, 1))
 
-            day_match = re.search(r'(\d+)\s*(?:day|d)', lower_str)
+            hr_match = re.search(r"\b(\d+)\s*(?:h|hr|hrs|hour|hours|stunde|stunden)\b", lower_str)
+            if hr_match:
+                hours = float(hr_match.group(1))
+                return (hours < max_hours, round(hours, 1))
+
+            day_match = re.search(r"\b(\d+)\s*(?:d|day|days|tag|tagen|tage)\b", lower_str)
             if day_match:
-                days = float(day_match.group(1))
-                hours = days * 24.0
-                return (hours <= max_hours, round(hours, 1))
+                hours = float(day_match.group(1)) * 24.0
+                return (hours < max_hours, round(hours, 1))
 
-            if "today" in lower_str:
-                return True, 4.0
-            if "yesterday" in lower_str:
-                return False, 26.0
+            if "today" in lower_str or "heute" in lower_str:
+                return True, 6.0
+            if "yesterday" in lower_str or "gestern" in lower_str:
+                return False, 30.0
 
             # Parse standard ISO / RFC formats with dateutil
             if date_parser:
@@ -162,7 +166,7 @@ class BaseScraper(ABC):
             age_seconds = max(0.0, age_seconds)
             age_hours = age_seconds / 3600.0
 
-            return (age_hours <= max_hours, round(age_hours, 1))
-        except Exception as e:
-            # Fallback: if unparseable, don't drop blindly if not clearly old
-            return True, 0.0
+            return (age_hours < max_hours, round(age_hours, 1))
+        except Exception:
+            # STRICT: unparseable date => cannot prove it's fresh => reject
+            return UNKNOWN

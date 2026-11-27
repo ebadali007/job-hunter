@@ -28,7 +28,8 @@ class JobHunterOrchestrator:
             # Germany & DACH Platforms
             ArbeitnowScraper(),
             BerlinStartupJobsScraper(),
-            DachJobsScraper(),
+            # DachJobsScraper() disabled: englishjobs.de exposes no post date,
+            # so the strict < 24h rule cannot be verified for its jobs.
             # Global & Remote-First Boards
             DailyRemoteScraper(),
             HimalayasScraper(),
@@ -86,6 +87,22 @@ class JobHunterOrchestrator:
         high_matches_count = 0
         auto_applied_count = 0
         high_match_jobs_list: List[Dict[str, Any]] = []
+
+        # STRICT 24h GATE: drop anything without a verified age or older than the limit
+        max_age = settings.MAX_JOB_AGE_HOURS
+        fresh_jobs: List[Dict[str, Any]] = []
+        for job in all_scraped:
+            age = job.get("age_hours")
+            try:
+                age = float(age)
+            except (TypeError, ValueError):
+                age = None
+            if age is None or age >= max_age:
+                continue
+            job["posted_epoch"] = time.time() - age * 3600.0
+            fresh_jobs.append(job)
+        self.log(f"🕒 [Freshness Gate] {len(fresh_jobs)}/{len(all_scraped)} jobs verified posted < {max_age}h ago. Rest dropped.")
+        all_scraped = fresh_jobs
 
         for idx, job in enumerate(all_scraped, start=1):
             try:
@@ -188,6 +205,10 @@ class JobHunterOrchestrator:
                 from database.db import get_jobs
                 unapplied_matching = get_jobs(min_score=settings.AUTO_APPLY_MIN_SCORE, limit=20)
                 for unapp in unapplied_matching:
+                    # Only re-try backlog jobs that are STILL < 24h old
+                    posted_epoch = unapp.get("posted_epoch")
+                    if not posted_epoch or (time.time() - float(posted_epoch)) / 3600.0 >= settings.MAX_JOB_AGE_HOURS:
+                        continue
                     if unapp.get("status") not in ("applied", "prefilled_ready", "captcha_paused"):
                         self.log(f"⚡ [Backlog Auto-Apply] Processing qualified matching job: {unapp['title']} @ {unapp['company']} ({unapp['match_score']}%)")
                         if not unapp.get("tailored_cv_path"):
