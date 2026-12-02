@@ -1,0 +1,61 @@
+import requests
+from bs4 import BeautifulSoup
+from typing import List, Dict, Any
+from scrapers.base_scraper import BaseScraper, USER_AGENTS
+from config.settings import settings
+
+
+class WordPressJobsScraper(BaseScraper):
+    """
+    100% FREE Official WordPress Job Board (jobs.wordpress.net/feed/).
+    Zero paywall, direct apply instructions, ideal for WordPress / PHP / WooCommerce / Frontend roles.
+    """
+
+    def __init__(self):
+        super().__init__(name="wordpress_jobs")
+        self.feed_url = "https://jobs.wordpress.net/feed/"
+
+    def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
+        results: List[Dict[str, Any]] = []
+        try:
+            resp = requests.get(self.feed_url, headers={"User-Agent": USER_AGENTS[0]}, timeout=12)
+            if resp.status_code != 200:
+                return results
+
+            soup = BeautifulSoup(resp.content, "xml")
+            for item in soup.find_all("item"):
+                title = (item.title.get_text() if item.title else "").strip()
+                apply_url = (item.link.get_text() if item.link else "").strip()
+                pub_date = (item.pubDate.get_text() if item.pubDate else "").strip()
+                raw_desc = item.description.get_text() if item.description else ""
+                clean_desc = self.clean_html(raw_desc)
+
+                if not title or not apply_url:
+                    continue
+
+                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not is_fresh:
+                    continue
+
+                if not self.is_role_match(title, clean_desc, "wordpress, php, frontend, web", target_roles):
+                    continue
+
+                ext_id = f"wpj_{apply_url.strip('/').split('/')[-1]}"
+                results.append({
+                    "source": self.name,
+                    "external_id": ext_id,
+                    "title": title,
+                    "company": "WordPress Employer",
+                    "location": "Worldwide Remote",
+                    "is_remote": True,
+                    "salary": "Disclosed in JD",
+                    "apply_url": apply_url,
+                    "description": clean_desc or title,
+                    "tags": "wordpress, php, web, free-apply",
+                    "posted_at": pub_date,
+                    "age_hours": age_hours,
+                })
+        except Exception as e:
+            print(f"[WordPressJobsScraper] Notice: {e}")
+
+        return results

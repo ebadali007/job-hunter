@@ -6,14 +6,14 @@ from database.db import save_job, update_job_match, log_hunting_run, mark_job_st
 from database.sent_history import SentHistory, _normalize_text, _normalize_url
 from scrapers.remotive import RemotiveScraper
 from scrapers.remoteok import RemoteOKScraper
-from scrapers.weworkremotely import WeWorkRemotelyScraper
 from scrapers.jobicy import JobicyScraper
 from scrapers.arbeitnow import ArbeitnowScraper
 from scrapers.himalayas import HimalayasScraper
-from scrapers.dailyremote import DailyRemoteScraper
 from scrapers.workingnomads import WorkingNomadsScraper
-from scrapers.nodesk import NoDeskScraper
 from scrapers.berlinstartupjobs import BerlinStartupJobsScraper
+from scrapers.greenhouse_direct import GreenhouseDirectScraper
+from scrapers.ashby_direct import AshbyDirectScraper
+from scrapers.wordpress_jobs import WordPressJobsScraper
 from ai_engine.gemini_matcher import GeminiJobMatcher
 from ai_engine.doc_tailor import DocumentTailor
 from generators.pdf_generator import PDFGenerator
@@ -23,19 +23,20 @@ from email_engine.smtp_digest import EmailDigestSender
 class JobHunterOrchestrator:
     def __init__(self, log_callback: Optional[Callable[[str], None]] = None):
         self.log_callback = log_callback or (lambda msg: print(f"[Hunter] {msg}"))
+        # 100% FREE-TO-APPLY sources ONLY (Paywalled boards removed: WeWorkRemotely, DailyRemote, NoDesk)
         self.scrapers = [
-            # Germany & DACH Platforms
+            # Direct Company ATS Portals (100% Free, Zero Middleman)
+            GreenhouseDirectScraper(),
+            AshbyDirectScraper(),
+            # Free Remote & Europe/DACH Boards
             ArbeitnowScraper(),
-            BerlinStartupJobsScraper(),
-            # Global & Remote-First Boards
-            DailyRemoteScraper(),
             HimalayasScraper(),
-            WeWorkRemotelyScraper(),
-            WorkingNomadsScraper(),
-            NoDeskScraper(),
             RemotiveScraper(),
             RemoteOKScraper(),
             JobicyScraper(),
+            WorkingNomadsScraper(),
+            BerlinStartupJobsScraper(),
+            WordPressJobsScraper(),
         ]
         self.matcher = GeminiJobMatcher()
         self.tailor = DocumentTailor()

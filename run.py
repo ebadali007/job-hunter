@@ -18,7 +18,7 @@ def print_banner():
   • Target Roles:  {', '.join(settings.target_roles[:3])}
   • Modalities:    Worldwide Remote + US/UK/EU/UAE/AU Relocation
   • AI Brain:      Google Gemini Free Tier / Groq Free API
-  • Job Feeds:     RemoteOK, Remotive, WeWorkRemotely, Jobicy
+  • Job Feeds:     Greenhouse Direct, Ashby Direct, Arbeitnow, Himalayas, Remotive, RemoteOK, Jobicy, WordPress Jobs (100% Free)
   • Dashboard:     http://{settings.HOST}:{settings.PORT}
 ========================================================================
 """
