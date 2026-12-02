@@ -28,7 +28,8 @@ class PDFGenerator:
         self,
         company: str,
         job_title: str,
-        tailored_data: Dict[str, Any]
+        tailored_data: Dict[str, Any],
+        index_prefix: str = ""
     ) -> Tuple[str, str]:
         """
         Generates bespoke Resume PDF using user's modern Ebad Ali layout
@@ -37,9 +38,10 @@ class PDFGenerator:
         """
         comp_slug = sanitize_filename(company)
         title_slug = sanitize_filename(job_title)
+        prefix = f"{index_prefix}_" if index_prefix else ""
 
-        cv_filename = f"{comp_slug}_{title_slug}_CV.pdf"
-        cl_filename = f"{comp_slug}_{title_slug}_CoverLetter.pdf"
+        cv_filename = f"{prefix}{comp_slug}_{title_slug}_CV.pdf"
+        cl_filename = f"{prefix}{comp_slug}_{title_slug}_CoverLetter.pdf"
 
         cv_path = str(self.output_dir / cv_filename)
         cl_path = str(self.output_dir / cl_filename)

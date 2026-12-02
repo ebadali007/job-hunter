@@ -59,9 +59,13 @@ class DailyRemoteScraper(BaseScraper):
                     clean_desc = self.clean_html(art.get_text(separator=" "))
                     location = "Worldwide Remote"
 
-                    # Parse date if available
-                    date_span = art.find(lambda tag: tag.name in ('span', 'div') and any(w in tag.text.lower() for w in ['ago', 'today', 'yesterday', 'min', 'hour']))
-                    date_str = date_span.get_text().strip() if date_span else ""
+                    # Parse date cleanly from short leaf span (not entire article text)
+                    date_str = ""
+                    for sp in art.find_all("span"):
+                        txt = sp.get_text(" ", strip=True)
+                        if 0 < len(txt) <= 30 and any(w in txt.lower() for w in ["ago", "today", "yesterday", "min", "hour"]):
+                            date_str = txt
+                            break
                     is_fresh, age_hours = self.is_posted_under_24h(date_str, max_hours=settings.MAX_JOB_AGE_HOURS)
                     if not is_fresh:
                         continue

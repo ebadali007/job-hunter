@@ -56,21 +56,28 @@ class GeminiJobMatcher:
             if st in t_lower:
                 return f"Seniority mismatch: Role requires {st.upper()} level (8-12+ years experience)."
 
-        # 2. Incompatible Technology Stacks (C++, Rust, Embedded, Pure Java backend, Golang systems)
+        # 2. Incompatible Technology Stacks (C++, Rust, Embedded, Pure Java/Go/SAP/ERP backend)
         incompatible_tech = [
-            "c++", "c#", "rust", "embedded", "firmware", "spidermonkey", "unreal engine",
-            "compiler engineer", "kernel", "solidity", "web3 smart contract"
+            "c++", "c#", ".net", "rust", "embedded", "firmware", "spidermonkey", "unreal engine",
+            "compiler engineer", "kernel", "solidity", "web3 smart contract", "sap ", "abap",
+            "appian", "guidewire", "salesforce", "mainframe", "cobol", "servicenow", "golang",
+            "ios engineer", "android engineer", "swift", "kotlin", "flutter", "mechanical"
         ]
         for it in incompatible_tech:
-            # Check if title focuses on these or if role is specifically reviewer/dev for them
-            if it in t_lower:
-                return f"Tech stack mismatch: Role focuses primarily on {it.upper()} rather than Frontend/Web systems."
+            if it in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "react", "next.js", "wordpress")):
+                return f"Tech stack mismatch: Role focuses primarily on {it.strip().upper()} rather than Frontend/Web systems."
 
         # 3. Non-Engineering / Non-Web Roles
-        non_dev = ["product owner", "scrum master", "qa manual", "sales engineer", "account executive"]
+        non_dev = [
+            "product owner", "scrum master", "qa manual", "sales engineer", "account executive",
+            "data analyst", "data engineer", "data scientist", "devops", "site reliability", "sre",
+            "platform engineer", "database", "recruiter", "recruiting", "customer success",
+            "support engineer", "it support", "systems administrator", "demo architect",
+            "ux / ui designer", "ui/ux designer", "product designer", "graphic designer", "backend engineer", "backend developer"
+        ]
         for nd in non_dev:
-            if nd in t_lower and "frontend" not in t_lower and "web" not in t_lower:
-                return f"Role mismatch: {job_title} is not a software/web engineering position."
+            if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
+                return f"Role mismatch: {job_title} does not align with Frontend/Web Developer CV."
 
         # 4. Strict Domestic Residency / Tax Locks (Instant ATS Disqualification for Pakistan candidate)
         strict_loc_patterns = [

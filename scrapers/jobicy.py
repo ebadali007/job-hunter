@@ -10,7 +10,7 @@ class JobicyScraper(BaseScraper):
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
-        params = {"count": 30, "tag": "dev"}
+        params = {"count": 50, "tag": "dev"}
         results: List[Dict[str, Any]] = []
 
         try:

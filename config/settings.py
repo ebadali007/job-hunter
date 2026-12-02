@@ -41,9 +41,10 @@ class Settings(BaseSettings):
     AUTO_PILOT_INTERVAL_MINUTES: int = int(os.getenv("AUTO_PILOT_INTERVAL_MINUTES", "2"))
     CONTINUOUS_HUNT_MODE: bool = os.getenv("CONTINUOUS_HUNT_MODE", "true").lower() in ("true", "1", "yes")
     CONTINUOUS_COOLDOWN_SECONDS: int = int(os.getenv("CONTINUOUS_COOLDOWN_SECONDS", "120"))
-    AUTO_APPLY_ENABLED: bool = os.getenv("AUTO_APPLY_ENABLED", "true").lower() in ("true", "1", "yes")
-    AUTO_APPLY_MIN_SCORE: int = int(os.getenv("AUTO_APPLY_MIN_SCORE", "55"))
-    DAILY_APPLY_TARGET: int = int(os.getenv("DAILY_APPLY_TARGET", "20"))
+    AUTO_APPLY_ENABLED: bool = os.getenv("AUTO_APPLY_ENABLED", "false").lower() in ("true", "1", "yes")
+    AUTO_APPLY_MIN_SCORE: int = int(os.getenv("AUTO_APPLY_MIN_SCORE", "65"))
+    DAILY_APPLY_TARGET: int = int(os.getenv("DAILY_APPLY_TARGET", "10"))
+    DAILY_DIGEST_JOB_COUNT: int = int(os.getenv("DAILY_DIGEST_JOB_COUNT", "10"))
 
     # Gmail SMTP & IMAP
     GMAIL_USER: str = os.getenv("GMAIL_USER", "")

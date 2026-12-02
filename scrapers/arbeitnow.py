@@ -16,8 +16,8 @@ class ArbeitnowScraper(BaseScraper):
         headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
         results: List[Dict[str, Any]] = []
 
-        # Scrape page 1 and page 2 for high volume (up to 600 jobs)
-        for page_num in (1, 2):
+        # Scrape pages 1..3 for strong fresh (<24h) coverage
+        for page_num in (1, 2, 3):
             try:
                 url = f"{self.endpoint}?page={page_num}"
                 response = requests.get(url, headers=headers, timeout=14)

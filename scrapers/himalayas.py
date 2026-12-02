@@ -13,12 +13,21 @@ class HimalayasScraper(BaseScraper):
         results: List[Dict[str, Any]] = []
 
         try:
-            response = requests.get(f"{self.endpoint}?limit=60", headers=headers, timeout=12)
-            if response.status_code != 200:
-                return results
-
-            data = response.json()
-            jobs = data.get("jobs", [])
+            jobs = []
+            # Fetch up to 120 newest jobs via pagination
+            for offset in (0, 20, 40, 60, 80, 100):
+                response = requests.get(f"{self.endpoint}?limit=20&offset={offset}", headers=headers, timeout=12)
+                if response.status_code != 200:
+                    break
+                batch = response.json().get("jobs", [])
+                if not batch:
+                    break
+                jobs.extend(batch)
+                # Stop early once oldest item in batch is already > MAX_JOB_AGE_HOURS
+                last_pub = batch[-1].get("pubDate")
+                still_fresh, _ = self.is_posted_under_24h(last_pub, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not still_fresh:
+                    break
 
             for item in jobs:
                 title = item.get("title", "").strip()

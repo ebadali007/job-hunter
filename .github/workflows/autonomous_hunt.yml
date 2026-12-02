@@ -1,13 +1,16 @@
-name: Autonomous 24/7 Global Job Hunter
+name: Daily 10 Fresh Jobs Curated Email Pack
 
 on:
   schedule:
-    # Runs continuously day and night every 20 minutes (PC can be completely OFF)
-    - cron: '*/20 * * * *'
+    # Runs ONCE EVERY DAY at 9:00 AM Pakistan Time (04:00 UTC)
+    - cron: '0 4 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub anytime
 
+permissions:
+  contents: write
+
 jobs:
-  hunt-and-apply:
+  daily-curated-jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -30,7 +33,7 @@ jobs:
         run: |
           playwright install --with-deps chromium
 
-      - name: Run Autonomous Job Hunt & Auto-Apply
+      - name: Hunt 10 Fresh (<24h) Matching Jobs & Send Tailored Email Pack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
@@ -50,22 +53,30 @@ jobs:
           TARGET_LOCATIONS: "Worldwide Remote, United States, Canada, United Kingdom, Europe, Germany, DACH, Berlin, Munich, Switzerland, Austria, Netherlands, UAE, Dubai, Australia, APAC"
           MATCH_THRESHOLD: 55
           MAX_JOB_AGE_HOURS: 24
-          CONTINUOUS_HUNT_MODE: "true"
-          AUTO_PILOT_INTERVAL_MINUTES: 2
-          AUTO_APPLY_ENABLED: "true"
-          AUTO_APPLY_MIN_SCORE: 65
+          DAILY_DIGEST_JOB_COUNT: 10
+          AUTO_APPLY_ENABLED: "false"
           ENABLE_EMAIL_DIGEST: "true"
           PYTHONUNBUFFERED: "1"
         run: |
           mkdir -p data applications
           python run.py --hunt
 
-      - name: Save Generated Applications as Artifacts
+      - name: Persist Zero-Duplicate Sent History
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f data/sent_jobs.json ]; then
+            git add data/sent_jobs.json
+            if ! git diff --staged --quiet; then
+              git commit -m "chore: update sent_jobs.json zero-duplicate history [skip ci]"
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Save Generated Tailored CVs & Cover Letters as Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tailored-job-applications
-          path: |
-            applications/
-            data/
+          name: daily-tailored-cv-pack
+          path: applications/
           if-no-files-found: ignore
