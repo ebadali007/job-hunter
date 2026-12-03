@@ -50,7 +50,8 @@ class BaseScraper(ABC):
             "marketing", "data entry", "office assistant", "copywriter", "content creator",
             "customer support", "customer service", "receptionist", "financial analyst", "accountant",
             "business development", "bdr", "sdr", "sales manager", "commercial lead", "purchasing", "pricing",
-            "warehouse", "driver", "nurse", "therapist", "cashier", "clerk"
+            "warehouse", "driver", "nurse", "therapist", "cashier", "clerk",
+            "designer", "product manager", "program manager", "project manager", "solutions architect"
         ]
         if any(bad in title_lower for bad in EXCLUDED_KEYWORDS):
             return False

@@ -109,6 +109,20 @@ class SentHistory:
         if added > 0:
             self.save()
 
+    def hours_since_last_send(self) -> float:
+        """Hours since the most recent emailed batch (9999 if none)."""
+        latest = None
+        for entry in self.data.get("jobs", []):
+            try:
+                dt = datetime.strptime(entry.get("sent_at", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except Exception:
+                continue
+            if latest is None or dt > latest:
+                latest = dt
+        if latest is None:
+            return 9999.0
+        return (datetime.now(timezone.utc) - latest).total_seconds() / 3600.0
+
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as f:

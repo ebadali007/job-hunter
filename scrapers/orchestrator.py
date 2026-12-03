@@ -61,6 +61,15 @@ class JobHunterOrchestrator:
         daily_limit = settings.DAILY_DIGEST_JOB_COUNT
         max_age = settings.MAX_JOB_AGE_HOURS
 
+        # Backup-schedule guard: skip if this slot's batch was already emailed recently
+        import os
+        skip_hours = float(os.getenv("SKIP_IF_BATCH_RECENT_HOURS", "0") or 0)
+        if skip_hours > 0:
+            since = self.sent_history.hours_since_last_send()
+            if since < skip_hours:
+                self.log(f"⏭️ Batch already emailed {since:.1f}h ago (< {skip_hours}h). Backup run skipped.")
+                return {"scraped": 0, "new": 0, "high_matches": 0, "emailed": 0, "duration": 0}
+
         self.log("🚀 Initializing Daily Curated Job Hunter Pipeline (Option 2: Zero-Duplicate Email Pack)...")
         self.log(f"🕒 [Freshness Filter] Strictly < {max_age} hours post age")
         self.log(f"🎯 [Daily Target] Top {daily_limit} NEW matching jobs (Match >= {settings.MATCH_THRESHOLD}%)")

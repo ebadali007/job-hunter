@@ -71,7 +71,7 @@ class HimalayasScraper(BaseScraper):
                     "salary": salary,
                     "apply_url": apply_url,
                     "description": clean_desc,
-                    "tags": ", ".join(item.get("categories", [])) or "software-engineering, remote",
+                    "tags": ", ".join(item.get("categories") or []) or "software-engineering, remote",
                     "posted_at": str(pub_epoch),
                     "age_hours": age_hours
                 })

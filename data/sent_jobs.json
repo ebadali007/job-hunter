@@ -110,6 +110,116 @@
       "url_key": "arbeitnow.nl/jobs/companies/simvia/senior-full-stack-engineer-react-python-ai-native-scale-up-amsterdam-383752",
       "tc_key": "simvia||senior full stack engineer react python ai native scale up",
       "ext_key": "arbeitnow||senior-full-stack-engineer-react-python-ai-native-scale-up-amsterdam-383752"
+    },
+    {
+      "title": "Software Engineer, Front-End",
+      "company": "Superhuman",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/superhuman/software-engineer-front-end-berlin-382552",
+      "match_score": 95,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/superhuman/software-engineer-front-end-berlin-382552",
+      "tc_key": "superhuman||software engineer front end",
+      "ext_key": "arbeitnow||software-engineer-front-end-berlin-382552"
+    },
+    {
+      "title": "Frontend Development Lead",
+      "company": "XITE",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.nl/jobs/companies/xite/frontend-development-lead-amsterdam-332695",
+      "match_score": 91,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.nl/jobs/companies/xite/frontend-development-lead-amsterdam-332695",
+      "tc_key": "xite||frontend development lead",
+      "ext_key": "arbeitnow||frontend-development-lead-amsterdam-332695"
+    },
+    {
+      "title": "Senior Frontend Engineer (All Genders)",
+      "company": "Skdse",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/skdse/senior-frontend-engineer-all-genders-berlin-95773",
+      "match_score": 82,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/skdse/senior-frontend-engineer-all-genders-berlin-95773",
+      "tc_key": "skdse||senior frontend engineer all genders",
+      "ext_key": "arbeitnow||senior-frontend-engineer-all-genders-berlin-95773"
+    },
+    {
+      "title": "UX/UI Designer (w/m/d)",
+      "company": "NDI - Neue Deutsche Infrastruktur GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/ndi-neue-deutsche-infrastruktur-gmbh/ux-ui-designer-berlin-324614",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/ndi-neue-deutsche-infrastruktur-gmbh/ux-ui-designer-berlin-324614",
+      "tc_key": "ndi neue deutsche infrastruktur gmbh||ux ui designer w m d",
+      "ext_key": "arbeitnow||ux-ui-designer-berlin-324614"
+    },
+    {
+      "title": "Senior Software Developer",
+      "company": "D2L",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/151981-senior-software-developer",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "jobicy.com/jobs/151981-senior-software-developer",
+      "tc_key": "d2l||senior software developer",
+      "ext_key": "jobicy||151981"
+    },
+    {
+      "title": "Software Engineer, Tasking",
+      "company": "planetlabs",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/planetlabs/software-engineer-tasking-berlin-89351",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/planetlabs/software-engineer-tasking-berlin-89351",
+      "tc_key": "planetlabs||software engineer tasking",
+      "ext_key": "arbeitnow||software-engineer-tasking-berlin-89351"
+    },
+    {
+      "title": "Forward Deployed Engineer - Germany",
+      "company": "Dryft",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/dryft/forward-deployed-engineer-germany-munich-136753",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/dryft/forward-deployed-engineer-germany-munich-136753",
+      "tc_key": "dryft||forward deployed engineer germany",
+      "ext_key": "arbeitnow||forward-deployed-engineer-germany-munich-136753"
+    },
+    {
+      "title": "Senior Product Manager, Web Experience",
+      "company": "Dropbox",
+      "source": "greenhouse_direct",
+      "apply_url": "https://jobs.dropbox.com/listing/8430063?gh_jid=8430063",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "jobs.dropbox.com/listing/8430063",
+      "tc_key": "dropbox||senior product manager web experience",
+      "ext_key": "greenhouse_direct||gh_dropbox_8430063"
+    },
+    {
+      "title": "Senior Software Engineer - React Native - Consumer",
+      "company": "Kraken",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/kraken.com/fb3139f2-9b13-4015-891c-37ca713c750f/application",
+      "match_score": 68,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "jobs.ashbyhq.com/kraken.com/fb3139f2-9b13-4015-891c-37ca713c750f/application",
+      "tc_key": "kraken||senior software engineer react native consumer",
+      "ext_key": "ashby_direct||ashby_kraken.com_fb3139f2-9b13-4015-891c-37ca713c750f"
+    },
+    {
+      "title": "Software Engineer - Production Systems (all genders)",
+      "company": "Tonies",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/tonies/remote-software-engineer-production-systems-all-genders-458243",
+      "match_score": 62,
+      "sent_at": "2026-12-03T12:55:28Z",
+      "url_key": "arbeitnow.com/jobs/companies/tonies/remote-software-engineer-production-systems-all-genders-458243",
+      "tc_key": "tonies||software engineer production systems all genders",
+      "ext_key": "arbeitnow||remote-software-engineer-production-systems-all-genders-458243"
     }
   ]
 }

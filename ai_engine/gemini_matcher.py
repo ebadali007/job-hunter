@@ -73,7 +73,9 @@ class GeminiJobMatcher:
             "data analyst", "data engineer", "data scientist", "devops", "site reliability", "sre",
             "platform engineer", "database", "recruiter", "recruiting", "customer success",
             "support engineer", "it support", "systems administrator", "demo architect",
-            "ux / ui designer", "ui/ux designer", "product designer", "graphic designer", "backend engineer", "backend developer"
+            "ux / ui designer", "ui/ux designer", "ux/ui designer", "designer", "product designer", "graphic designer",
+            "product manager", "program manager", "project manager", "manager", "solutions architect", "solutions engineer",
+            "forward deployed", "security", "embedded", "autopilot", "chief engineer", "backend engineer", "backend developer"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
