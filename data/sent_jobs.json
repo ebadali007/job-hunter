@@ -308,6 +308,94 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/radiant/remote-lead-cloud-product-engineer-412689",
       "tc_key": "radiant||lead cloud product engineer",
       "ext_key": "arbeitnow||remote-lead-cloud-product-engineer-412689"
+    },
+    {
+      "title": "Software Development Engineer (L2)",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8443786",
+      "match_score": 82,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8443786",
+      "tc_key": "twilio||software development engineer l2",
+      "ext_key": "greenhouse_direct||gh_twilio_8443786"
+    },
+    {
+      "title": "Software Development Engineer (L3)",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8443792",
+      "match_score": 72,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8443792",
+      "tc_key": "twilio||software development engineer l3",
+      "ext_key": "greenhouse_direct||gh_twilio_8443792"
+    },
+    {
+      "title": "Remote Full Stack Developer",
+      "company": "Turing",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/turing/jobs/remote-full-stack-developer?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "himalayas.app/companies/turing/jobs/remote-full-stack-developer",
+      "tc_key": "turing||remote full stack developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/turing/jobs/remote-full-stack-developer"
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "Data Squared",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/data-squared/jobs/full-stack-engineer?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "himalayas.app/companies/data-squared/jobs/full-stack-engineer",
+      "tc_key": "data squared||full stack engineer",
+      "ext_key": "himalayas||https://himalayas.app/companies/data-squared/jobs/full-stack-engineer"
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "sustaind GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/sustaind-gmbh/senior-software-engineer-berlin-186219",
+      "match_score": 68,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "arbeitnow.com/jobs/companies/sustaind-gmbh/senior-software-engineer-berlin-186219",
+      "tc_key": "sustaind gmbh||senior software engineer",
+      "ext_key": "arbeitnow||senior-software-engineer-berlin-186219"
+    },
+    {
+      "title": "Mandatory/Voluntary Internship(Unpaid): Agentic Backend / Full-Stack Developer for AI SaaS",
+      "company": "IndieKidz GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/mandatory-voluntary-internshipunpaid-agentic-backend-full-stack-developer-for-ai-saas-berlin-19037",
+      "match_score": 68,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "arbeitnow.com/jobs/companies/indiekidz-gmbh/mandatory-voluntary-internshipunpaid-agentic-backend-full-stack-developer-for-ai-saas-berlin-19037",
+      "tc_key": "indiekidz gmbh||mandatory voluntary internship unpaid agentic backend full stack developer for ai saas",
+      "ext_key": "arbeitnow||mandatory-voluntary-internshipunpaid-agentic-backend-full-stack-developer-for-ai-saas-berlin-19037"
+    },
+    {
+      "title": "Junior Agentic AI Engineer",
+      "company": "Itility B.V.",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.nl/jobs/companies/itility-bv/junior-agentic-ai-engineer-eindhoven-493298",
+      "match_score": 68,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "arbeitnow.nl/jobs/companies/itility-bv/junior-agentic-ai-engineer-eindhoven-493298",
+      "tc_key": "itility b v||junior agentic ai engineer",
+      "ext_key": "arbeitnow||junior-agentic-ai-engineer-eindhoven-493298"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "nice",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/nice/software-engineer-210195",
+      "match_score": 62,
+      "sent_at": "2026-12-04T15:22:38Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/nice/software-engineer-210195",
+      "tc_key": "nice||software engineer",
+      "ext_key": "arbeitnow||software-engineer-210195"
     }
   ]
 }
