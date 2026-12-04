@@ -220,6 +220,94 @@
       "url_key": "arbeitnow.com/jobs/companies/tonies/remote-software-engineer-production-systems-all-genders-458243",
       "tc_key": "tonies||software engineer production systems all genders",
       "ext_key": "arbeitnow||remote-software-engineer-production-systems-all-genders-458243"
+    },
+    {
+      "title": "Freelance Webentwickler (m/w/d)",
+      "company": "vOffice Software",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/voffice-software/freelance-webentwickler-berlin-455581",
+      "match_score": 82,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.com/jobs/companies/voffice-software/freelance-webentwickler-berlin-455581",
+      "tc_key": "voffice software||freelance webentwickler m w d",
+      "ext_key": "arbeitnow||freelance-webentwickler-berlin-455581"
+    },
+    {
+      "title": "Software Engineer, Build Performance",
+      "company": "Render",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/render/73de6dd2-1c55-4061-ae71-275e6dead00d/application",
+      "match_score": 82,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "jobs.ashbyhq.com/render/73de6dd2-1c55-4061-ae71-275e6dead00d/application",
+      "tc_key": "render||software engineer build performance",
+      "ext_key": "ashby_direct||ashby_render_73de6dd2-1c55-4061-ae71-275e6dead00d"
+    },
+    {
+      "title": "Software Engineering Consultant (2026/27 Graduate)",
+      "company": "Netlight",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/netlight/software-engineering-consultant-2026-27-graduate-berlin-280120",
+      "match_score": 68,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.com/jobs/companies/netlight/software-engineering-consultant-2026-27-graduate-berlin-280120",
+      "tc_key": "netlight||software engineering consultant 2026 27 graduate",
+      "ext_key": "arbeitnow||software-engineering-consultant-2026-27-graduate-berlin-280120"
+    },
+    {
+      "title": "Senior Software Engineer, OIN",
+      "company": "Okta",
+      "source": "greenhouse_direct",
+      "apply_url": "https://www.okta.com/company/careers/opportunity/8440097?gh_jid=8440097",
+      "match_score": 68,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "okta.com/company/careers/opportunity/8440097",
+      "tc_key": "okta||senior software engineer oin",
+      "ext_key": "greenhouse_direct||gh_okta_8440097"
+    },
+    {
+      "title": "AI Software Engineer (m/w/d)",
+      "company": "Cyrus Digital GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-software-engineer-munich-247352",
+      "match_score": 65,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.com/jobs/companies/cyrus-digital-gmbh/ai-software-engineer-munich-247352",
+      "tc_key": "cyrus digital gmbh||ai software engineer m w d",
+      "ext_key": "arbeitnow||ai-software-engineer-munich-247352"
+    },
+    {
+      "title": "Werkstudent (m/w/d) – Softwaretest & Testautomatisierung",
+      "company": "cureVision GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/curevision-gmbh/werkstudent-softwaretest-testautomatisierung-munich-332567",
+      "match_score": 62,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.com/jobs/companies/curevision-gmbh/werkstudent-softwaretest-testautomatisierung-munich-332567",
+      "tc_key": "curevision gmbh||werkstudent m w d softwaretest testautomatisierung",
+      "ext_key": "arbeitnow||werkstudent-softwaretest-testautomatisierung-munich-332567"
+    },
+    {
+      "title": "Full Stack Software Engineer – Produktentwicklung & Kundenbetreuung (m/w/d)",
+      "company": "BlitzSimple SA",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.ch/jobs/companies/blitzsimple-sa/full-stack-software-engineer-produktentwicklung-kundenbetreuung-porza-42868",
+      "match_score": 62,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.ch/jobs/companies/blitzsimple-sa/full-stack-software-engineer-produktentwicklung-kundenbetreuung-porza-42868",
+      "tc_key": "blitzsimple sa||full stack software engineer produktentwicklung kundenbetreuung m w d",
+      "ext_key": "arbeitnow||full-stack-software-engineer-produktentwicklung-kundenbetreuung-porza-42868"
+    },
+    {
+      "title": "Lead Cloud Product Engineer",
+      "company": "Radiant",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/radiant/remote-lead-cloud-product-engineer-412689",
+      "match_score": 60,
+      "sent_at": "2026-12-04T08:57:01Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/radiant/remote-lead-cloud-product-engineer-412689",
+      "tc_key": "radiant||lead cloud product engineer",
+      "ext_key": "arbeitnow||remote-lead-cloud-product-engineer-412689"
     }
   ]
 }
