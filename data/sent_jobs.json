@@ -396,6 +396,83 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/nice/software-engineer-210195",
       "tc_key": "nice||software engineer",
       "ext_key": "arbeitnow||software-engineer-210195"
+    },
+    {
+      "title": "Senior Frontend Developer - React",
+      "company": "capco",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/capco/senior-frontend-developer-react-160113",
+      "match_score": 95,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/capco/senior-frontend-developer-react-160113",
+      "tc_key": "capco||senior frontend developer react",
+      "ext_key": "arbeitnow||senior-frontend-developer-react-160113"
+    },
+    {
+      "title": "Senior Software Engineer (m/f/d)",
+      "company": "autoscout24",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/autoscout24/senior-software-engineer-407699",
+      "match_score": 82,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "arbeitnow.com/jobs/companies/autoscout24/senior-software-engineer-407699",
+      "tc_key": "autoscout24||senior software engineer m f d",
+      "ext_key": "arbeitnow||senior-software-engineer-407699"
+    },
+    {
+      "title": "Senior Front End Engineer",
+      "company": "Thrill Labs",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/167457-senior-front-end-engineer",
+      "match_score": 78,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "jobicy.com/jobs/167457-senior-front-end-engineer",
+      "tc_key": "thrill labs||senior front end engineer",
+      "ext_key": "jobicy||167457"
+    },
+    {
+      "title": "Software Engineer III",
+      "company": "Astrana Health",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/astrana-health/jobs/software-engineer-iii?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "himalayas.app/companies/astrana-health/jobs/software-engineer-iii",
+      "tc_key": "astrana health||software engineer iii",
+      "ext_key": "himalayas||https://himalayas.app/companies/astrana-health/jobs/software-engineer-iii"
+    },
+    {
+      "title": "Senior AI Engineer 🇪🇺",
+      "company": "Pennylane SAS",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.fr/jobs/companies/pennylane-sas/senior-ai-engineer-paris-405374",
+      "match_score": 62,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "arbeitnow.fr/jobs/companies/pennylane-sas/senior-ai-engineer-paris-405374",
+      "tc_key": "pennylane sas||senior ai engineer",
+      "ext_key": "arbeitnow||senior-ai-engineer-paris-405374"
+    },
+    {
+      "title": "IT-Consultant mit der Ausrichtung Entwicklung (m/w/d) für ERP-Software",
+      "company": "BSS Business Solutions for Services Ost GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/bss-business-solutions-for-services-ost-gmbh/it-consultant-mit-der-ausrichtung-entwicklung-fur-erp-software-berlin-137614",
+      "match_score": 62,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "arbeitnow.com/jobs/companies/bss-business-solutions-for-services-ost-gmbh/it-consultant-mit-der-ausrichtung-entwicklung-fur-erp-software-berlin-137614",
+      "tc_key": "bss business solutions for services ost gmbh||it consultant mit der ausrichtung entwicklung m w d f r erp software",
+      "ext_key": "arbeitnow||it-consultant-mit-der-ausrichtung-entwicklung-fur-erp-software-berlin-137614"
+    },
+    {
+      "title": "Senior Fullstack Software Engineer, Analyze & Report (f/m/d)",
+      "company": "Solactive AG",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/solactive-ag/senior-fullstack-software-engineer-analyze-report-berlin-172992",
+      "match_score": 60,
+      "sent_at": "2026-12-04T23:10:39Z",
+      "url_key": "arbeitnow.com/jobs/companies/solactive-ag/senior-fullstack-software-engineer-analyze-report-berlin-172992",
+      "tc_key": "solactive ag||senior fullstack software engineer analyze report f m d",
+      "ext_key": "arbeitnow||senior-fullstack-software-engineer-analyze-report-berlin-172992"
     }
   ]
 }
