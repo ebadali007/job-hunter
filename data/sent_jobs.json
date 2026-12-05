@@ -517,6 +517,28 @@
       "url_key": "arbeitnow.com/jobs/companies/researchgate/senior-frontend-engineer-react-berlin-160280",
       "tc_key": "researchgate||senior frontend engineer react",
       "ext_key": "arbeitnow||senior-frontend-engineer-react-berlin-160280"
+    },
+    {
+      "title": "Full-Stack Developer, Music & Audio",
+      "company": "Melotech",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/melotech/full-stack-developer-music-audio-berlin-438430",
+      "match_score": 82,
+      "sent_at": "2026-12-05T22:41:16Z",
+      "url_key": "arbeitnow.com/jobs/companies/melotech/full-stack-developer-music-audio-berlin-438430",
+      "tc_key": "melotech||full stack developer music audio",
+      "ext_key": "arbeitnow||full-stack-developer-music-audio-berlin-438430"
+    },
+    {
+      "title": "Senior Business Systems & Integration Engineer",
+      "company": "Firmus",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/firmus/senior-business-systems-integration-engineer-sydney-australia-49452",
+      "match_score": 68,
+      "sent_at": "2026-12-05T22:41:16Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/firmus/senior-business-systems-integration-engineer-sydney-australia-49452",
+      "tc_key": "firmus||senior business systems integration engineer",
+      "ext_key": "arbeitnow||senior-business-systems-integration-engineer-sydney-australia-49452"
     }
   ]
 }
