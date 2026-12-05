@@ -473,6 +473,50 @@
       "url_key": "arbeitnow.com/jobs/companies/solactive-ag/senior-fullstack-software-engineer-analyze-report-berlin-172992",
       "tc_key": "solactive ag||senior fullstack software engineer analyze report f m d",
       "ext_key": "arbeitnow||senior-fullstack-software-engineer-analyze-report-berlin-172992"
+    },
+    {
+      "title": "Frontend Engineer - Agentic AI",
+      "company": "Hawk",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/hawk/frontend-engineer-agentic-ai-munich-237317",
+      "match_score": 90,
+      "sent_at": "2026-12-05T13:13:44Z",
+      "url_key": "arbeitnow.com/jobs/companies/hawk/frontend-engineer-agentic-ai-munich-237317",
+      "tc_key": "hawk||frontend engineer agentic ai",
+      "ext_key": "arbeitnow||frontend-engineer-agentic-ai-munich-237317"
+    },
+    {
+      "title": "Software Engineer| Remote - Contract",
+      "company": "Xperteez Technology",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/xperteez-technology/jobs/software-engineer-remote-contract-8843977551?utm_source=api",
+      "match_score": 82,
+      "sent_at": "2026-12-05T13:13:44Z",
+      "url_key": "himalayas.app/companies/xperteez-technology/jobs/software-engineer-remote-contract-8843977551",
+      "tc_key": "xperteez technology||software engineer remote contract",
+      "ext_key": "himalayas||https://himalayas.app/companies/xperteez-technology/jobs/software-engineer-remote-contract-8843977551"
+    },
+    {
+      "title": "Senior Fullstack AI Engineer (f/m/d)",
+      "company": "Stackfuel",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/stackfuel/senior-fullstack-ai-engineer-berlin-310374",
+      "match_score": 78,
+      "sent_at": "2026-12-05T13:13:44Z",
+      "url_key": "arbeitnow.com/jobs/companies/stackfuel/senior-fullstack-ai-engineer-berlin-310374",
+      "tc_key": "stackfuel||senior fullstack ai engineer f m d",
+      "ext_key": "arbeitnow||senior-fullstack-ai-engineer-berlin-310374"
+    },
+    {
+      "title": "Senior Frontend Engineer - React",
+      "company": "Researchgate",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/researchgate/senior-frontend-engineer-react-berlin-160280",
+      "match_score": 68,
+      "sent_at": "2026-12-05T13:13:44Z",
+      "url_key": "arbeitnow.com/jobs/companies/researchgate/senior-frontend-engineer-react-berlin-160280",
+      "tc_key": "researchgate||senior frontend engineer react",
+      "ext_key": "arbeitnow||senior-frontend-engineer-react-berlin-160280"
     }
   ]
 }
