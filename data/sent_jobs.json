@@ -539,6 +539,94 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/firmus/senior-business-systems-integration-engineer-sydney-australia-49452",
       "tc_key": "firmus||senior business systems integration engineer",
       "ext_key": "arbeitnow||senior-business-systems-integration-engineer-sydney-australia-49452"
+    },
+    {
+      "title": "Senior Software Engineer (d/f/m)",
+      "company": "samedi GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/samedi-gmbh/senior-software-engineer-berlin-214911",
+      "match_score": 68,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "arbeitnow.com/jobs/companies/samedi-gmbh/senior-software-engineer-berlin-214911",
+      "tc_key": "samedi gmbh||senior software engineer d f m",
+      "ext_key": "arbeitnow||senior-software-engineer-berlin-214911"
+    },
+    {
+      "title": "Tech Lead Marketplace Experience (m/w/d)",
+      "company": "Bridgemaker GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/bridgemaker-gmbh/tech-lead-marketplace-experience-berlin-450296",
+      "match_score": 68,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "arbeitnow.com/jobs/companies/bridgemaker-gmbh/tech-lead-marketplace-experience-berlin-450296",
+      "tc_key": "bridgemaker gmbh||tech lead marketplace experience m w d",
+      "ext_key": "arbeitnow||tech-lead-marketplace-experience-berlin-450296"
+    },
+    {
+      "title": "Senior Software Developer",
+      "company": "Karmak, Inc.",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/karmak-inc/jobs/senior-software-developer?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "himalayas.app/companies/karmak-inc/jobs/senior-software-developer",
+      "tc_key": "karmak inc||senior software developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/karmak-inc/jobs/senior-software-developer"
+    },
+    {
+      "title": "(Senior) AI Solution Engineer (w/m/d)",
+      "company": "Workist GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/workist-gmbh/senior-ai-solution-engineer-berlin-472318",
+      "match_score": 62,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "arbeitnow.com/jobs/companies/workist-gmbh/senior-ai-solution-engineer-berlin-472318",
+      "tc_key": "workist gmbh||senior ai solution engineer w m d",
+      "ext_key": "arbeitnow||senior-ai-solution-engineer-berlin-472318"
+    },
+    {
+      "title": "Tech Lead Grower Experience (m/w/d)",
+      "company": "Bridgemaker GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/bridgemaker-gmbh/tech-lead-grower-experience-berlin-471949",
+      "match_score": 62,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "arbeitnow.com/jobs/companies/bridgemaker-gmbh/tech-lead-grower-experience-berlin-471949",
+      "tc_key": "bridgemaker gmbh||tech lead grower experience m w d",
+      "ext_key": "arbeitnow||tech-lead-grower-experience-berlin-471949"
+    },
+    {
+      "title": "Software Entwickler:in mit Schwerpunkt GenAI",
+      "company": "Mayflower GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/mayflower-gmbh/software-entwicklerin-mit-schwerpunkt-genai-munich-347173",
+      "match_score": 62,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "arbeitnow.com/jobs/companies/mayflower-gmbh/software-entwicklerin-mit-schwerpunkt-genai-munich-347173",
+      "tc_key": "mayflower gmbh||software entwickler in mit schwerpunkt genai",
+      "ext_key": "arbeitnow||software-entwicklerin-mit-schwerpunkt-genai-munich-347173"
+    },
+    {
+      "title": "Senior Mobile Software Engineer - Android & iOS",
+      "company": "Cresta",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/167756-senior-mobile-software-engineer-android-ios",
+      "match_score": 61,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "jobicy.com/jobs/167756-senior-mobile-software-engineer-android-ios",
+      "tc_key": "cresta||senior mobile software engineer android ios",
+      "ext_key": "jobicy||167756"
+    },
+    {
+      "title": "Scientific Programmer IV",
+      "company": "Axiom Consultants",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/axiom-consultants/jobs/scientific-programmer-iv?utm_source=api",
+      "match_score": 60,
+      "sent_at": "2026-12-06T13:15:08Z",
+      "url_key": "himalayas.app/companies/axiom-consultants/jobs/scientific-programmer-iv",
+      "tc_key": "axiom consultants||scientific programmer iv",
+      "ext_key": "himalayas||https://himalayas.app/companies/axiom-consultants/jobs/scientific-programmer-iv"
     }
   ]
 }
