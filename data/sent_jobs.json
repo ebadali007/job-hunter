@@ -627,6 +627,28 @@
       "url_key": "himalayas.app/companies/axiom-consultants/jobs/scientific-programmer-iv",
       "tc_key": "axiom consultants||scientific programmer iv",
       "ext_key": "himalayas||https://himalayas.app/companies/axiom-consultants/jobs/scientific-programmer-iv"
+    },
+    {
+      "title": "AI Engineer / Full-Stack Developer (m/w/d)",
+      "company": "Tim&Co",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/timco/ai-engineer-full-stack-developer-berlin-423233",
+      "match_score": 68,
+      "sent_at": "2026-12-06T22:45:53Z",
+      "url_key": "arbeitnow.com/jobs/companies/timco/ai-engineer-full-stack-developer-berlin-423233",
+      "tc_key": "tim co||ai engineer full stack developer m w d",
+      "ext_key": "arbeitnow||ai-engineer-full-stack-developer-berlin-423233"
+    },
+    {
+      "title": "Software Engineer, Agentic Systems",
+      "company": "True Talent Solutions Partners",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/true-talent-solutions-partners/software-engineer-agentic-systems-united-kingdom-158652",
+      "match_score": 68,
+      "sent_at": "2026-12-06T22:45:53Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/true-talent-solutions-partners/software-engineer-agentic-systems-united-kingdom-158652",
+      "tc_key": "true talent solutions partners||software engineer agentic systems",
+      "ext_key": "arbeitnow||software-engineer-agentic-systems-united-kingdom-158652"
     }
   ]
 }
