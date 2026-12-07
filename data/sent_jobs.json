@@ -649,6 +649,116 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/true-talent-solutions-partners/software-engineer-agentic-systems-united-kingdom-158652",
       "tc_key": "true talent solutions partners||software engineer agentic systems",
       "ext_key": "arbeitnow||software-engineer-agentic-systems-united-kingdom-158652"
+    },
+    {
+      "title": "App & Website Tester (Remote, Hawaii) | Test Real Apps | Flexible Hours",
+      "company": "Global App Testing",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/global-app-testing/jobs/app-website-tester-remote-hawaii-test-real-apps-flexible-hours?utm_source=api",
+      "match_score": 88,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "himalayas.app/companies/global-app-testing/jobs/app-website-tester-remote-hawaii-test-real-apps-flexible-hours",
+      "tc_key": "global app testing||app website tester remote hawaii test real apps flexible hours",
+      "ext_key": "himalayas||https://himalayas.app/companies/global-app-testing/jobs/app-website-tester-remote-hawaii-test-real-apps-flexible-hours"
+    },
+    {
+      "title": "WebOps Specialist",
+      "company": "Rankings.io",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/rankings-io/jobs/webops-specialist?utm_source=api",
+      "match_score": 88,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "himalayas.app/companies/rankings-io/jobs/webops-specialist",
+      "tc_key": "rankings io||webops specialist",
+      "ext_key": "himalayas||https://himalayas.app/companies/rankings-io/jobs/webops-specialist"
+    },
+    {
+      "title": "Ehrenamt: Agent Coach (m/w/d) für Software-Entwicklung mit KI-Agenten",
+      "company": "Quandes Projects e. V.",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/quandes-projects-e-v/ehrenamt-agent-coach-fur-software-entwicklung-mit-ki-agenten-berlin-241942",
+      "match_score": 78,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/quandes-projects-e-v/ehrenamt-agent-coach-fur-software-entwicklung-mit-ki-agenten-berlin-241942",
+      "tc_key": "quandes projects e v||ehrenamt agent coach m w d f r software entwicklung mit ki agenten",
+      "ext_key": "arbeitnow||ehrenamt-agent-coach-fur-software-entwicklung-mit-ki-agenten-berlin-241942"
+    },
+    {
+      "title": "Senior Fullstack Entwickler (m/w/d)",
+      "company": "HyPlus Technology GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/hyplus-technology-gmbh/remote-senior-fullstack-entwickler-ratingen-185510",
+      "match_score": 68,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/hyplus-technology-gmbh/remote-senior-fullstack-entwickler-ratingen-185510",
+      "tc_key": "hyplus technology gmbh||senior fullstack entwickler m w d",
+      "ext_key": "arbeitnow||remote-senior-fullstack-entwickler-ratingen-185510"
+    },
+    {
+      "title": "Product Engineer (gn)",
+      "company": "Ingestro",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/ingestro/product-engineer-gn-berlin-250668",
+      "match_score": 68,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/ingestro/product-engineer-gn-berlin-250668",
+      "tc_key": "ingestro||product engineer gn",
+      "ext_key": "arbeitnow||product-engineer-gn-berlin-250668"
+    },
+    {
+      "title": "Lead Software Engineer",
+      "company": "Bjak",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/bjak/lead-software-engineer-germany-341472",
+      "match_score": 68,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/bjak/lead-software-engineer-germany-341472",
+      "tc_key": "bjak||lead software engineer",
+      "ext_key": "arbeitnow||lead-software-engineer-germany-341472"
+    },
+    {
+      "title": "Working Student Software Engineering - Learning Experience (all genders)",
+      "company": "Revel8",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/revel8/working-student-software-engineering-learning-experience-all-genders-munich-51170",
+      "match_score": 68,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/revel8/working-student-software-engineering-learning-experience-all-genders-munich-51170",
+      "tc_key": "revel8||working student software engineering learning experience all genders",
+      "ext_key": "arbeitnow||working-student-software-engineering-learning-experience-all-genders-munich-51170"
+    },
+    {
+      "title": "Senior AI Full Stack Engineer",
+      "company": "Tomtom",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.nl/jobs/companies/tomtom/senior-ai-full-stack-engineer-amsterdam-the-netherlands-207347",
+      "match_score": 68,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.nl/jobs/companies/tomtom/senior-ai-full-stack-engineer-amsterdam-the-netherlands-207347",
+      "tc_key": "tomtom||senior ai full stack engineer",
+      "ext_key": "arbeitnow||senior-ai-full-stack-engineer-amsterdam-the-netherlands-207347"
+    },
+    {
+      "title": "Senior Software Engineer - Energy",
+      "company": "Cloover",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/cloover/senior-software-engineer-energy-berlin-457407",
+      "match_score": 62,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/cloover/senior-software-engineer-energy-berlin-457407",
+      "tc_key": "cloover||senior software engineer energy",
+      "ext_key": "arbeitnow||senior-software-engineer-energy-berlin-457407"
+    },
+    {
+      "title": "(Founding) Integration Architect",
+      "company": "Jobgether",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.ch/jobs/companies/jobgether/founding-integration-architect-switzerland-273733",
+      "match_score": 62,
+      "sent_at": "2026-12-07T15:05:14Z",
+      "url_key": "arbeitnow.ch/jobs/companies/jobgether/founding-integration-architect-switzerland-273733",
+      "tc_key": "jobgether||founding integration architect",
+      "ext_key": "arbeitnow||founding-integration-architect-switzerland-273733"
     }
   ]
 }
