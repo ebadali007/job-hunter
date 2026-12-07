@@ -759,6 +759,83 @@
       "url_key": "arbeitnow.ch/jobs/companies/jobgether/founding-integration-architect-switzerland-273733",
       "tc_key": "jobgether||founding integration architect",
       "ext_key": "arbeitnow||founding-integration-architect-switzerland-273733"
+    },
+    {
+      "title": "Software Engineer - Growth Foundations",
+      "company": "Kraken",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/kraken.com/3e3e2a44-5a96-4683-82d3-96162f312f78/application",
+      "match_score": 88,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "jobs.ashbyhq.com/kraken.com/3e3e2a44-5a96-4683-82d3-96162f312f78/application",
+      "tc_key": "kraken||software engineer growth foundations",
+      "ext_key": "ashby_direct||ashby_kraken.com_3e3e2a44-5a96-4683-82d3-96162f312f78"
+    },
+    {
+      "title": "Knowledge Engineer, Customer Education",
+      "company": "Vanta",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/vanta/9e485a44-b0f8-4733-ab9a-1fc46a58c90e/application",
+      "match_score": 68,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "jobs.ashbyhq.com/vanta/9e485a44-b0f8-4733-ab9a-1fc46a58c90e/application",
+      "tc_key": "vanta||knowledge engineer customer education",
+      "ext_key": "ashby_direct||ashby_vanta_9e485a44-b0f8-4733-ab9a-1fc46a58c90e"
+    },
+    {
+      "title": "Lead Frontend Developer (m/f/d)",
+      "company": "Quantum-Systems GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/lead-frontend-developer-rostock-358741",
+      "match_score": 68,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "arbeitnow.com/jobs/companies/quantum-systems-gmbh/lead-frontend-developer-rostock-358741",
+      "tc_key": "quantum systems gmbh||lead frontend developer m f d",
+      "ext_key": "arbeitnow||lead-frontend-developer-rostock-358741"
+    },
+    {
+      "title": "Frontend Engineer (UK)",
+      "company": "Bjak",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/bjak/frontend-engineer-uk-london-34367",
+      "match_score": 65,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/bjak/frontend-engineer-uk-london-34367",
+      "tc_key": "bjak||frontend engineer uk",
+      "ext_key": "arbeitnow||frontend-engineer-uk-london-34367"
+    },
+    {
+      "title": "Senior Test Engineer (m/w/d) für Brandenburg, Braunschweig, Berlin",
+      "company": "HyPlus Technology GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/hyplus-technology-gmbh/senior-test-engineer-fur-brandenburg-braunschweig-berlin-97640",
+      "match_score": 62,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "arbeitnow.com/jobs/companies/hyplus-technology-gmbh/senior-test-engineer-fur-brandenburg-braunschweig-berlin-97640",
+      "tc_key": "hyplus technology gmbh||senior test engineer m w d f r brandenburg braunschweig berlin",
+      "ext_key": "arbeitnow||senior-test-engineer-fur-brandenburg-braunschweig-berlin-97640"
+    },
+    {
+      "title": "Senior Frontend-Softwareentwickler (m/w/d)",
+      "company": "TecFox GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/tecfox-gmbh/senior-frontend-softwareentwickler-berlin-65089",
+      "match_score": 62,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "arbeitnow.com/jobs/companies/tecfox-gmbh/senior-frontend-softwareentwickler-berlin-65089",
+      "tc_key": "tecfox gmbh||senior frontend softwareentwickler m w d",
+      "ext_key": "arbeitnow||senior-frontend-softwareentwickler-berlin-65089"
+    },
+    {
+      "title": "Werkstudent (m/w/d) - Software Development & AI",
+      "company": "Promos Consult Gmbh",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/promos-consult-gmbh/werkstudent-software-development-ai-berlin-313078",
+      "match_score": 60,
+      "sent_at": "2026-12-07T20:13:51Z",
+      "url_key": "arbeitnow.com/jobs/companies/promos-consult-gmbh/werkstudent-software-development-ai-berlin-313078",
+      "tc_key": "promos consult gmbh||werkstudent m w d software development ai",
+      "ext_key": "arbeitnow||werkstudent-software-development-ai-berlin-313078"
     }
   ]
 }
