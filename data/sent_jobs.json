@@ -891,6 +891,83 @@
       "url_key": "arbeitnow.com/jobs/companies/girona-softwareentwicklung-gmbh/senior-fullstack-entwickler-php-symfony-react-berlin-463703",
       "tc_key": "girona softwareentwicklung gmbh||senior fullstack entwickler m w d php symfony react",
       "ext_key": "arbeitnow||senior-fullstack-entwickler-php-symfony-react-berlin-463703"
+    },
+    {
+      "title": "Frontend Developer - Angular / React (Mid-Level)",
+      "company": "capco",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/capco/frontend-developer-angular-react-mid-level-84805",
+      "match_score": 68,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/capco/frontend-developer-angular-react-mid-level-84805",
+      "tc_key": "capco||frontend developer angular react mid level",
+      "ext_key": "arbeitnow||frontend-developer-angular-react-mid-level-84805"
+    },
+    {
+      "title": "Frontend Engineer",
+      "company": "Ideasoft",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/ideasoft/remote-frontend-engineer-310503",
+      "match_score": 68,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/ideasoft/remote-frontend-engineer-310503",
+      "tc_key": "ideasoft||frontend engineer",
+      "ext_key": "arbeitnow||remote-frontend-engineer-310503"
+    },
+    {
+      "title": "Software Engineer (m/f/d)",
+      "company": "Qorelo",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/qorelo/software-engineer-berlin-85086",
+      "match_score": 68,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/qorelo/software-engineer-berlin-85086",
+      "tc_key": "qorelo||software engineer m f d",
+      "ext_key": "arbeitnow||software-engineer-berlin-85086"
+    },
+    {
+      "title": "Software Integration Developer, Birmingham",
+      "company": "Acturis",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/acturis/software-integration-developer-birmingham-birmingham-313533",
+      "match_score": 62,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/acturis/software-integration-developer-birmingham-birmingham-313533",
+      "tc_key": "acturis||software integration developer birmingham",
+      "ext_key": "arbeitnow||software-integration-developer-birmingham-birmingham-313533"
+    },
+    {
+      "title": "Software Engineer Vehicle & Connectivity (m/w/d)",
+      "company": "HEERO Motors",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/heero-motors/software-engineer-vehicle-connectivity-munich-204165",
+      "match_score": 60,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/heero-motors/software-engineer-vehicle-connectivity-munich-204165",
+      "tc_key": "heero motors||software engineer vehicle connectivity m w d",
+      "ext_key": "arbeitnow||software-engineer-vehicle-connectivity-munich-204165"
+    },
+    {
+      "title": "Node.js Engineer (blockchain experience)",
+      "company": "Ideasoft",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/ideasoft/remote-nodejs-engineer-blockchain-experience-383696",
+      "match_score": 60,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/ideasoft/remote-nodejs-engineer-blockchain-experience-383696",
+      "tc_key": "ideasoft||node js engineer blockchain experience",
+      "ext_key": "arbeitnow||remote-nodejs-engineer-blockchain-experience-383696"
+    },
+    {
+      "title": "Projektassistenz für Softwareprojekte (m/w/d) | Teilzeit/Vollzeit",
+      "company": "TenMedia GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/tenmedia-gmbh/projektassistenz-fur-softwareprojekte-teilzeit-vollzeit-berlin-443687",
+      "match_score": 60,
+      "sent_at": "2026-12-08T15:27:14Z",
+      "url_key": "arbeitnow.com/jobs/companies/tenmedia-gmbh/projektassistenz-fur-softwareprojekte-teilzeit-vollzeit-berlin-443687",
+      "tc_key": "tenmedia gmbh||projektassistenz f r softwareprojekte m w d teilzeit vollzeit",
+      "ext_key": "arbeitnow||projektassistenz-fur-softwareprojekte-teilzeit-vollzeit-berlin-443687"
     }
   ]
 }
