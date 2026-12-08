@@ -836,6 +836,61 @@
       "url_key": "arbeitnow.com/jobs/companies/promos-consult-gmbh/werkstudent-software-development-ai-berlin-313078",
       "tc_key": "promos consult gmbh||werkstudent m w d software development ai",
       "ext_key": "arbeitnow||werkstudent-software-development-ai-berlin-313078"
+    },
+    {
+      "title": "Full-Stack Developer (PH)",
+      "company": "Insight Therapy Solutions",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/insight-therapy-solutions/jobs/full-stack-developer-ph?utm_source=api",
+      "match_score": 78,
+      "sent_at": "2026-12-08T05:00:02Z",
+      "url_key": "himalayas.app/companies/insight-therapy-solutions/jobs/full-stack-developer-ph",
+      "tc_key": "insight therapy solutions||full stack developer ph",
+      "ext_key": "himalayas||https://himalayas.app/companies/insight-therapy-solutions/jobs/full-stack-developer-ph"
+    },
+    {
+      "title": "Senior Ruby on Rails Developer",
+      "company": "OpenProject GmbH",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/openproject-gmbh/jobs/senior-ruby-on-rails-developer?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-08T05:00:02Z",
+      "url_key": "himalayas.app/companies/openproject-gmbh/jobs/senior-ruby-on-rails-developer",
+      "tc_key": "openproject gmbh||senior ruby on rails developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/openproject-gmbh/jobs/senior-ruby-on-rails-developer"
+    },
+    {
+      "title": "Senior Frontend Engineer (Full Stack growth path)",
+      "company": "Ddome",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.fr/jobs/companies/ddome/senior-frontend-engineer-full-stack-growth-path-381729",
+      "match_score": 68,
+      "sent_at": "2026-12-08T05:00:02Z",
+      "url_key": "arbeitnow.fr/jobs/companies/ddome/senior-frontend-engineer-full-stack-growth-path-381729",
+      "tc_key": "ddome||senior frontend engineer full stack growth path",
+      "ext_key": "arbeitnow||senior-frontend-engineer-full-stack-growth-path-381729"
+    },
+    {
+      "title": "Senior Full Stack Developer (m/w/d)",
+      "company": "TechBiz Global GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/techbiz-global-gmbh/senior-full-stack-developer-berlin-131402",
+      "match_score": 62,
+      "sent_at": "2026-12-08T05:00:02Z",
+      "url_key": "arbeitnow.com/jobs/companies/techbiz-global-gmbh/senior-full-stack-developer-berlin-131402",
+      "tc_key": "techbiz global gmbh||senior full stack developer m w d",
+      "ext_key": "arbeitnow||senior-full-stack-developer-berlin-131402"
+    },
+    {
+      "title": "Senior Fullstack-Entwickler (m/w/d) – PHP/Symfony & React -",
+      "company": "Girona Softwareentwicklung GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/girona-softwareentwicklung-gmbh/senior-fullstack-entwickler-php-symfony-react-berlin-463703",
+      "match_score": 62,
+      "sent_at": "2026-12-08T05:00:02Z",
+      "url_key": "arbeitnow.com/jobs/companies/girona-softwareentwicklung-gmbh/senior-fullstack-entwickler-php-symfony-react-berlin-463703",
+      "tc_key": "girona softwareentwicklung gmbh||senior fullstack entwickler m w d php symfony react",
+      "ext_key": "arbeitnow||senior-fullstack-entwickler-php-symfony-react-berlin-463703"
     }
   ]
 }
