@@ -1067,6 +1067,83 @@
       "url_key": "arbeitnow.com/jobs/companies/k-tronik-gmbh/sw-architect-managementsysteme-berlin-462559",
       "tc_key": "k tronik gmbh||sw architect managementsysteme m w x",
       "ext_key": "arbeitnow||sw-architect-managementsysteme-berlin-462559"
+    },
+    {
+      "title": "Full-Stack Entwickler:in (m/w/d)",
+      "company": "KassenKompass GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/kassenkompass-gmbh/full-stack-entwicklerin-berlin-105224",
+      "match_score": 82,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/kassenkompass-gmbh/full-stack-entwicklerin-berlin-105224",
+      "tc_key": "kassenkompass gmbh||full stack entwickler in m w d",
+      "ext_key": "arbeitnow||full-stack-entwicklerin-berlin-105224"
+    },
+    {
+      "title": "Software Engineer, Front End & Design",
+      "company": "Circuithub",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-front-end-design-153695",
+      "match_score": 82,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-front-end-design-153695",
+      "tc_key": "circuithub||software engineer front end design",
+      "ext_key": "arbeitnow||remote-software-engineer-front-end-design-153695"
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Coinbase",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/coinbase/senior-software-engineer-berlin-105256",
+      "match_score": 68,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/coinbase/senior-software-engineer-berlin-105256",
+      "tc_key": "coinbase||senior software engineer",
+      "ext_key": "arbeitnow||senior-software-engineer-berlin-105256"
+    },
+    {
+      "title": "Senior Software Engineer, Operations Foundations",
+      "company": "Wolt - English",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/wolt-english/senior-software-engineer-operations-foundations-berlin-89486",
+      "match_score": 63,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/wolt-english/senior-software-engineer-operations-foundations-berlin-89486",
+      "tc_key": "wolt english||senior software engineer operations foundations",
+      "ext_key": "arbeitnow||senior-software-engineer-operations-foundations-berlin-89486"
+    },
+    {
+      "title": "Senior Full-stack Engineer",
+      "company": "Zencoder",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/zencoder/jobs/senior-full-stack-engineer?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "himalayas.app/companies/zencoder/jobs/senior-full-stack-engineer",
+      "tc_key": "zencoder||senior full stack engineer",
+      "ext_key": "himalayas||https://himalayas.app/companies/zencoder/jobs/senior-full-stack-engineer"
+    },
+    {
+      "title": "Software Engineer, Product",
+      "company": "Circuithub",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-product-324943",
+      "match_score": 62,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-product-324943",
+      "tc_key": "circuithub||software engineer product",
+      "ext_key": "arbeitnow||remote-software-engineer-product-324943"
+    },
+    {
+      "title": "Software Engineer, Applied AI",
+      "company": "Circuithub",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-applied-ai-464399",
+      "match_score": 61,
+      "sent_at": "2026-12-09T17:51:43Z",
+      "url_key": "arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-applied-ai-464399",
+      "tc_key": "circuithub||software engineer applied ai",
+      "ext_key": "arbeitnow||remote-software-engineer-applied-ai-464399"
     }
   ]
 }
