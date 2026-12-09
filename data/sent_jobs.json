@@ -968,6 +968,105 @@
       "url_key": "arbeitnow.com/jobs/companies/tenmedia-gmbh/projektassistenz-fur-softwareprojekte-teilzeit-vollzeit-berlin-443687",
       "tc_key": "tenmedia gmbh||projektassistenz f r softwareprojekte m w d teilzeit vollzeit",
       "ext_key": "arbeitnow||projektassistenz-fur-softwareprojekte-teilzeit-vollzeit-berlin-443687"
+    },
+    {
+      "title": "QA – WordPress Plugin Tester",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/qa-wordpress-plugin-tester-30/",
+      "match_score": 72,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "jobs.wordpress.net/job/qa-wordpress-plugin-tester-30",
+      "tc_key": "wordpress employer||qa wordpress plugin tester",
+      "ext_key": "wordpress_jobs||wpj_qa-wordpress-plugin-tester-30"
+    },
+    {
+      "title": "(Senior) Software Engineer - Backend",
+      "company": "Forteil GmbH - bonify",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/forteil-gmbh-bonify/senior-software-engineer-backend-berlin-79124",
+      "match_score": 68,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/forteil-gmbh-bonify/senior-software-engineer-backend-berlin-79124",
+      "tc_key": "forteil gmbh bonify||senior software engineer backend",
+      "ext_key": "arbeitnow||senior-software-engineer-backend-berlin-79124"
+    },
+    {
+      "title": "Langfuse - Senior Software Engineer, SDK",
+      "company": "Clickhouse",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/clickhouse/langfuse-senior-software-engineer-sdk-berlin-296958",
+      "match_score": 68,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/clickhouse/langfuse-senior-software-engineer-sdk-berlin-296958",
+      "tc_key": "clickhouse||langfuse senior software engineer sdk",
+      "ext_key": "arbeitnow||langfuse-senior-software-engineer-sdk-berlin-296958"
+    },
+    {
+      "title": "Senior Full-Stack Engineer - Rust & Frontend (m/w/d)",
+      "company": "Quantum-Systems GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-full-stack-engineer-rust-frontend-rostock-238920",
+      "match_score": 68,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-full-stack-engineer-rust-frontend-rostock-238920",
+      "tc_key": "quantum systems gmbh||senior full stack engineer rust frontend m w d",
+      "ext_key": "arbeitnow||senior-full-stack-engineer-rust-frontend-rostock-238920"
+    },
+    {
+      "title": "WordPress & Elementor Developer for VPS Hosting Website",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/wordpress-elementor-developer-for-vps-hosting-website/",
+      "match_score": 65,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "jobs.wordpress.net/job/wordpress-elementor-developer-for-vps-hosting-website",
+      "tc_key": "wordpress employer||wordpress elementor developer for vps hosting website",
+      "ext_key": "wordpress_jobs||wpj_wordpress-elementor-developer-for-vps-hosting-website"
+    },
+    {
+      "title": "German (de_DE) translator: post-edit a plugin readme on translate.WordPress.org (110 strings)",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings/",
+      "match_score": 65,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "jobs.wordpress.net/job/german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings",
+      "tc_key": "wordpress employer||german de de translator post edit a plugin readme on translate wordpress org 110 strings",
+      "ext_key": "wordpress_jobs||wpj_german-de_de-translator-post-edit-a-plugin-readme-on-translate-wordpress-org-110-strings"
+    },
+    {
+      "title": "Senior Software Engineer, Platform",
+      "company": "Gigs",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/gigs/senior-software-engineer-platform-berlin-85960",
+      "match_score": 62,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/gigs/senior-software-engineer-platform-berlin-85960",
+      "tc_key": "gigs||senior software engineer platform",
+      "ext_key": "arbeitnow||senior-software-engineer-platform-berlin-85960"
+    },
+    {
+      "title": "AI Engineer intern (x/f/m) - Berlin",
+      "company": "Doctolib",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/doctolib/ai-engineer-intern-berlin-67081",
+      "match_score": 60,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/doctolib/ai-engineer-intern-berlin-67081",
+      "tc_key": "doctolib||ai engineer intern x f m berlin",
+      "ext_key": "arbeitnow||ai-engineer-intern-berlin-67081"
+    },
+    {
+      "title": "SW-Architect Managementsysteme (m/w/x)",
+      "company": "K-tronik GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/k-tronik-gmbh/sw-architect-managementsysteme-berlin-462559",
+      "match_score": 60,
+      "sent_at": "2026-12-09T01:48:34Z",
+      "url_key": "arbeitnow.com/jobs/companies/k-tronik-gmbh/sw-architect-managementsysteme-berlin-462559",
+      "tc_key": "k tronik gmbh||sw architect managementsysteme m w x",
+      "ext_key": "arbeitnow||sw-architect-managementsysteme-berlin-462559"
     }
   ]
 }
