@@ -1243,6 +1243,50 @@
       "url_key": "arbeitnow.com/jobs/companies/elvera/founding-engineer-munich-230531",
       "tc_key": "elvera||founding engineer",
       "ext_key": "arbeitnow||founding-engineer-munich-230531"
+    },
+    {
+      "title": "Product Engineer",
+      "company": "Endear",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/endear/jobs/product-engineer?utm_source=api",
+      "match_score": 88,
+      "sent_at": "2026-12-10T19:32:29Z",
+      "url_key": "himalayas.app/companies/endear/jobs/product-engineer",
+      "tc_key": "endear||product engineer",
+      "ext_key": "himalayas||https://himalayas.app/companies/endear/jobs/product-engineer"
+    },
+    {
+      "title": "Software Engineer (L2), Applied Search",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8003041",
+      "match_score": 85,
+      "sent_at": "2026-12-10T19:32:29Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8003041",
+      "tc_key": "twilio||software engineer l2 applied search",
+      "ext_key": "greenhouse_direct||gh_twilio_8003041"
+    },
+    {
+      "title": "Senior Vue Developer",
+      "company": "lemon.io",
+      "source": "workingnomads",
+      "apply_url": "https://www.workingnomads.com/job/go/2087212/",
+      "match_score": 68,
+      "sent_at": "2026-12-10T19:32:29Z",
+      "url_key": "workingnomads.com/job/go/2087212",
+      "tc_key": "lemon io||senior vue developer",
+      "ext_key": "workingnomads||wn_2087212"
+    },
+    {
+      "title": "OutSystems Engineer",
+      "company": "Cardinal Health",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/cardinal-health/jobs/outsystems-engineer?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-10T19:32:29Z",
+      "url_key": "himalayas.app/companies/cardinal-health/jobs/outsystems-engineer",
+      "tc_key": "cardinal health||outsystems engineer",
+      "ext_key": "himalayas||https://himalayas.app/companies/cardinal-health/jobs/outsystems-engineer"
     }
   ]
 }
