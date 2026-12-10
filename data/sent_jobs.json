@@ -1144,6 +1144,105 @@
       "url_key": "arbeitnow.com/jobs/companies/circuithub/remote-software-engineer-applied-ai-464399",
       "tc_key": "circuithub||software engineer applied ai",
       "ext_key": "arbeitnow||remote-software-engineer-applied-ai-464399"
+    },
+    {
+      "title": "Software Engineer II, Authn B2C Login - Social Connections (Auth0)",
+      "company": "Okta",
+      "source": "greenhouse_direct",
+      "apply_url": "https://www.okta.com/company/careers/opportunity/8458119?gh_jid=8458119",
+      "match_score": 82,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "okta.com/company/careers/opportunity/8458119",
+      "tc_key": "okta||software engineer ii authn b2c login social connections auth0",
+      "ext_key": "greenhouse_direct||gh_okta_8458119"
+    },
+    {
+      "title": "Software Development Engineer 3",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8306760",
+      "match_score": 82,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8306760",
+      "tc_key": "twilio||software development engineer 3",
+      "ext_key": "greenhouse_direct||gh_twilio_8306760"
+    },
+    {
+      "title": "Software Engineer (R37)",
+      "company": "R1 RCM",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/r1-rcm/jobs/software-engineer-r37?utm_source=api",
+      "match_score": 78,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "himalayas.app/companies/r1-rcm/jobs/software-engineer-r37",
+      "tc_key": "r1 rcm||software engineer r37",
+      "ext_key": "himalayas||https://himalayas.app/companies/r1-rcm/jobs/software-engineer-r37"
+    },
+    {
+      "title": "PHP Developer",
+      "company": "5centsCDN",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/5centscdn/jobs/php-developer?utm_source=api",
+      "match_score": 78,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "himalayas.app/companies/5centscdn/jobs/php-developer",
+      "tc_key": "5centscdn||php developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/5centscdn/jobs/php-developer"
+    },
+    {
+      "title": "Remote Software Engineers.",
+      "company": "Quantum Strides LLC",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/quantum-strides-llc/jobs/remote-software-engineers?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "himalayas.app/companies/quantum-strides-llc/jobs/remote-software-engineers",
+      "tc_key": "quantum strides llc||remote software engineers",
+      "ext_key": "himalayas||https://himalayas.app/companies/quantum-strides-llc/jobs/remote-software-engineers"
+    },
+    {
+      "title": "Software Engineer, International",
+      "company": "Ramp",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/ramp/be75224c-854c-4a55-9da5-62ca2dcc09df/application",
+      "match_score": 68,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "jobs.ashbyhq.com/ramp/be75224c-854c-4a55-9da5-62ca2dcc09df/application",
+      "tc_key": "ramp||software engineer international",
+      "ext_key": "ashby_direct||ashby_ramp_be75224c-854c-4a55-9da5-62ca2dcc09df"
+    },
+    {
+      "title": "Software Engineering Intern (AI-assisted development)",
+      "company": "Sunrock Investments B.V.",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.nl/jobs/companies/sunrock-investments-bv/software-engineering-intern-ai-assisted-development-amsterdam-285584",
+      "match_score": 68,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "arbeitnow.nl/jobs/companies/sunrock-investments-bv/software-engineering-intern-ai-assisted-development-amsterdam-285584",
+      "tc_key": "sunrock investments b v||software engineering intern ai assisted development",
+      "ext_key": "arbeitnow||software-engineering-intern-ai-assisted-development-amsterdam-285584"
+    },
+    {
+      "title": "QA Engineer",
+      "company": "nice",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/nice/qa-engineer-80684",
+      "match_score": 62,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/nice/qa-engineer-80684",
+      "tc_key": "nice||qa engineer",
+      "ext_key": "arbeitnow||qa-engineer-80684"
+    },
+    {
+      "title": "Founding Engineer",
+      "company": "Elvera",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/elvera/founding-engineer-munich-230531",
+      "match_score": 62,
+      "sent_at": "2026-12-10T06:13:56Z",
+      "url_key": "arbeitnow.com/jobs/companies/elvera/founding-engineer-munich-230531",
+      "tc_key": "elvera||founding engineer",
+      "ext_key": "arbeitnow||founding-engineer-munich-230531"
     }
   ]
 }
