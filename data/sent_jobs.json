@@ -1287,6 +1287,72 @@
       "url_key": "himalayas.app/companies/cardinal-health/jobs/outsystems-engineer",
       "tc_key": "cardinal health||outsystems engineer",
       "ext_key": "himalayas||https://himalayas.app/companies/cardinal-health/jobs/outsystems-engineer"
+    },
+    {
+      "title": "UI/UX Software Engineer",
+      "company": "Se3",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/se3/ui-ux-software-engineer-munich-86585",
+      "match_score": 88,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "arbeitnow.com/jobs/companies/se3/ui-ux-software-engineer-munich-86585",
+      "tc_key": "se3||ui ux software engineer",
+      "ext_key": "arbeitnow||ui-ux-software-engineer-munich-86585"
+    },
+    {
+      "title": "Move to New Zealand - Senior Software Engineer",
+      "company": "Propellerhead",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/propellerhead/move-to-new-zealand-senior-software-engineer-munich-278213",
+      "match_score": 82,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "arbeitnow.com/jobs/companies/propellerhead/move-to-new-zealand-senior-software-engineer-munich-278213",
+      "tc_key": "propellerhead||move to new zealand senior software engineer",
+      "ext_key": "arbeitnow||move-to-new-zealand-senior-software-engineer-munich-278213"
+    },
+    {
+      "title": "Mobile Engineer - React Native (100% Remote) - Worldwide",
+      "company": "Tether Operations Limited",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/tether-operations-limited/mobile-engineer-react-native-100-remote-worldwide-united-kindom-458084",
+      "match_score": 72,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/tether-operations-limited/mobile-engineer-react-native-100-remote-worldwide-united-kindom-458084",
+      "tc_key": "tether operations limited||mobile engineer react native 100 remote worldwide",
+      "ext_key": "arbeitnow||mobile-engineer-react-native-100-remote-worldwide-united-kindom-458084"
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "Vantage",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/163157-full-stack-engineer-11",
+      "match_score": 68,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "jobicy.com/jobs/163157-full-stack-engineer-11",
+      "tc_key": "vantage||full stack engineer",
+      "ext_key": "jobicy||163157"
+    },
+    {
+      "title": "Software Engineer (L2) Supernetwork",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8494651",
+      "match_score": 68,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8494651",
+      "tc_key": "twilio||software engineer l2 supernetwork",
+      "ext_key": "greenhouse_direct||gh_twilio_8494651"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Resend",
+      "source": "ashby_direct",
+      "apply_url": "https://jobs.ashbyhq.com/resend/2e0dc09e-72be-4f3f-add3-769a43537ab8/application",
+      "match_score": 68,
+      "sent_at": "2026-12-19T11:09:32Z",
+      "url_key": "jobs.ashbyhq.com/resend/2e0dc09e-72be-4f3f-add3-769a43537ab8/application",
+      "tc_key": "resend||software engineer",
+      "ext_key": "ashby_direct||ashby_resend_2e0dc09e-72be-4f3f-add3-769a43537ab8"
     }
   ]
 }
