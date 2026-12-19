@@ -129,29 +129,25 @@ Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array), "cover_
         linkedin = contact.get("linkedin", settings.CANDIDATE_LINKEDIN)
 
         summary = (
-            f"Results-driven <strong>Software Engineer & Senior Frontend Specialist</strong> with 4+ years of hands-on experience "
-            f"crafting high-performance, accessible, and scalable web applications tailored for <strong>{job_title}</strong> at <strong>{company}</strong>. "
-            f"Deeply specialized in <strong>React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, and RESTful API integrations</strong>. "
-            f"Proven record of slashing page load times by 45% (Lighthouse 95+), increasing organic search traffic by 40%, and delivering "
-            f"production features at 2x velocity using AI-accelerated workflows (Cursor AI, Claude 3.7)."
+            f"Software Engineer &amp; CMS Engineer with 4+ years of practical experience building responsive web applications, "
+            f"custom WordPress/WooCommerce platforms, and modern frontend interfaces tailored for <strong>{job_title}</strong> at <strong>{company}</strong>. "
+            f"Skilled in React.js, Next.js, TypeScript, Tailwind CSS, PHP, and REST APIs, and experienced using AI tools "
+            f"(Claude AI, Antigravity, Cursor, Kiro, and ChatGPT) to deliver clean, maintainable work reliably."
         )
 
         bullets = [
-            f"Architected and deployed responsive web applications and component systems using React.js, Next.js, and TypeScript, directly aligning with {company}'s tech standards.",
-            "Conducted Core Web Vitals audits, code splitting, and bundle optimizations, slashing average load times by 45% with 95+ Lighthouse performance scores.",
-            "Connected complex third-party RESTful APIs, state stores (Redux Toolkit/Zustand), and payment integrations into seamless UI workflows.",
-            "Leveraged AI-assisted development tools (Cursor AI, Claude 3.7) to accelerate feature delivery cycles by 2x while maintaining high code quality."
+            f"Build and maintain responsive web applications and UI components using React.js, Next.js, TypeScript, and Tailwind CSS aligned with {company}'s stack.",
+            "Develop custom WordPress themes, WooCommerce storefronts, and Headless CMS setups integrated with third-party REST APIs.",
+            "Use AI engineering tools (Claude AI, Antigravity, Cursor, Kiro, ChatGPT) to speed up prototyping, debugging, and clean code delivery."
         ]
 
         cover_letter = f"""Dear Hiring Team at {company},
 
-I am writing to express my strong enthusiasm for the {job_title} position at {company}. With over 4 years of hands-on software engineering experience specializing in modern frontend architectures (React.js, Next.js, TypeScript, Tailwind CSS) and robust web applications, I am eager to contribute immediately to {company}'s engineering objectives.
+I am writing to express my interest in the {job_title} position at {company}. As a Software Engineer and CMS Engineer with over 4 years of hands-on experience in React.js, Next.js, TypeScript, Tailwind CSS, WordPress, and PHP, I enjoy building fast, reliable, and easy-to-maintain web products.
 
-Throughout my career, I have focused on building performant, responsive web applications, optimizing Core Web Vitals to achieve 95+ Lighthouse scores, and building seamless RESTful API architectures that scale reliably. In my recent roles, I architected over 20 responsive web applications, cut page load times by 45%, and integrated complex APIs and headless CMS backends.
+In my recent work, I have built responsive web applications, custom WordPress and WooCommerce platforms, and clean REST API integrations for remote teams and clients. I also actively work with modern AI development tools — including Claude AI, Antigravity, Cursor, Kiro, and ChatGPT — to prototype, debug, and ship production features efficiently while keeping code quality high.
 
-What excites me most about {company} is your technical vision and commitment to engineering excellence. The requirements outlined in your job description for {job_title} align directly with my hands-on background in modern component design, clean code standards, and agile remote collaboration.
-
-I welcome the opportunity to discuss how my technical skills and proactive engineering approach can help {company} achieve its product milestones. Thank you for your time and consideration.
+The requirements for {job_title} at {company} align well with my background in modern frontend and CMS engineering. I would appreciate the opportunity to discuss how I can contribute to your team.
 
 Sincerely,
 

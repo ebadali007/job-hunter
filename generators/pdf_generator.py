@@ -1,3 +1,4 @@
+import base64
 import os
 import re
 import datetime
@@ -136,10 +137,28 @@ class PDFGenerator:
             }
         ])
 
+        photo_data_uri = ""
+        photo_path = self.templates_dir / "ebad_ali_photo.jpg"
+        if photo_path.exists():
+            try:
+                encoded = base64.b64encode(photo_path.read_bytes()).decode("ascii")
+                photo_data_uri = f"data:image/jpeg;base64,{encoded}"
+            except Exception:
+                photo_data_uri = ""
+
+        skill_bars = profile.get("skill_bars", [
+            {"name": "React.js / Next.js", "level": 90},
+            {"name": "TypeScript / JavaScript", "level": 88},
+            {"name": "WordPress / CMS Engineering", "level": 92},
+            {"name": "HTML5 / CSS3 / Tailwind", "level": 94},
+            {"name": "REST APIs & PHP", "level": 82},
+            {"name": "AI Tools (Claude, Cursor, Antigravity, Kiro, ChatGPT)", "level": 92},
+        ])
+
         template = self.jinja_env.get_template("ebad_ali_cv.html")
         rendered_html = template.render(
             name=name,
-            title=profile.get("title", "Software Engineer & Senior Frontend Specialist"),
+            title=profile.get("title", "Software Engineer & CMS Engineer"),
             target_company=company,
             target_role=job_title,
             location=location,
@@ -148,6 +167,8 @@ class PDFGenerator:
             linkedin=linkedin,
             github=github,
             portfolio=portfolio,
+            photo_data_uri=photo_data_uri,
+            skill_bars=skill_bars,
             summary=summary,
             experience=experience,
             skills=skills,
