@@ -74,6 +74,7 @@ Respond with valid JSON ONLY:
                 data = resp.json()
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(text)
+            print(f"[DocumentTailor] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Gemini tailoring notice: {e}")
         return None
@@ -103,6 +104,7 @@ Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array), "cover_
             if resp.status_code == 200:
                 data = resp.json()
                 return json.loads(data["choices"][0]["message"]["content"])
+            print(f"[DocumentTailor] Groq HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Groq tailoring notice: {e}")
         return None

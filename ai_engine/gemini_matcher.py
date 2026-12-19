@@ -47,14 +47,15 @@ class GeminiJobMatcher:
         t_lower = job_title.lower()
         d_lower = job_desc[:4000].lower()
 
-        # 1. Seniority Overreach (> 8 YOE / Staff / Leadership)
+        # 1. Seniority Overreach (> 8 YOE / Staff / Leadership) or Junior/Intern mismatch
         staff_titles = [
             "staff", "principal", "director", "vp ", "vice president", "chief architect",
-            "head of engineering", "engineering manager", "lead systems"
+            "head of engineering", "engineering manager", "lead systems", "architect",
+            "intern", "internship", "graduate"
         ]
         for st in staff_titles:
-            if st in t_lower:
-                return f"Seniority mismatch: Role requires {st.upper()} level (8-12+ years experience)."
+            if st in t_lower and not (st == "architect" and any(fe in t_lower for fe in ("frontend", "front-end", "ui"))):
+                return f"Seniority/role level mismatch: Role targets {st.upper()} level."
 
         # 2. Incompatible Technology Stacks (C++, Rust, Embedded, Pure Java/Go/SAP/ERP backend)
         incompatible_tech = [
@@ -75,7 +76,7 @@ class GeminiJobMatcher:
             "support engineer", "it support", "systems administrator", "demo architect",
             "ux / ui designer", "ui/ux designer", "ux/ui designer", "designer", "product designer", "graphic designer",
             "product manager", "program manager", "project manager", "manager", "solutions architect", "solutions engineer",
-            "forward deployed", "security", "embedded", "autopilot", "chief engineer", "backend engineer", "backend developer"
+            "forward deployed", "security", "embedded", "autopilot", "chief engineer", "backend"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
@@ -144,6 +145,7 @@ Respond ONLY with a valid JSON object matching this schema:
                     "skill_gaps": parsed.get("skill_gaps", []),
                     "summary": parsed.get("summary", "")
                 }
+            print(f"[GeminiMatcher] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[GeminiMatcher] Gemini API notice: {e}")
         return None
@@ -187,6 +189,7 @@ Output JSON ONLY:
                     "skill_gaps": parsed.get("skill_gaps", []),
                     "summary": parsed.get("summary", "")
                 }
+            print(f"[GeminiMatcher] Groq HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[GeminiMatcher] Groq API notice: {e}")
         return None

@@ -278,6 +278,7 @@ class JobHunterOrchestrator:
             "scraped": len(candidate_jobs),
             "new": new_jobs_count,
             "high_matches": len(qualified_jobs),
+            "tailored": len(tailored_pack),
             "emailed": emailed_count,
             "duration": duration,
         }

@@ -64,15 +64,24 @@ def main():
 
     if args.hunt:
         print("[CLI Mode] Launching autonomous job hunting cycle...")
+        exit_code = 0
         try:
             orchestrator = JobHunterOrchestrator()
             result = orchestrator.run_hunt()
             print(f"\n[CLI Mode] Finished: {result}")
+            if (
+                settings.ENABLE_EMAIL_DIGEST
+                and result.get("tailored", 0) > 0
+                and result.get("emailed", 0) == 0
+            ):
+                print("\n[CLI Mode ERROR] Tailored jobs were ready, but email dispatch failed!")
+                exit_code = 1
         except Exception as e:
             print(f"\n[CLI Mode Notice] Cycle encountered notice: {e}")
             import traceback
             traceback.print_exc()
-        sys.exit(0)
+            exit_code = 1
+        sys.exit(exit_code)
 
     if args.check_email:
         print("[CLI Mode] Checking Gmail inbox for recruiter communications...")

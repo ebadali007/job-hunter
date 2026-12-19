@@ -1,4 +1,7 @@
 import smtplib
+import socket
+import ssl
+import time
 import os
 import json
 import html
@@ -6,19 +9,59 @@ import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.application import MIMEApplication
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional, Tuple
 from config.settings import settings
+
+
+def _create_ipv4_connection(host: str, port: int, timeout: float, source_address=None) -> socket.socket:
+    """Resolve IPv4 addresses first to avoid broken/un-PTR'd IPv6 drops on cloud runners."""
+    if timeout is not None and not timeout:
+        raise ValueError("Non-blocking socket (timeout=0) is not supported")
+    last_err: Optional[Exception] = None
+    try:
+        infos = socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM)
+        for af, socktype, proto, _, sa in infos:
+            sock = None
+            try:
+                sock = socket.socket(af, socktype, proto)
+                if timeout is not None:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+                sock.connect(sa)
+                return sock
+            except OSError as err:
+                last_err = err
+                if sock is not None:
+                    sock.close()
+    except OSError as err:
+        last_err = err
+    if last_err is not None:
+        return socket.create_connection((host, port), timeout, source_address)
+    return socket.create_connection((host, port), timeout, source_address)
+
+
+class _IPv4SMTP(smtplib.SMTP):
+    def _get_socket(self, host, port, timeout):
+        return _create_ipv4_connection(host, port, timeout, self.source_address)
+
+
+class _IPv4SMTP_SSL(smtplib.SMTP_SSL):
+    def _get_socket(self, host, port, timeout):
+        sock = _create_ipv4_connection(host, port, timeout, self.source_address)
+        return self.context.wrap_socket(sock, server_hostname=self._host)
 
 
 class EmailDigestSender:
     def __init__(self):
         self.smtp_server = "smtp.gmail.com"
         self.smtp_port = 587
-        self.username = settings.GMAIL_USER
-        self.password = settings.GMAIL_APP_PASSWORD
+        self.smtp_ssl_port = 465
+        self.username = (settings.GMAIL_USER or "").strip()
+        self.password = (settings.GMAIL_APP_PASSWORD or "").replace(" ", "").strip()
         # Send to both candidate email and notify email (no duplicates)
         recips = []
-        for e in [settings.CANDIDATE_EMAIL, settings.NOTIFY_EMAIL, settings.GMAIL_USER]:
+        for e in [settings.CANDIDATE_EMAIL, settings.NOTIFY_EMAIL, self.username]:
             if e and e.strip() and e.strip() not in recips:
                 recips.append(e.strip())
         self.recipients = recips
@@ -26,6 +69,91 @@ class EmailDigestSender:
 
     def is_configured(self) -> bool:
         return bool(self.username and self.password and len(self.password) >= 16)
+
+    def _dispatch_smtp(self, msg: MIMEMultipart, timeout: int = 60) -> Tuple[bool, str]:
+        """
+        Try implicit TLS (465) then STARTTLS (587) over IPv4 with retry.
+        Returns (success, failed_stage).
+        """
+        ctx = ssl.create_default_context()
+        transports = [
+            ("ssl_465", lambda: _IPv4SMTP_SSL(self.smtp_server, self.smtp_ssl_port, timeout=timeout, context=ctx)),
+            ("starttls_587", lambda: _IPv4SMTP(self.smtp_server, self.smtp_port, timeout=timeout)),
+            ("ssl_465_retry", lambda: _IPv4SMTP_SSL(self.smtp_server, self.smtp_ssl_port, timeout=timeout, context=ctx)),
+        ]
+
+        last_stage = "unknown"
+        for idx, (mode, factory) in enumerate(transports):
+            if idx > 0:
+                time.sleep(2)
+            stage = "connect"
+            try:
+                with factory() as server:
+                    if mode == "starttls_587":
+                        stage = "ehlo_pre_tls"
+                        server.ehlo()
+                        stage = "starttls"
+                        server.starttls(context=ctx)
+                        stage = "ehlo_post_tls"
+                        server.ehlo()
+                    else:
+                        stage = "ehlo"
+                        server.ehlo()
+                    stage = "login"
+                    server.login(self.username, self.password)
+                    stage = "send_message"
+                    server.send_message(msg, to_addrs=self.recipients)
+                return True, ""
+            except Exception as e:
+                last_stage = stage
+                print(f"[EmailDigestSender] Transport {mode} failed at stage '{stage}': {type(e).__name__}: {e}")
+        return False, last_stage
+
+    def _build_digest_message(
+        self,
+        top_jobs: List[Dict[str, Any]],
+        today_str: str,
+        include_attachments: bool = True,
+        part_label: str = "",
+    ) -> Tuple[MIMEMultipart, int, int]:
+        msg = MIMEMultipart("mixed")
+        suffix = f" ({part_label})" if part_label else ""
+        msg["Subject"] = (
+            f"🎯 {len(top_jobs)} New Fresh Jobs (<24h) + Tailored CVs & Cover Letters{suffix} — {today_str}"
+        )
+        msg["From"] = f"Global Job Hunter AI <{self.username}>"
+        msg["To"] = self.recipient
+
+        html_body = self._build_html_report(top_jobs, today_str, include_attachments=include_attachments)
+        msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+        total_bytes = 0
+        attached_count = 0
+        if include_attachments:
+            # Attach individual tailored CV + Cover Letter PDF for EVERY job (up to Gmail 17MB raw safety cap)
+            max_raw_bytes = 17 * 1024 * 1024
+            for job in top_jobs:
+                cv_path = job.get("tailored_cv_path")
+                cl_path = job.get("tailored_cl_path")
+                for file_path in [cv_path, cl_path]:
+                    if file_path and os.path.exists(file_path):
+                        try:
+                            fsize = os.path.getsize(file_path)
+                            if total_bytes + fsize > max_raw_bytes:
+                                print(f"[EmailDigestSender] Attachment size cap reached, skipping {file_path}")
+                                continue
+                            with open(file_path, "rb") as f:
+                                raw = f.read()
+                            fname = os.path.basename(file_path)
+                            part = MIMEApplication(raw, _subtype="pdf", Name=fname)
+                            part["Content-Disposition"] = f'attachment; filename="{fname}"'
+                            msg.attach(part)
+                            total_bytes += fsize
+                            attached_count += 1
+                        except Exception as ex:
+                            print(f"[EmailDigestSender] Warning attaching file {file_path}: {ex}")
+
+        return msg, attached_count, total_bytes
 
     def send_daily_digest(self, top_jobs: List[Dict[str, Any]]) -> bool:
         """
@@ -41,56 +169,43 @@ class EmailDigestSender:
             return False
 
         today_str = datetime.datetime.now().strftime("%d %b %Y")
-        msg = MIMEMultipart("mixed")
-        msg["Subject"] = (
-            f"🎯 {len(top_jobs)} New Fresh Jobs (<24h) + Tailored CVs & Cover Letters — {today_str}"
-        )
-        msg["From"] = f"Global Job Hunter AI <{self.username}>"
-        msg["To"] = self.recipient
+        msg, attached_count, total_bytes = self._build_digest_message(top_jobs, today_str, include_attachments=True)
 
-        html_body = self._build_html_report(top_jobs, today_str)
-        msg.attach(MIMEText(html_body, "html", "utf-8"))
-
-        # Attach individual tailored CV + Cover Letter PDF for EVERY job (up to Gmail 17MB raw safety cap)
-        max_raw_bytes = 17 * 1024 * 1024
-        total_bytes = 0
-        attached_count = 0
-
-        for job in top_jobs:
-            cv_path = job.get("tailored_cv_path")
-            cl_path = job.get("tailored_cl_path")
-            for file_path in [cv_path, cl_path]:
-                if file_path and os.path.exists(file_path):
-                    try:
-                        fsize = os.path.getsize(file_path)
-                        if total_bytes + fsize > max_raw_bytes:
-                            print(f"[EmailDigestSender] Attachment size cap reached, skipping {file_path}")
-                            continue
-                        with open(file_path, "rb") as f:
-                            raw = f.read()
-                        fname = os.path.basename(file_path)
-                        part = MIMEApplication(raw, _subtype="pdf", Name=fname)
-                        part["Content-Disposition"] = f'attachment; filename="{fname}"'
-                        msg.attach(part)
-                        total_bytes += fsize
-                        attached_count += 1
-                    except Exception as ex:
-                        print(f"[EmailDigestSender] Warning attaching file {file_path}: {ex}")
-
-        try:
-            with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=60) as server:
-                server.starttls()
-                server.login(self.username, self.password)
-                server.send_message(msg, to_addrs=self.recipients)
+        ok, failed_stage = self._dispatch_smtp(msg, timeout=60)
+        if ok:
             mb = round(total_bytes / (1024 * 1024), 2)
             print(
                 f"[EmailDigestSender] Daily report sent to {self.recipient} "
                 f"({len(top_jobs)} jobs, {attached_count} PDFs attached, {mb} MB)."
             )
             return True
-        except Exception as e:
-            print(f"[EmailDigestSender] Failed to send email: {e}")
-            return False
+
+        # If failure happened while sending the large MIME payload, split into smaller batches or send HTML-only fallback
+        if failed_stage == "send_message" and len(top_jobs) > 5:
+            print("[EmailDigestSender] Retrying by splitting attachments into 2 smaller emails...")
+            mid = len(top_jobs) // 2
+            chunks = [("Part 1/2", top_jobs[:mid]), ("Part 2/2", top_jobs[mid:])]
+            all_chunks_ok = True
+            for label, chunk in chunks:
+                c_msg, c_att, c_bytes = self._build_digest_message(chunk, today_str, include_attachments=True, part_label=label)
+                c_ok, _ = self._dispatch_smtp(c_msg, timeout=60)
+                if not c_ok:
+                    all_chunks_ok = False
+                    break
+            if all_chunks_ok:
+                print(f"[EmailDigestSender] Daily report sent in 2 batches to {self.recipient} ({len(top_jobs)} jobs).")
+                return True
+
+        if failed_stage == "send_message":
+            print("[EmailDigestSender] Retrying HTML digest without PDF attachments (PDFs available in GitHub Actions Artifacts)...")
+            no_att_msg, _, _ = self._build_digest_message(top_jobs, today_str, include_attachments=False)
+            ok_no_att, _ = self._dispatch_smtp(no_att_msg, timeout=60)
+            if ok_no_att:
+                print(f"[EmailDigestSender] Daily HTML report (without attachments) sent to {self.recipient} ({len(top_jobs)} jobs).")
+                return True
+
+        print("[EmailDigestSender] Failed to send email across all SMTP transports.")
+        return False
 
     def send_recruiter_alert(self, reply: Dict[str, Any]) -> bool:
         """Sends instant high-priority alert when an interview/recruiter email is detected."""
@@ -121,17 +236,27 @@ class EmailDigestSender:
         """
         msg.attach(MIMEText(html_doc, "html", "utf-8"))
 
-        try:
-            with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=30) as server:
-                server.starttls()
-                server.login(self.username, self.password)
-                server.send_message(msg, to_addrs=self.recipients)
-            return True
-        except Exception as e:
-            print(f"[EmailDigestSender] Recruiter alert send error: {e}")
-            return False
+        ok, _ = self._dispatch_smtp(msg, timeout=30)
+        return ok
 
-    def _build_html_report(self, jobs: List[Dict[str, Any]], today_str: str) -> str:
+    def _build_html_report(
+        self,
+        jobs: List[Dict[str, Any]],
+        today_str: str,
+        include_attachments: bool = True,
+    ) -> str:
+        run_id = os.getenv("GITHUB_RUN_ID", "").strip()
+        repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+        artifacts_banner = ""
+        if not include_attachments and run_id and repo:
+            run_url = html.escape(f"https://github.com/{repo}/actions/runs/{run_id}")
+            artifacts_banner = f"""
+            <div style="background:#1e293b; border:1px solid #f59e0b; border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#fde68a;">
+                📎 <b>Note:</b> Gmail rejected large PDF attachments from the cloud runner, so all tailored CV &amp; Cover Letter PDFs were saved as a ZIP in GitHub Actions:
+                <a href="{run_url}" style="color:#38bdf8; font-weight:bold;">Download daily-tailored-cv-pack ZIP →</a>
+            </div>
+            """
+
         job_cards_html = ""
         for idx, job in enumerate(jobs, start=1):
             num_label = f"{idx:02d}"
@@ -227,6 +352,7 @@ class EmailDigestSender:
                 </div>
 
                 <div style="margin-bottom:24px;">
+                    {artifacts_banner}
                     {job_cards_html}
                 </div>
 
