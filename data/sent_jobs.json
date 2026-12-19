@@ -1353,6 +1353,28 @@
       "url_key": "jobs.ashbyhq.com/resend/2e0dc09e-72be-4f3f-add3-769a43537ab8/application",
       "tc_key": "resend||software engineer",
       "ext_key": "ashby_direct||ashby_resend_2e0dc09e-72be-4f3f-add3-769a43537ab8"
+    },
+    {
+      "title": "AI Software Engineer Associate",
+      "company": "General Dynamics Information Technology",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/ai-software-engineer-associate?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-19T19:43:39Z",
+      "url_key": "himalayas.app/companies/general-dynamics-information-technology/jobs/ai-software-engineer-associate",
+      "tc_key": "general dynamics information technology||ai software engineer associate",
+      "ext_key": "himalayas||https://himalayas.app/companies/general-dynamics-information-technology/jobs/ai-software-engineer-associate"
+    },
+    {
+      "title": "Senior Business Systems Engineer",
+      "company": "Volta",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/volta/senior-business-systems-engineer-united-kingdom-london-hybrid-191774",
+      "match_score": 60,
+      "sent_at": "2026-12-19T19:43:39Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/volta/senior-business-systems-engineer-united-kingdom-london-hybrid-191774",
+      "tc_key": "volta||senior business systems engineer",
+      "ext_key": "arbeitnow||senior-business-systems-engineer-united-kingdom-london-hybrid-191774"
     }
   ]
 }
