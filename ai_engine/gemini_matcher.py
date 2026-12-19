@@ -68,15 +68,17 @@ class GeminiJobMatcher:
             if it in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "react", "next.js", "wordpress")):
                 return f"Tech stack mismatch: Role focuses primarily on {it.strip().upper()} rather than Frontend/Web systems."
 
-        # 3. Non-Engineering / Non-Web Roles
+        # 3. Non-Engineering / Non-Web / Hardware Roles
         non_dev = [
-            "product owner", "scrum master", "qa manual", "sales engineer", "account executive",
-            "data analyst", "data engineer", "data scientist", "devops", "site reliability", "sre",
-            "platform engineer", "database", "recruiter", "recruiting", "customer success",
-            "support engineer", "it support", "systems administrator", "demo architect",
+            "product owner", "scrum master", "qa manual", "qa automation", "test engineer",
+            "sales engineer", "account executive", "data analyst", "data engineer", "data scientist",
+            "devops", "site reliability", "sre", "platform engineer", "infrastructure engineer",
+            "database", "recruiter", "recruiting", "customer success", "support engineer",
+            "it support", "systems administrator", "network engineer", "demo architect",
             "ux / ui designer", "ui/ux designer", "ux/ui designer", "designer", "product designer", "graphic designer",
             "product manager", "program manager", "project manager", "manager", "solutions architect", "solutions engineer",
-            "forward deployed", "security", "embedded", "autopilot", "chief engineer", "backend"
+            "forward deployed", "security", "embedded", "autopilot", "chief engineer", "backend",
+            "electrical", "cad ", "civil engineer", "flight control", "plc", "scada", "hardware", "robotics"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
