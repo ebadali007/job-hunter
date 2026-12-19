@@ -2,6 +2,7 @@ import json
 import requests
 from typing import Dict, Any, Optional
 from config.settings import settings
+from ai_engine import is_provider_in_cooldown, mark_provider_cooldown, parse_llm_json
 
 class DocumentTailor:
     def __init__(self):
@@ -21,12 +22,12 @@ class DocumentTailor:
         Generates tailored ATS resume summary, customized bullet points,
         and personalized cover letter.
         """
-        if self.gemini_key and len(self.gemini_key) > 5:
+        if self.gemini_key and len(self.gemini_key) > 5 and not is_provider_in_cooldown("gemini"):
             res = self._tailor_via_gemini(job_title, company, job_description, cv_text)
             if res:
                 return res
 
-        if self.groq_key and len(self.groq_key) > 5:
+        if self.groq_key and len(self.groq_key) > 5 and not is_provider_in_cooldown("groq"):
             res = self._tailor_via_groq(job_title, company, job_description, cv_text)
             if res:
                 return res
@@ -73,8 +74,13 @@ Respond with valid JSON ONLY:
             if resp.status_code == 200:
                 data = resp.json()
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(text)
-            print(f"[DocumentTailor] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
+                parsed = parse_llm_json(text)
+                if parsed:
+                    return parsed
+            else:
+                if resp.status_code == 429:
+                    mark_provider_cooldown("gemini", 65.0)
+                print(f"[DocumentTailor] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Gemini tailoring notice: {e}")
         return None
@@ -103,8 +109,13 @@ Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array), "cover_
             resp = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=14)
             if resp.status_code == 200:
                 data = resp.json()
-                return json.loads(data["choices"][0]["message"]["content"])
-            print(f"[DocumentTailor] Groq HTTP {resp.status_code}: {resp.text[:200]}")
+                parsed = parse_llm_json(data["choices"][0]["message"]["content"])
+                if parsed:
+                    return parsed
+            else:
+                if resp.status_code == 429:
+                    mark_provider_cooldown("groq", 30.0)
+                print(f"[DocumentTailor] Groq HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Groq tailoring notice: {e}")
         return None

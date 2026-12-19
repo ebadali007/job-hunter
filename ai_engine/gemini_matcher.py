@@ -3,6 +3,7 @@ import re
 import requests
 from typing import Dict, Any, List, Tuple, Optional
 from config.settings import settings
+from ai_engine import is_provider_in_cooldown, mark_provider_cooldown, parse_llm_json
 
 class GeminiJobMatcher:
     def __init__(self):
@@ -27,14 +28,14 @@ class GeminiJobMatcher:
                 "summary": f"Disqualified: {disqualification}"
             }
 
-        # Try Gemini API if key is set
-        if self.gemini_key and len(self.gemini_key) > 5:
+        # Try Gemini API if key is set and not in 429 cooldown
+        if self.gemini_key and len(self.gemini_key) > 5 and not is_provider_in_cooldown("gemini"):
             res = self._match_via_gemini(job_title, company, job_description, cv_text)
             if res:
                 return res
 
-        # Try Groq API if key is set
-        if self.groq_key and len(self.groq_key) > 5:
+        # Try Groq API if key is set and not in 429 cooldown
+        if self.groq_key and len(self.groq_key) > 5 and not is_provider_in_cooldown("groq"):
             res = self._match_via_groq(job_title, company, job_description, cv_text)
             if res:
                 return res
@@ -140,14 +141,18 @@ Respond ONLY with a valid JSON object matching this schema:
             if resp.status_code == 200:
                 data = resp.json()
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(text)
-                return {
-                    "match_score": int(parsed.get("match_score", 70)),
-                    "match_reasons": parsed.get("match_reasons", []),
-                    "skill_gaps": parsed.get("skill_gaps", []),
-                    "summary": parsed.get("summary", "")
-                }
-            print(f"[GeminiMatcher] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
+                parsed = parse_llm_json(text)
+                if parsed:
+                    return {
+                        "match_score": int(parsed.get("match_score", 70)),
+                        "match_reasons": parsed.get("match_reasons", []),
+                        "skill_gaps": parsed.get("skill_gaps", []),
+                        "summary": parsed.get("summary", "")
+                    }
+            else:
+                if resp.status_code == 429:
+                    mark_provider_cooldown("gemini", 65.0)
+                print(f"[GeminiMatcher] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[GeminiMatcher] Gemini API notice: {e}")
         return None
@@ -184,14 +189,18 @@ Output JSON ONLY:
             resp = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=12)
             if resp.status_code == 200:
                 data = resp.json()
-                parsed = json.loads(data["choices"][0]["message"]["content"])
-                return {
-                    "match_score": int(parsed.get("match_score", 70)),
-                    "match_reasons": parsed.get("match_reasons", []),
-                    "skill_gaps": parsed.get("skill_gaps", []),
-                    "summary": parsed.get("summary", "")
-                }
-            print(f"[GeminiMatcher] Groq HTTP {resp.status_code}: {resp.text[:200]}")
+                parsed = parse_llm_json(data["choices"][0]["message"]["content"])
+                if parsed:
+                    return {
+                        "match_score": int(parsed.get("match_score", 70)),
+                        "match_reasons": parsed.get("match_reasons", []),
+                        "skill_gaps": parsed.get("skill_gaps", []),
+                        "summary": parsed.get("summary", "")
+                    }
+            else:
+                if resp.status_code == 429:
+                    mark_provider_cooldown("groq", 30.0)
+                print(f"[GeminiMatcher] Groq HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[GeminiMatcher] Groq API notice: {e}")
         return None
