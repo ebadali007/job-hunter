@@ -1375,6 +1375,39 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/volta/senior-business-systems-engineer-united-kingdom-london-hybrid-191774",
       "tc_key": "volta||senior business systems engineer",
       "ext_key": "arbeitnow||senior-business-systems-engineer-united-kingdom-london-hybrid-191774"
+    },
+    {
+      "title": "Full Stack Software Engineer - AI Finance Agent",
+      "company": "BJAK",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/163230-full-stack-software-engineer-ai-finance-agent",
+      "match_score": 85,
+      "sent_at": "2026-12-20T10:01:50Z",
+      "url_key": "jobicy.com/jobs/163230-full-stack-software-engineer-ai-finance-agent",
+      "tc_key": "bjak||full stack software engineer ai finance agent",
+      "ext_key": "jobicy||163230"
+    },
+    {
+      "title": "Senior Software Developer",
+      "company": "TherapyNotes.com",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/therapynotes-com/jobs/senior-software-developer?utm_source=api",
+      "match_score": 80,
+      "sent_at": "2026-12-20T10:01:50Z",
+      "url_key": "himalayas.app/companies/therapynotes-com/jobs/senior-software-developer",
+      "tc_key": "therapynotes com||senior software developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/therapynotes-com/jobs/senior-software-developer"
+    },
+    {
+      "title": "Software Engineer - Agentic Systems",
+      "company": "Starlims Corporation",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-20T10:01:50Z",
+      "url_key": "himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems",
+      "tc_key": "starlims corporation||software engineer agentic systems",
+      "ext_key": "himalayas||https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems"
     }
   ]
 }
