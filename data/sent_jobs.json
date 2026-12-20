@@ -1408,6 +1408,28 @@
       "url_key": "himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems",
       "tc_key": "starlims corporation||software engineer agentic systems",
       "ext_key": "himalayas||https://himalayas.app/companies/starlims-corporation/jobs/software-engineer-agentic-systems"
+    },
+    {
+      "title": "Global Support Specialist (Tier 1 Software Support)",
+      "company": "200510503Z Thermo Fisher Scientific Pte. Ltd.",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-20T19:55:57Z",
+      "url_key": "himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support",
+      "tc_key": "200510503z thermo fisher scientific pte ltd||global support specialist tier 1 software support",
+      "ext_key": "himalayas||https://himalayas.app/companies/200510503z-thermo-fisher-scientific-pte-ltd/jobs/global-support-specialist-tier-1-software-support"
+    },
+    {
+      "title": "Senior Software Engineer, DOM LWS",
+      "company": "Mozilla",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/170149-senior-software-engineer-dom-lws",
+      "match_score": 62,
+      "sent_at": "2026-12-20T19:55:57Z",
+      "url_key": "jobicy.com/jobs/170149-senior-software-engineer-dom-lws",
+      "tc_key": "mozilla||senior software engineer dom lws",
+      "ext_key": "jobicy||170149"
     }
   ]
 }
