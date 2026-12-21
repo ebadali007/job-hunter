@@ -1430,6 +1430,61 @@
       "url_key": "jobicy.com/jobs/170149-senior-software-engineer-dom-lws",
       "tc_key": "mozilla||senior software engineer dom lws",
       "ext_key": "jobicy||170149"
+    },
+    {
+      "title": "Front-end Developer",
+      "company": "Questrade Financial Group",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/questrade-financial-group/jobs/front-end-developer?utm_source=api",
+      "match_score": 90,
+      "sent_at": "2026-12-21T11:42:15Z",
+      "url_key": "himalayas.app/companies/questrade-financial-group/jobs/front-end-developer",
+      "tc_key": "questrade financial group||front end developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/questrade-financial-group/jobs/front-end-developer"
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "Kpler",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/kpler/full-stack-engineer-united-kingdom-387817",
+      "match_score": 68,
+      "sent_at": "2026-12-21T11:42:15Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/kpler/full-stack-engineer-united-kingdom-387817",
+      "tc_key": "kpler||full stack engineer",
+      "ext_key": "arbeitnow||full-stack-engineer-united-kingdom-387817"
+    },
+    {
+      "title": "AI Engineer (m/w/d)",
+      "company": "Presales Unleashed GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/presales-unleashed-gmbh/ai-engineer-berlin-87342",
+      "match_score": 68,
+      "sent_at": "2026-12-21T11:42:15Z",
+      "url_key": "arbeitnow.com/jobs/companies/presales-unleashed-gmbh/ai-engineer-berlin-87342",
+      "tc_key": "presales unleashed gmbh||ai engineer m w d",
+      "ext_key": "arbeitnow||ai-engineer-berlin-87342"
+    },
+    {
+      "title": "(Senior) UX/UI Design",
+      "company": "Jobgether",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/jobgether/senior-ux-ui-design-germany-212028",
+      "match_score": 60,
+      "sent_at": "2026-12-21T11:42:15Z",
+      "url_key": "arbeitnow.com/jobs/companies/jobgether/senior-ux-ui-design-germany-212028",
+      "tc_key": "jobgether||senior ux ui design",
+      "ext_key": "arbeitnow||senior-ux-ui-design-germany-212028"
+    },
+    {
+      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "company": "notara GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/notara-gmbh/engineering-lead-ts-react-nextjs-ai-100-remote-berlin-105216",
+      "match_score": 60,
+      "sent_at": "2026-12-21T11:42:15Z",
+      "url_key": "arbeitnow.com/jobs/companies/notara-gmbh/engineering-lead-ts-react-nextjs-ai-100-remote-berlin-105216",
+      "tc_key": "notara gmbh||engineering lead m w d ts react next js ai 100 remote",
+      "ext_key": "arbeitnow||engineering-lead-ts-react-nextjs-ai-100-remote-berlin-105216"
     }
   ]
 }
