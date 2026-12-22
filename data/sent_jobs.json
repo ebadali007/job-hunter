@@ -1573,6 +1573,61 @@
       "url_key": "himalayas.app/companies/speechify/jobs/software-engineer-ai-data-dayton-oh-usa",
       "tc_key": "speechify||software engineer ai data dayton oh usa",
       "ext_key": "himalayas||https://himalayas.app/companies/speechify/jobs/software-engineer-ai-data-dayton-oh-usa"
+    },
+    {
+      "title": "Frontend Engineer (m/f/d)",
+      "company": "Quantum-Systems GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/frontend-engineer-gilching-367220",
+      "match_score": 88,
+      "sent_at": "2026-12-22T11:25:49Z",
+      "url_key": "arbeitnow.com/jobs/companies/quantum-systems-gmbh/frontend-engineer-gilching-367220",
+      "tc_key": "quantum systems gmbh||frontend engineer m f d",
+      "ext_key": "arbeitnow||frontend-engineer-gilching-367220"
+    },
+    {
+      "title": "Mediengestalter (m/w/d) – Webdesign & E-Commerce",
+      "company": "Sectionheroes",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/sectionheroes/mediengestalter-webdesign-e-commerce-berlin-297646",
+      "match_score": 68,
+      "sent_at": "2026-12-22T11:25:49Z",
+      "url_key": "arbeitnow.com/jobs/companies/sectionheroes/mediengestalter-webdesign-e-commerce-berlin-297646",
+      "tc_key": "sectionheroes||mediengestalter m w d webdesign e commerce",
+      "ext_key": "arbeitnow||mediengestalter-webdesign-e-commerce-berlin-297646"
+    },
+    {
+      "title": "Frontend Engineer",
+      "company": "Airalo",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/airalo/frontend-engineer-united-kingdom-13213",
+      "match_score": 68,
+      "sent_at": "2026-12-22T11:25:49Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/airalo/frontend-engineer-united-kingdom-13213",
+      "tc_key": "airalo||frontend engineer",
+      "ext_key": "arbeitnow||frontend-engineer-united-kingdom-13213"
+    },
+    {
+      "title": "Software Trainer",
+      "company": "Greystar",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/greystar/jobs/software-trainer?utm_source=api",
+      "match_score": 60,
+      "sent_at": "2026-12-22T11:25:49Z",
+      "url_key": "himalayas.app/companies/greystar/jobs/software-trainer",
+      "tc_key": "greystar||software trainer",
+      "ext_key": "himalayas||https://himalayas.app/companies/greystar/jobs/software-trainer"
+    },
+    {
+      "title": "Software Tester (m/w/d)",
+      "company": "MY Humancapital GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/my-humancapital-gmbh/software-tester-munich-288702",
+      "match_score": 60,
+      "sent_at": "2026-12-22T11:25:49Z",
+      "url_key": "arbeitnow.com/jobs/companies/my-humancapital-gmbh/software-tester-munich-288702",
+      "tc_key": "my humancapital gmbh||software tester m w d",
+      "ext_key": "arbeitnow||software-tester-munich-288702"
     }
   ]
 }
