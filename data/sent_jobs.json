@@ -1628,6 +1628,17 @@
       "url_key": "arbeitnow.com/jobs/companies/my-humancapital-gmbh/software-tester-munich-288702",
       "tc_key": "my humancapital gmbh||software tester m w d",
       "ext_key": "arbeitnow||software-tester-munich-288702"
+    },
+    {
+      "title": "Junior Software Developer - Telford 25th January",
+      "company": "Sparta Global",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/sparta-global/junior-software-developer-telford-25th-january-463711",
+      "match_score": 90,
+      "sent_at": "2026-12-22T21:23:30Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/sparta-global/junior-software-developer-telford-25th-january-463711",
+      "tc_key": "sparta global||junior software developer telford 25th january",
+      "ext_key": "arbeitnow||junior-software-developer-telford-25th-january-463711"
     }
   ]
 }
