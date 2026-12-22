@@ -106,59 +106,41 @@ class PDFGenerator:
             experience[0] = exp_copy
 
         skills = profile.get("skills", {
-            "frontend": ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Bootstrap"],
-            "cms_and_custom_web": ["WordPress Dev", "Custom PHP Themes", "WooCommerce", "Headless CMS", "Elementor Pro"],
-            "state_and_apis": ["RESTful APIs", "Redux Toolkit", "Zustand", "Axios / Fetch", "JSON Data"],
-            "ai_workflows_and_devops": ["Git & GitHub", "Cursor AI", "Claude 3.7", "Antigravity", "Vercel / Netlify", "VS Code"],
-            "engineering_practices": ["Core Web Vitals", "Technical SEO", "Responsive UI", "Performance Tuning"],
-            "languages": ["English (Professional Fluent)", "Urdu (Native)"],
-            "collaboration_tools": ["Slack", "Jira", "Loom", "Agile/Scrum"]
+            "frontend": ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"],
+            "cms_and_web": ["WordPress", "Custom PHP Themes", "WooCommerce", "Headless CMS", "Elementor Pro"],
+            "state_and_apis": ["RESTful APIs", "Redux Toolkit", "Zustand", "Axios / Fetch", "JSON"],
+            "practices_and_tools": ["Core Web Vitals", "Technical SEO", "Git & GitHub", "Vercel / Netlify"],
+            "languages": ["English (Professional)", "Urdu (Native)"],
         })
 
         projects = profile.get("projects", [
             {
-                "name": "AI-Accelerated Web Application Dashboard",
-                "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs, Git, Vercel",
-                "description": "Designed and deployed an interactive web application dashboard featuring dynamic data charts, theme switching, and real-time state management."
+                "name": "Web Application & Analytics Dashboard",
+                "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs, Vercel",
+                "url": "https://ebad-ali-portfolio.surge.sh/remote/index.html",
+                "description": "Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration."
             },
             {
-                "name": "E-Commerce Headless Storefront & Custom CMS",
-                "tech_stack": "WordPress, WooCommerce, PHP, JavaScript, CSS3, REST API",
-                "description": "Architected a custom WooCommerce platform with bespoke PHP theme templates, AJAX live search, payment gateway integrations, and load speeds under 1.2s."
+                "name": "Custom WordPress & WooCommerce Storefront",
+                "tech_stack": "WordPress, WooCommerce, PHP, JavaScript, CSS3",
+                "url": "https://github.com/ebadali007",
+                "description": "Bespoke CMS e-commerce platform with custom PHP theme templates, AJAX product search, payment gateway integration, and mobile-first optimization."
             }
         ])
 
         education = profile.get("education", [
             {
                 "degree": "BS in Software Engineering (In Progress)",
-                "period": "2023 – Present | Expected 2027",
-                "institution": "SMI University, Karachi, Pakistan",
-                "details": "Relevant Coursework: Data Structures & Algorithms, Web Engineering, Object-Oriented Programming (OOP), Database Systems, Software Architecture."
+                "period": "2023 – 2027",
+                "institution": "SMI University, Karachi",
+                "details": "Coursework: Web Engineering, Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and Software Architecture."
             }
-        ])
-
-        photo_data_uri = ""
-        photo_path = self.templates_dir / "ebad_ali_photo.jpg"
-        if photo_path.exists():
-            try:
-                encoded = base64.b64encode(photo_path.read_bytes()).decode("ascii")
-                photo_data_uri = f"data:image/jpeg;base64,{encoded}"
-            except Exception:
-                photo_data_uri = ""
-
-        skill_bars = profile.get("skill_bars", [
-            {"name": "React.js / Next.js", "level": 90},
-            {"name": "TypeScript / JavaScript", "level": 88},
-            {"name": "WordPress / CMS Engineering", "level": 92},
-            {"name": "HTML5 / CSS3 / Tailwind", "level": 94},
-            {"name": "REST APIs & PHP", "level": 82},
-            {"name": "AI Tools (Claude, Cursor, Antigravity, Kiro, ChatGPT)", "level": 92},
         ])
 
         template = self.jinja_env.get_template("ebad_ali_cv.html")
         rendered_html = template.render(
             name=name,
-            title=profile.get("title", "Software Engineer & CMS Engineer"),
+            title=profile.get("title", "Frontend & CMS Software Engineer"),
             target_company=company,
             target_role=job_title,
             location=location,
@@ -167,8 +149,6 @@ class PDFGenerator:
             linkedin=linkedin,
             github=github,
             portfolio=portfolio,
-            photo_data_uri=photo_data_uri,
-            skill_bars=skill_bars,
             summary=summary,
             experience=experience,
             skills=skills,
@@ -189,9 +169,44 @@ class PDFGenerator:
                 format='A4',
                 print_background=True,
                 prefer_css_page_size=True,
-                margin={'top': '0mm', 'right': '0mm', 'bottom': '0mm', 'left': '0mm'}
+                margin={'top': '11mm', 'right': '13mm', 'bottom': '11mm', 'left': '13mm'}
             )
             browser.close()
+
+    @staticmethod
+    def _strip_trailing_signoff(letter_body: str, candidate_name: str) -> str:
+        """Remove trailing sign-off block (e.g. 'Sincerely, Ebad Ali') so HTML template doesn't duplicate it."""
+        if not letter_body:
+            return ""
+        text = letter_body.strip()
+        # Split into paragraphs and drop trailing sign-off / signature blocks
+        paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+        signoff_re = re.compile(
+            r"^(?:sincerely|best\s+regards|warm\s+regards|kind\s+regards|regards|yours\s+sincerely|yours\s+truly|thank\s+you,?\s*\n)\b",
+            re.IGNORECASE,
+        )
+        name_lower = (candidate_name or "").strip().lower()
+        while paras:
+            last = paras[-1]
+            last_lower = last.lower()
+            if signoff_re.match(last_lower) or (name_lower and last_lower.startswith(name_lower)) or re.match(r"^[\+\d\s\-\(\)\|]+@|https?://", last_lower):
+                paras.pop()
+                continue
+            # Also handle single paragraph that ends with "\nSincerely, Ebad Ali"
+            cleaned_last = re.sub(
+                r"\n\s*(?:sincerely|best\s+regards|warm\s+regards|kind\s+regards|regards|yours\s+sincerely|yours\s+truly)[,\s]*.*$",
+                "",
+                last,
+                flags=re.IGNORECASE | re.DOTALL,
+            ).strip()
+            if cleaned_last != last:
+                if cleaned_last:
+                    paras[-1] = cleaned_last
+                else:
+                    paras.pop()
+                continue
+            break
+        return "\n\n".join(paras)
 
     def _render_html_cover_letter(self, file_path: str, company: str, job_title: str, letter_body: str):
         profile = settings.get_profile()
@@ -204,7 +219,8 @@ class PDFGenerator:
         github = contact.get("github", settings.CANDIDATE_GITHUB)
         portfolio = contact.get("portfolio", settings.CANDIDATE_PORTFOLIO)
 
-        raw_paras = letter_body.strip().split("\n\n")
+        cleaned_body = self._strip_trailing_signoff(letter_body, name)
+        raw_paras = cleaned_body.strip().split("\n\n") if cleaned_body else []
         paras = []
         for p in raw_paras:
             clean = p.replace("\n", " ").strip()
@@ -213,16 +229,16 @@ class PDFGenerator:
 
         if not paras:
             paras = [
-                f"I am writing to express my strong enthusiasm for the {job_title} role at {company}. With 4+ years of hands-on software engineering experience specializing in React.js, Next.js, TypeScript, and high-performance web systems, I am confident in my ability to immediately accelerate your team's objectives.",
-                f"Throughout my career, I have focused on building performant, responsive web applications, optimizing Core Web Vitals to achieve 95+ Lighthouse scores, and building seamless RESTful API architectures.",
-                f"I welcome the opportunity to discuss how my technical expertise aligns with {company}'s roadmap. Thank you for your consideration."
+                f"I am writing to express my strong interest in the {job_title} role at {company}. With hands-on experience in React.js, Next.js, TypeScript, Tailwind CSS, and WordPress/CMS engineering, I enjoy building fast, accessible, and maintainable web applications.",
+                f"In my recent freelance and agency work, I have delivered responsive frontend interfaces, integrated RESTful APIs with structured state management (Redux Toolkit, Zustand), and built custom WordPress/WooCommerce platforms tuned for Core Web Vitals and Technical SEO.",
+                f"I would welcome the opportunity to discuss how my frontend and CMS engineering skills can support {company}'s team. Thank you for your time and consideration."
             ]
 
         today_str = datetime.datetime.now().strftime("%B %d, %Y")
         template = self.jinja_env.get_template("ebad_ali_cover_letter.html")
         rendered_html = template.render(
             name=name,
-            title=profile.get("title", "Software Engineer & Senior Frontend Specialist"),
+            title=profile.get("title", "Frontend & CMS Software Engineer"),
             target_company=company,
             target_role=job_title,
             location=location,
@@ -248,7 +264,7 @@ class PDFGenerator:
                 format='A4',
                 print_background=True,
                 prefer_css_page_size=True,
-                margin={'top': '15mm', 'right': '15mm', 'bottom': '15mm', 'left': '15mm'}
+                margin={'top': '12mm', 'right': '14mm', 'bottom': '12mm', 'left': '14mm'}
             )
             browser.close()
 

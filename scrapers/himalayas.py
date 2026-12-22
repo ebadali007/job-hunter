@@ -58,7 +58,7 @@ class HimalayasScraper(BaseScraper):
 
                 if not self.is_role_match(title, clean_desc, "", target_roles):
                     continue
-                if not self.is_location_match(location, target_locations):
+                if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
                     continue
 
                 results.append({

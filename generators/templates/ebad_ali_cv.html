@@ -5,25 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ name }} - {{ title }} Resume</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
   <style>
-    :root {
-      --teal-dark: #064E46;
-      --teal-deep: #043C36;
-      --navy: #0B132B;
-      --text-main: #1E293B;
-      --text-muted: #475569;
-      --gold: #FACC15;
-      --amber: #F59E0B;
-      --pill-gradient: linear-gradient(90deg, #FDE047 0%, #FB923C 100%);
-      --ring-gradient: linear-gradient(135deg, #FDE047 0%, #FB923C 100%);
-      --badge-bg: #FCD34D;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -31,621 +13,281 @@
     }
 
     @page {
-      size: A4;
-      margin: 0;
+      size: A4 portrait;
+      margin: 11mm 13mm;
     }
 
     html,
     body {
-      width: 210mm;
-      min-height: 297mm;
-      font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #111827;
       background: #ffffff;
-      color: var(--text-main);
+      font-size: 9.8pt;
+      line-height: 1.42;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    .page {
-      position: relative;
-      width: 210mm;
-      min-height: 297mm;
-      display: grid;
-      grid-template-columns: 74mm 1fr;
-      background: #ffffff;
-      overflow: hidden;
-    }
-
-    /* Decorative rounded pills matching template screenshot */
-    .deco-left-top {
-      position: absolute;
-      left: 7px;
-      top: 0;
-      width: 9px;
-      height: 78px;
-      border-bottom-left-radius: 999px;
-      border-bottom-right-radius: 999px;
-      background: linear-gradient(180deg, #FDE047 0%, #FB923C 100%);
-      z-index: 5;
-    }
-
-    .deco-left-mid {
-      position: absolute;
-      left: 6px;
-      top: 196px;
-      width: 7px;
-      height: 30px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #FDE047 0%, #FB923C 100%);
-      z-index: 5;
-    }
-
-    .deco-right-top {
-      position: absolute;
-      right: 9px;
-      top: 22px;
-      width: 7px;
-      height: 28px;
-      border-radius: 999px;
-      background: #FBBF24;
-      z-index: 5;
-    }
-
-    .deco-right-bottom {
-      position: absolute;
-      right: 11px;
-      bottom: 0;
-      width: 9px;
-      height: 62px;
-      border-top-left-radius: 999px;
-      border-top-right-radius: 999px;
-      background: linear-gradient(180deg, #F472B6 0%, #FBBF24 100%);
-      z-index: 5;
-    }
-
-    /* LEFT SIDEBAR */
-    .sidebar {
-      background-color: var(--teal-dark);
-      color: #ffffff;
-      padding: 18mm 6.5mm 12mm 7.5mm;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .photo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 4px;
-    }
-
-    .photo-ring {
-      width: 138px;
-      height: 138px;
-      border-radius: 50%;
-      padding: 5px;
-      background: var(--ring-gradient);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .photo-img {
+    .cv-container {
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      background: #0f172a;
+      max-width: 184mm;
+      margin: 0 auto;
     }
 
-    .photo-fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--teal-deep);
-      color: #FDE047;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.1rem;
-      font-weight: 800;
-    }
-
-    .side-heading {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #FCD34D;
+    /* HEADER */
+    .header {
+      border-bottom: 2px solid #1d4ed8;
+      padding-bottom: 8px;
       margin-bottom: 10px;
-      letter-spacing: 0.2px;
     }
 
-    .side-heading svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      color: #FCD34D;
+    .name {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
     }
 
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9.5px;
-      font-size: 10.5px;
-      line-height: 1.35;
+    .headline {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-top: 2px;
     }
 
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      color: #F1F5F9;
-      word-break: break-word;
+    .contact-bar {
+      margin-top: 5px;
+      font-size: 8.8pt;
+      color: #374151;
+      line-height: 1.45;
     }
 
-    .contact-item svg {
-      width: 13.5px;
-      height: 13.5px;
-      flex-shrink: 0;
-      color: #FCD34D;
-      margin-top: 1.5px;
-    }
-
-    .contact-item a {
-      color: #F1F5F9;
+    .contact-bar a {
+      color: #1d4ed8;
       text-decoration: none;
     }
 
-    .skills-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .sep {
+      color: #9ca3af;
+      margin: 0 5px;
     }
 
-    .skill-row-label {
-      font-size: 10.6px;
-      font-weight: 500;
-      color: #F8FAFC;
-      margin-bottom: 4px;
-      line-height: 1.25;
-    }
-
-    .skill-track {
-      width: 100%;
-      height: 8.5px;
-      border: 1.3px solid #FCD34D;
-      border-radius: 999px;
-      padding: 1.2px;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .skill-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #FDE047 0%, #FB923C 100%);
-    }
-
-    .lang-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 10.5px;
-      color: #E2E8F0;
-    }
-
-    .lang-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .lang-chip {
-      font-size: 9.8px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(252, 211, 77, 0.55);
-      color: #FEF3C7;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    /* RIGHT MAIN CONTENT */
-    .main {
-      padding: 14mm 11mm 10mm 9mm;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero {
-      padding-left: 4px;
-      margin-bottom: 2px;
-    }
-
-    .hero-name {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.08;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-title {
-      font-size: 15.5px;
-      font-weight: 500;
-      color: #1E293B;
+    .target-note {
       margin-top: 4px;
-      letter-spacing: 0.1px;
+      font-size: 8.4pt;
+      color: #475569;
+      font-weight: 500;
     }
 
-    .target-banner {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #FEF3C7;
-      border: 1px solid #F59E0B;
-      color: #92400E;
-      font-size: 9.8px;
-      font-weight: 600;
+    /* SECTIONS */
+    .section {
+      margin-bottom: 10px;
     }
 
-    /* Signature Yellow-to-Orange Pill Header overlapping slightly left like screenshot */
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--pill-gradient);
-      color: var(--navy);
-      font-size: 13.5px;
+    .section-title {
+      font-size: 10.2pt;
       font-weight: 700;
-      padding: 6.5px 18px 6.5px 14px;
-      border-radius: 999px;
-      margin-left: -10.5mm;
-      padding-left: 9.5mm;
-      margin-bottom: 8px;
-      box-shadow: 0 3px 10px rgba(251, 146, 60, 0.22);
-      position: relative;
-      z-index: 4;
-      max-width: calc(100% + 9mm);
-    }
-
-    .section-pill svg {
-      width: 15px;
-      height: 15px;
-      color: var(--navy);
-      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
     }
 
     .summary-text {
-      font-family: 'Inter', sans-serif;
-      font-size: 10.6px;
-      line-height: 1.52;
-      color: #334155;
-      padding-left: 4px;
+      font-size: 9.4pt;
+      color: #1f2937;
+      line-height: 1.45;
     }
 
-    .entry-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-left: 4px;
-    }
-
-    .entry {
-      position: relative;
-      padding-left: 15px;
-    }
-
-    .entry-dot {
-      position: absolute;
-      left: 0;
-      top: 5px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FBBF24;
-    }
-
-    .entry-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-    }
-
-    .entry-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin: 3px 0 5px 0;
-    }
-
-    .entry-period {
-      font-family: 'Inter', sans-serif;
-      font-size: 10.3px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .company-badge {
-      background: var(--badge-bg);
-      color: var(--navy);
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .entry-bullets {
-      list-style: none;
+    /* SKILLS TABLE-FREE CLEAN ROWS */
+    .skills-grid {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      font-family: 'Inter', sans-serif;
-      font-size: 10.2px;
-      line-height: 1.44;
-      color: #334155;
+      font-size: 9.2pt;
+      color: #1f2937;
     }
 
-    .entry-bullets li {
-      position: relative;
-      padding-left: 10px;
-    }
-
-    .entry-bullets li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #D97706;
+    .skill-line strong {
+      color: #0f172a;
       font-weight: 700;
     }
 
-    .entry-desc {
-      font-family: 'Inter', sans-serif;
-      font-size: 10.2px;
-      line-height: 1.45;
-      color: #334155;
+    /* EXPERIENCE & PROJECTS & EDUCATION */
+    .entry {
+      margin-bottom: 8px;
     }
 
-    .ai-strip {
-      margin-top: 2px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      font-family: 'Inter', sans-serif;
-      font-size: 9.9px;
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-role {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .entry-period {
+      font-size: 8.9pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 3px;
+    }
+
+    .entry-sub span.loc {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .bullets {
+      list-style-type: disc;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .bullets li {
+      font-size: 9.2pt;
+      color: #1f2937;
       line-height: 1.4;
-      color: #78350F;
     }
 
-    .ai-strip strong {
-      color: #0F172A;
+    .project-meta {
+      font-size: 8.7pt;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .project-meta a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .entry-desc {
+      font-size: 9.2pt;
+      color: #1f2937;
+      line-height: 1.4;
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
-    <div class="deco-left-top"></div>
-    <div class="deco-left-mid"></div>
-    <div class="deco-right-top"></div>
-    <div class="deco-right-bottom"></div>
+  <div class="cv-container">
+    <header class="header">
+      <h1 class="name">{{ name }}</h1>
+      <div class="headline">{{ title }}</div>
+      <div class="contact-bar">
+        <span>{{ location }}</span>
+        <span class="sep">|</span>
+        <span>{{ phone }}</span>
+        <span class="sep">|</span>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+        <br>
+        {% if portfolio %}<a href="{{ portfolio }}" target="_blank">Portfolio: {{ portfolio }}</a>{% endif %}
+        {% if linkedin %}<span class="sep">|</span><a href="{{ linkedin }}" target="_blank">LinkedIn</a>{% endif %}
+        {% if github %}<span class="sep">|</span><a href="{{ github }}" target="_blank">GitHub: github.com/ebadali007</a>{% endif %}
+      </div>
+      {% if target_company %}
+      <div class="target-note">Application Target: {{ target_role }} — {{ target_company }}</div>
+      {% endif %}
+    </header>
 
-    <!-- LEFT TEAL SIDEBAR -->
-    <aside class="sidebar">
-      <div class="photo-wrap">
-        <div class="photo-ring">
-          {% if photo_data_uri %}
-          <img class="photo-img" src="{{ photo_data_uri }}" alt="{{ name }}">
-          {% else %}
-          <div class="photo-fallback">EA</div>
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">{{ summary | safe }}</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        {% if skills.frontend %}
+        <div class="skill-line"><strong>Frontend Engineering:</strong> {{ skills.frontend | join(', ') }}</div>
+        {% endif %}
+        {% if skills.cms_and_web or skills.cms_and_custom_web %}
+        <div class="skill-line"><strong>CMS &amp; Web Platforms:</strong> {{ (skills.cms_and_web or skills.cms_and_custom_web) | join(', ') }}</div>
+        {% endif %}
+        {% if skills.state_and_apis %}
+        <div class="skill-line"><strong>State &amp; APIs:</strong> {{ skills.state_and_apis | join(', ') }}</div>
+        {% endif %}
+        {% if skills.practices_and_tools %}
+        <div class="skill-line"><strong>Practices &amp; Tools:</strong> {{ skills.practices_and_tools | join(', ') }}</div>
+        {% elif skills.engineering_practices or skills.ai_workflows_and_devops %}
+        <div class="skill-line"><strong>Practices &amp; Tools:</strong> {{ ((skills.engineering_practices or []) + (skills.ai_workflows_and_devops or []) + (skills.collaboration_tools or [])) | join(', ') }}</div>
+        {% endif %}
+        {% if skills.languages %}
+        <div class="skill-line"><strong>Languages:</strong> {{ skills.languages | join(', ') }}</div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Work Experience</h2>
+      {% for exp in experience %}
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-role">{{ exp.role }}</div>
+          <div class="entry-period">{{ exp.period }}</div>
+        </div>
+        <div class="entry-sub">{{ exp.company }}{% if exp.location %} <span class="loc">• {{ exp.location }}</span>{% endif %}</div>
+        <ul class="bullets">
+          {% for bullet in exp.highlights %}
+          <li>{{ bullet | safe }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Key Projects</h2>
+      {% for proj in projects %}
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-role">{{ proj.name }}</div>
+          {% if proj.url %}
+          <div class="entry-period"><a href="{{ proj.url }}" target="_blank" style="color:#1d4ed8;text-decoration:none;">Live / Source</a></div>
           {% endif %}
         </div>
+        <div class="project-meta">Stack: {{ proj.tech_stack }}</div>
+        <p class="entry-desc">{{ proj.description }}</p>
       </div>
+      {% endfor %}
+    </section>
 
-      <!-- MY CONTACT -->
-      <div>
-        <div class="side-heading">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-          <span>My Contact</span>
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      {% for edu in education %}
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-role">{{ edu.degree }}</div>
+          <div class="entry-period">{{ edu.period }}</div>
         </div>
-        <div class="contact-list">
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
-            </svg>
-            <span>{{ location }}</span>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
-            </svg>
-            <span>{{ phone }}</span>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-            <a href="mailto:{{ email }}">{{ email }}</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-            </svg>
-            <a href="{{ portfolio }}" target="_blank">ebad-ali-portfolio.surge.sh</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.5 18V10H6V18H8.5M7.25 8.75A1.25 1.25 0 1 0 7.25 6.25A1.25 1.25 0 0 0 7.25 8.75M18 18V13.25C18 10.9 16.5 9.75 14.5 9.75C13.1 9.75 12.3 10.5 11.95 11.05V10H9.5V18H12V13.75C12 12.6 12.7 11.9 13.7 11.9C14.7 11.9 15.5 12.6 15.5 13.75V18H18Z"/>
-            </svg>
-            <a href="{{ linkedin }}" target="_blank">linkedin.com/in/ebaad-zai</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
-            </svg>
-            <a href="{{ github }}" target="_blank">github.com/ebadali007</a>
-          </div>
-        </div>
+        <div class="entry-sub">{{ edu.institution }}</div>
+        <p class="entry-desc">{{ edu.details }}</p>
       </div>
-
-      <!-- MY SKILLS -->
-      <div>
-        <div class="side-heading">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.14 12.94a7.49 7.49 0 0 0 .05-.94 7.49 7.49 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.49 7.49 0 0 0-.05.94c0 .32.02.63.05.94L2.82 14.52a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54a.49.49 0 0 0 .49.42h3.84a.49.49 0 0 0 .49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
-          </svg>
-          <span>My Skills</span>
-        </div>
-        <div class="skills-list">
-          {% for sb in skill_bars %}
-          <div>
-            <div class="skill-row-label">{{ sb.name }}</div>
-            <div class="skill-track">
-              <div class="skill-fill" style="width: {{ sb.level }}%;"></div>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <!-- LANGUAGES & COLLABORATION -->
-      <div>
-        <div class="side-heading" style="margin-bottom: 7px;">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
-          </svg>
-          <span>Languages &amp; Tools</span>
-        </div>
-        <div class="lang-list">
-          <div class="lang-pill-row">
-            {% for lang in skills.languages %}
-            <span class="lang-chip">{{ lang }}</span>
-            {% endfor %}
-          </div>
-          <div class="lang-pill-row">
-            {% for tool in skills.collaboration_tools %}
-            <span class="lang-chip">{{ tool }}</span>
-            {% endfor %}
-            <span class="lang-chip">Git / GitHub</span>
-            <span class="lang-chip">Vercel</span>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- RIGHT MAIN COLUMN -->
-    <main class="main">
-      <header class="hero">
-        <h1 class="hero-name">{{ name }}</h1>
-        <div class="hero-title">{{ title }}</div>
-        {% if target_company %}
-        <div class="target-banner">Tailored for: {{ target_role }} at {{ target_company }}</div>
-        {% endif %}
-      </header>
-
-      <!-- PROFILE SUMMARY -->
-      <section>
-        <div class="section-pill">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-          <span>Profile Summary</span>
-        </div>
-        <p class="summary-text">{{ summary | safe }}</p>
-        <div class="ai-strip" style="margin-top: 7px;">
-          <strong>AI-Assisted Engineering Workflow:</strong> Claude AI, Antigravity, Cursor, Kiro &amp; ChatGPT for rapid prototyping, refactoring, debugging, and delivery.
-        </div>
-      </section>
-
-      <!-- WORK EXPERIENCE -->
-      <section>
-        <div class="section-pill">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z"/>
-          </svg>
-          <span>Work Experience</span>
-        </div>
-        <div class="entry-list">
-          {% for exp in experience %}
-          <div class="entry">
-            <span class="entry-dot"></span>
-            <div class="entry-title">{{ exp.role }}</div>
-            <div class="entry-meta">
-              <span class="entry-period">{{ exp.period }}</span>
-              <span class="company-badge">{{ exp.company }}</span>
-            </div>
-            <ul class="entry-bullets">
-              {% for bullet in exp.highlights %}
-              <li>{{ bullet | safe }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-
-      <!-- FEATURED PROJECTS -->
-      <section>
-        <div class="section-pill">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
-          </svg>
-          <span>Key Projects</span>
-        </div>
-        <div class="entry-list">
-          {% for proj in projects %}
-          <div class="entry">
-            <span class="entry-dot"></span>
-            <div class="entry-title">{{ proj.name }}</div>
-            <div class="entry-meta">
-              <span class="entry-period">Featured Project</span>
-              <span class="company-badge">{{ proj.tech_stack }}</span>
-            </div>
-            <p class="entry-desc">{{ proj.description }}</p>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-
-      <!-- EDUCATION BACKGROUND -->
-      <section>
-        <div class="section-pill">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16l7 3.82 7-3.82v-3.82L12 16l-7-3.82z"/>
-          </svg>
-          <span>Education Background</span>
-        </div>
-        <div class="entry-list">
-          {% for edu in education %}
-          <div class="entry">
-            <span class="entry-dot"></span>
-            <div class="entry-title">{{ edu.degree }}</div>
-            <div class="entry-meta">
-              <span class="entry-period">{{ edu.period }}</span>
-              <span class="company-badge">{{ edu.institution }}</span>
-            </div>
-            <p class="entry-desc">{{ edu.details }}</p>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-    </main>
+      {% endfor %}
+    </section>
   </div>
 </body>
 

@@ -16,23 +16,23 @@ class Settings(BaseSettings):
 
     # AI Brain (Zero-cost Free Tiers)
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     # Candidate details
-    CANDIDATE_NAME: str = os.getenv("CANDIDATE_NAME", "Muhammad Bilal")
-    CANDIDATE_EMAIL: str = os.getenv("CANDIDATE_EMAIL", "candidate@example.com")
-    CANDIDATE_PHONE: str = os.getenv("CANDIDATE_PHONE", "+92-300-1234567")
-    CANDIDATE_LOCATION: str = os.getenv("CANDIDATE_LOCATION", "Worldwide Remote")
-    CANDIDATE_LINKEDIN: str = os.getenv("CANDIDATE_LINKEDIN", "")
-    CANDIDATE_GITHUB: str = os.getenv("CANDIDATE_GITHUB", "")
-    CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "")
+    CANDIDATE_NAME: str = os.getenv("CANDIDATE_NAME", "Ebad Ali")
+    CANDIDATE_EMAIL: str = os.getenv("CANDIDATE_EMAIL", "m.ebaadali007@gmail.com")
+    CANDIDATE_PHONE: str = os.getenv("CANDIDATE_PHONE", "+92 329 3246454")
+    CANDIDATE_LOCATION: str = os.getenv("CANDIDATE_LOCATION", "Karachi, Pakistan (Worldwide Remote)")
+    CANDIDATE_LINKEDIN: str = os.getenv("CANDIDATE_LINKEDIN", "https://linkedin.com/in/ebaad-zai-57024b230")
+    CANDIDATE_GITHUB: str = os.getenv("CANDIDATE_GITHUB", "https://github.com/ebadali007")
+    CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/remote/index.html")
 
     # Matching & Search Preferences
-    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "55"))
-    TARGET_ROLES_RAW: str = os.getenv("TARGET_ROLES", "Full-Stack Developer, Frontend Engineer, Mobile App Developer")
-    TARGET_LOCATIONS_RAW: str = os.getenv("TARGET_LOCATIONS", "Worldwide Remote, United States, Canada, United Kingdom, Europe, UAE, Australia")
+    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "70"))
+    TARGET_ROLES_RAW: str = os.getenv("TARGET_ROLES", "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Web Developer, Software Engineer")
+    TARGET_LOCATIONS_RAW: str = os.getenv("TARGET_LOCATIONS", "Worldwide Remote, Remote, Anywhere, Global, International, EMEA, APAC, Visa Sponsorship, Relocation")
     MIN_SALARY_USD: int = int(os.getenv("MIN_SALARY_USD", "0"))
 
     # Strict Freshness & Autonomous Auto-Pilot
@@ -77,7 +77,7 @@ class Settings(BaseSettings):
                 pass
         return {
             "name": self.CANDIDATE_NAME,
-            "title": "Full-Stack & Mobile App Engineer",
+            "title": "Frontend & CMS Software Engineer",
             "contact": {
                 "email": self.CANDIDATE_EMAIL,
                 "phone": self.CANDIDATE_PHONE,
@@ -96,7 +96,7 @@ class Settings(BaseSettings):
                     return f.read()
             except Exception:
                 pass
-        return "Muhammad Bilal - Senior Full-Stack & Mobile Engineer"
+        return f"{self.CANDIDATE_NAME} - Frontend & CMS Software Engineer"
 
 settings = Settings()
 

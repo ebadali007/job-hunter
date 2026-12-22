@@ -39,6 +39,8 @@ class WordPressJobsScraper(BaseScraper):
 
                 if not self.is_role_match(title, clean_desc, "wordpress, php, frontend, web", target_roles):
                     continue
+                if not self.is_remote_eligible("Worldwide Remote", True, title, clean_desc, target_locations):
+                    continue
 
                 ext_id = f"wpj_{apply_url.strip('/').split('/')[-1]}"
                 results.append({

@@ -18,6 +18,7 @@ from ai_engine.gemini_matcher import GeminiJobMatcher
 from ai_engine.doc_tailor import DocumentTailor
 from generators.pdf_generator import PDFGenerator
 from email_engine.smtp_digest import EmailDigestSender
+from scrapers.autonomous_applicant import AutonomousApplicant
 
 
 class JobHunterOrchestrator:
@@ -239,7 +240,24 @@ class JobHunterOrchestrator:
             except Exception as t_err:
                 self.log(f"⚠️ Error tailoring job #{idx} ({job.get('company')}): {t_err}")
 
-        # 6. Email the Daily Pack (with ALL individual CVs & Cover Letters attached) and record sent history
+        # 6. Autonomous Auto-Apply (when AUTO_APPLY_ENABLED=true)
+        applied_count = 0
+        if tailored_pack and settings.AUTO_APPLY_ENABLED:
+            applicant = AutonomousApplicant(log_callback=self.log, headless=True)
+            for job in tailored_pack:
+                if applied_count >= settings.DAILY_APPLY_TARGET:
+                    break
+                if int(job.get("match_score", 0)) < settings.AUTO_APPLY_MIN_SCORE:
+                    continue
+                try:
+                    apply_res = applicant.apply_job(job)
+                    if apply_res.get("status") == "applied":
+                        applied_count += 1
+                        job["auto_applied"] = True
+                except Exception as app_err:
+                    self.log(f"⚠️ Auto-Apply notice for {job.get('company')}: {app_err}")
+
+        # 7. Email the Daily Pack (with ALL individual CVs & Cover Letters attached) and record sent history
         emailed_count = 0
         if tailored_pack:
             if settings.ENABLE_EMAIL_DIGEST:
@@ -249,19 +267,23 @@ class JobHunterOrchestrator:
                     emailed_count = len(tailored_pack)
                     self.sent_history.mark_sent(tailored_pack)
                     for job in tailored_pack:
-                        mark_job_status(job["id"], "emailed")
+                        if not job.get("auto_applied"):
+                            mark_job_status(job["id"], "emailed")
                     self.log(f"✅ Saved {emailed_count} emailed jobs to data/sent_jobs.json (Zero-Duplicate locked).")
                 else:
                     self.log("⚠️ Email dispatch did not succeed; sent_jobs.json was NOT updated so jobs won't be lost.")
             else:
                 self.log("ℹ️ ENABLE_EMAIL_DIGEST is false; tailored PDFs saved in applications/ without emailing.")
+                applied_jobs = [j for j in tailored_pack if j.get("auto_applied")]
+                if applied_jobs:
+                    self.sent_history.mark_sent(applied_jobs)
         else:
             self.log("ℹ️ No new matching fresh (<24h) jobs found in this run; no email sent.")
 
         duration = round(time.time() - start_time, 2)
         summary_log = (
             f"🎉 Daily Curated Cycle Finished in {duration}s! Fresh (<{max_age}h) Unique: {len(candidate_jobs)} | "
-            f"Qualified: {len(qualified_jobs)} | Tailored & Emailed: {emailed_count}"
+            f"Qualified: {len(qualified_jobs)} | Tailored & Emailed: {emailed_count} | Auto-Applied: {applied_count}"
         )
         self.log(summary_log)
 
@@ -280,5 +302,6 @@ class JobHunterOrchestrator:
             "high_matches": len(qualified_jobs),
             "tailored": len(tailored_pack),
             "emailed": emailed_count,
+            "auto_applied": applied_count,
             "duration": duration,
         }

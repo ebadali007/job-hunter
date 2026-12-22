@@ -58,9 +58,19 @@ class AutonomousApplicant:
 
         profile = settings.get_profile()
         name = profile.get("name", settings.CANDIDATE_NAME)
+        contact = profile.get("contact", {})
+        email = contact.get("email", settings.CANDIDATE_EMAIL)
+        phone = contact.get("phone", settings.CANDIDATE_PHONE)
+        linkedin = contact.get("linkedin", settings.CANDIDATE_LINKEDIN)
 
         subject = f"Application for {title} - {name}"
-        body = cl_text or f"Dear Hiring Team at {company},\n\nPlease find attached my resume for the {title} position.\n\nSincerely,\n{name}"
+        body = (cl_text or f"Dear Hiring Team at {company},\n\nPlease find attached my resume for the {title} position.").strip()
+        if "sincerely" not in body.lower() and "regards" not in body.lower():
+            sig_parts = [f"Sincerely,\n{name}"]
+            contact_line = " | ".join([x for x in (phone, email, linkedin) if x])
+            if contact_line:
+                sig_parts.append(contact_line)
+            body = f"{body}\n\n" + "\n".join(sig_parts)
 
         sender = EmailDigestSender()
         if sender.is_configured():
@@ -346,19 +356,8 @@ class AutonomousApplicant:
                 continue
 
     def _handle_compliance_questions(self, page, filled_list: list):
-        """Intelligently checks and answers standard work auth / sponsorship questions."""
+        """Safely checks GDPR/privacy consent boxes without misstating domestic work authorization."""
         try:
-            # Authorized to work questions -> Select Yes
-            page.evaluate("""() => {
-                const radios = document.querySelectorAll('input[type="radio"]');
-                radios.forEach(r => {
-                    const label = r.closest('label')?.innerText?.toLowerCase() || '';
-                    if (label.includes('authorized to work') || label.includes('legally authorized')) {
-                        if (label.includes('yes')) r.click();
-                    }
-                });
-            }""")
-
             # GDPR / Consent checkboxes -> Check them
             page.evaluate("""() => {
                 const checkboxes = document.querySelectorAll('input[type="checkbox"]');

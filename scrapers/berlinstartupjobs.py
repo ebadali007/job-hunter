@@ -52,13 +52,19 @@ class BerlinStartupJobsScraper(BaseScraper):
                     if not self.is_role_match(title, description, "germany, berlin, tech", target_roles):
                         continue
 
+                    combined_text = f"{title} {description}".lower()
+                    is_remote = any(k in combined_text for k in ("remote", "worldwide", "anywhere", "home office"))
+                    location = "Berlin, Germany (Remote)" if is_remote else "Berlin, Germany"
+                    if not self.is_remote_eligible(location, is_remote, title, description, target_locations):
+                        continue
+
                     results.append({
                         "source": self.name,
                         "external_id": f"bsj_{apply_url.strip('/').split('/')[-1]}",
                         "title": title,
                         "company": company,
-                        "location": "Berlin, Germany (Remote / Hybrid)",
-                        "is_remote": True,
+                        "location": location,
+                        "is_remote": is_remote,
                         "salary": "Competitive / Disclosed in JD",
                         "apply_url": apply_url,
                         "description": description,

@@ -38,29 +38,48 @@ class BaseScraper(ABC):
         return text
 
     def is_role_match(self, title: str, description: str, tags: str, target_roles: List[str]) -> bool:
-        """Check if job matches any of the target software engineering roles, strictly excluding non-tech roles."""
+        """Check if job matches target frontend/CMS/web engineering roles and excludes mismatches."""
         if not target_roles:
             return True
 
         title_lower = title.lower()
 
-        # Strict exclusion of non-developer / sales / commercial / legal roles
-        EXCLUDED_KEYWORDS = [
+        # Strict exclusion of non-developer, non-web, unpaid, student, translation, and senior-overreach roles
+        EXCLUDED_SUBSTRINGS = [
             "sales", "account executive", "legal", "counsel", "recruiter", "talent acquisition",
             "marketing", "data entry", "office assistant", "copywriter", "content creator",
             "customer support", "customer service", "receptionist", "financial analyst", "accountant",
             "business development", "bdr", "sdr", "sales manager", "commercial lead", "purchasing", "pricing",
             "warehouse", "driver", "nurse", "therapist", "cashier", "clerk",
-            "designer", "product manager", "program manager", "project manager", "solutions architect"
+            "designer", "product manager", "program manager", "project manager", "solutions architect",
+            "product owner", "scrum master", "quality assurance", "qa engineer", "test engineer",
+            "translator", "translation", "localization", "proofread", "werkstudent", "working student",
+            "ehrenamt", "volunteer", "praktikum", "ausbildung", "unpaid", "outsystems", "founding engineer",
+            "data analyst", "data engineer", "data scientist", "devops", "site reliability",
+            "platform engineer", "infrastructure engineer", "solutions engineer", "support engineer",
+            "it support", "systems administrator", "network engineer", "security engineer",
+            "embedded", "firmware", "robotics", "hardware", "electrical", "mechanical", "civil engineer",
+            "entwickler", "berater", "mitarbeiter", "kundenbetreuung", "schwerpunkt",
+            "engineering manager", "head of engineering", "director", "vice president", "chief ",
+            "principal", "staff ", "architect", "tech lead", "team lead", "lead engineer", "lead developer",
+            "internship", "graduate"
         ]
-        if any(bad in title_lower for bad in EXCLUDED_KEYWORDS):
+        if any(bad in title_lower for bad in EXCLUDED_SUBSTRINGS):
             return False
 
-        # Ensure title reflects software, web, or engineering
+        # Word-boundary exclusions (prevent false positives like "internal" or "cloud" or "seniority")
+        EXCLUDED_REGEX = re.compile(
+            r"\b(intern|senior|sr\.?|lead|l3|l4|iii|iv|qa|sre|vp|c\+\+|c#|rust|golang|solidity|sap|abap|salesforce|ios|android|flutter|react native|mobile)\b",
+            re.IGNORECASE,
+        )
+        if EXCLUDED_REGEX.search(title_lower):
+            return False
+
+        # Ensure title reflects software, web, frontend, or CMS engineering
         TECH_TITLE_KEYWORDS = [
-            "engineer", "developer", "programmer", "frontend", "front-end", "web", "software",
-            "react", "wordpress", "fullstack", "full-stack", "typescript", "javascript", "coder",
-            "architect", "tech lead", "dev", "hmi", "ui", "ux", "cms", "devops"
+            "engineer", "developer", "programmer", "frontend", "front-end", "front end",
+            "web", "software", "react", "next.js", "nextjs", "wordpress", "woocommerce",
+            "fullstack", "full-stack", "full stack", "typescript", "javascript", "coder", "cms", "php"
         ]
         if not any(k in title_lower for k in TECH_TITLE_KEYWORDS):
             return False
@@ -88,12 +107,89 @@ class BaseScraper(ABC):
         if not target_locations:
             return True
         loc_lower = (location or "remote").lower()
-        if "remote" in loc_lower or "anywhere" in loc_lower or "worldwide" in loc_lower or "global" in loc_lower:
+        if any(w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international")):
             return True
         for target in target_locations:
             if target.lower() in loc_lower:
                 return True
         return False
+
+    def is_remote_eligible(
+        self,
+        location: str,
+        is_remote: bool,
+        title: str = "",
+        description: str = "",
+        target_locations: Optional[List[str]] = None
+    ) -> bool:
+        """
+        Strict eligibility gate for a Pakistan-based remote candidate:
+        - Must be truly remote OR explicitly offer visa sponsorship / relocation.
+        - Rejects domestic tax/residency locks (US-only, Canada-only, EU-only, UK-only, LATAM-only).
+        - Rejects jobs requiring fluent German or local work permits without sponsorship.
+        """
+        loc_lower = (location or "").lower()
+        title_lower = (title or "").lower()
+        desc_lower = (description or "")[:4000].lower()
+        combined = f"{loc_lower} {title_lower} {desc_lower}"
+
+        has_visa_reloc = any(
+            k in combined
+            for k in ("visa sponsorship", "relocation", "sponsor visa", "work visa", "relocate")
+        )
+
+        # 1. Reject on-site / hybrid jobs unless visa sponsorship or relocation is explicitly offered
+        if not is_remote and not has_visa_reloc:
+            return False
+
+        # 2. Reject explicit regional/domestic residency locks in location or title
+        loc_title = f"{loc_lower} {title_lower}"
+        loc_locks = [
+            "us only", "u.s. only", "usa only", "united states only", "remote - us", "remote (us)",
+            "us remote", "us-remote", "us based", "us-based", "north america", "americas only",
+            "canada only", "uk only", "united kingdom only", "eu only", "europe only",
+            "germany only", "latam", "latin america", "brazil", "mexico", "australia only",
+            "singapore only", "india only", "philippines only"
+        ]
+        if any(lock in loc_title for lock in loc_locks) and not has_visa_reloc:
+            return False
+
+        # 3. Reject explicit residency / work-auth / no-sponsorship locks in description
+        desc_locks = [
+            "must reside in the us", "must reside in united states", "must be located in the us",
+            "must be located in the united states", "us citizens only", "us citizen", "green card",
+            "security clearance", "us work authorization required", "authorized to work in the us",
+            "authorized to work in the united states", "must reside in canada", "canadian citizens only",
+            "must be located in the uk", "right to work in the uk", "uk tax resident",
+            "must be physically located in germany", "eu work permit", "valid work permit for",
+            "no visa sponsorship", "unable to sponsor", "cannot sponsor", "will not sponsor",
+            "not offering sponsorship", "sponsorship is not available", "no international applicants",
+            "latam only", "must be based in latin america", "us & canada only", "us and canada only",
+            "north america only", "residents of the united states"
+        ]
+        if any(lock in desc_lower for lock in desc_locks) and not has_visa_reloc:
+            return False
+
+        # 4. Reject roles requiring fluent German
+        german_reqs = [
+            "fließend deutsch", "sehr gute deutschkenntnisse", "gute deutschkenntnisse",
+            "deutschkenntnisse", "verhandlungssicheres deutsch", "fluent german",
+            "fluent in german", "german language required", "c1 german", "b2 german"
+        ]
+        if any(g in combined for g in german_reqs):
+            return False
+
+        # 5. If location is a city/country without 'remote' and not visa/relocation, reject
+        if not has_visa_reloc and not is_remote and not any(
+            w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "emea", "apac", "pakistan")
+        ):
+            return False
+
+        if target_locations:
+            if has_visa_reloc:
+                return True
+            return self.is_location_match(location or ("Worldwide Remote" if is_remote else ""), target_locations)
+        return True
 
     def is_posted_under_24h(self, date_val: Any, max_hours: float = 24.0) -> Tuple[bool, float]:
         """

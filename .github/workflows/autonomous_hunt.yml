@@ -40,7 +40,7 @@ jobs:
       - name: Hunt 10 Fresh (<24h) Matching Jobs & Send Tailored Email Pack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_MODEL: gemini-2.5-flash
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: openai/gpt-oss-20b
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -49,13 +49,13 @@ jobs:
           CANDIDATE_NAME: "Ebad Ali"
           CANDIDATE_EMAIL: "m.ebaadali007@gmail.com"
           CANDIDATE_PHONE: "+923293246454"
-          CANDIDATE_LOCATION: "Karachi, Pakistan (Open to Remote US/EU/APAC)"
+          CANDIDATE_LOCATION: "Karachi, Pakistan (Worldwide Remote)"
           CANDIDATE_LINKEDIN: "https://linkedin.com/in/ebaad-zai-57024b230"
           CANDIDATE_GITHUB: "https://github.com/ebadali007"
           CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/remote/index.html"
-          TARGET_ROLES: "Software Engineer, CMS Engineer, Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, Web Developer, WordPress Developer"
-          TARGET_LOCATIONS: "Worldwide Remote, United States, Canada, United Kingdom, Europe, Germany, DACH, Berlin, Munich, Switzerland, Austria, Netherlands, UAE, Dubai, Australia, APAC"
-          MATCH_THRESHOLD: 55
+          TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
+          TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, EMEA, APAC, Visa Sponsorship, Relocation"
+          MATCH_THRESHOLD: 70
           MAX_JOB_AGE_HOURS: 24
           DAILY_DIGEST_JOB_COUNT: 10
           SKIP_IF_BATCH_RECENT_HOURS: 5

@@ -1,8 +1,8 @@
-import json
 import requests
 from typing import Dict, Any, Optional
 from config.settings import settings
 from ai_engine import is_provider_in_cooldown, mark_provider_cooldown, parse_llm_json
+
 
 class DocumentTailor:
     def __init__(self):
@@ -20,7 +20,7 @@ class DocumentTailor:
     ) -> Dict[str, Any]:
         """
         Generates tailored ATS resume summary, customized bullet points,
-        and personalized cover letter.
+        and personalized cover letter body (without duplicate sign-off).
         """
         if self.gemini_key and len(self.gemini_key) > 5 and not is_provider_in_cooldown("gemini"):
             res = self._tailor_via_gemini(job_title, company, job_description, cv_text)
@@ -39,8 +39,12 @@ class DocumentTailor:
         name = profile.get("name", settings.CANDIDATE_NAME)
 
         prompt = f"""
-You are an expert Executive Career Coach and ATS Optimization Specialist.
-Tailor an ATS-optimized Resume Summary and a bespoke Cover Letter for the following application.
+You are an expert Technical Career Coach and ATS Optimization Specialist.
+Tailor a truthful, ATS-optimized Resume Summary, bullet points, and Cover Letter body for this application.
+IMPORTANT RULES:
+- Do NOT invent fake metrics, fake percentages, fake companies, or claim "Senior" level (candidate is Junior-to-Mid, BS Software Engineering in progress 2023-2027, 3+ YOE freelance & agency).
+- Do NOT include a closing signature ("Sincerely, ...") in "cover_letter" — the PDF template adds the signature block automatically.
+- Keep cover_letter to 3 concise paragraphs so it fits cleanly on 1 page.
 
 Applicant: {name}
 Target Role: {job_title}
@@ -54,14 +58,13 @@ Applicant CV Details:
 
 Respond with valid JSON ONLY:
 {{
-  "resume_summary": "<3-4 sentences highly tailored ATS summary emphasizing matching skills>",
+  "resume_summary": "<2-3 concise sentences tailored to {job_title} emphasizing truthful matching skills>",
   "tailored_bullets": [
-    "<Achievement bullet tailored with metrics and matching technologies>",
-    "<Achievement bullet 2>",
-    "<Achievement bullet 3>",
-    "<Achievement bullet 4>"
+    "<Truthful experience bullet aligned with {company}'s stack>",
+    "<Truthful experience bullet 2>",
+    "<Truthful experience bullet 3>"
   ],
-  "cover_letter": "<Full tailored cover letter addressed to Hiring Team at {company}, 3-4 professional paragraphs highlighting exact relevance, enthusiasm, and achievements. End with formal sign-off from {name}>"
+  "cover_letter": "<3 concise paragraphs addressed to Hiring Team at {company}, highlighting relevant React/Next.js/TypeScript/WordPress experience. Do NOT add Sincerely or signature at the end.>"
 }}
 """
         try:
@@ -80,6 +83,8 @@ Respond with valid JSON ONLY:
             else:
                 if resp.status_code == 429:
                     mark_provider_cooldown("gemini", 65.0)
+                elif resp.status_code in (400, 401, 403, 404):
+                    mark_provider_cooldown("gemini", 300.0)
                 print(f"[DocumentTailor] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Gemini tailoring notice: {e}")
@@ -90,13 +95,17 @@ Respond with valid JSON ONLY:
         name = profile.get("name", settings.CANDIDATE_NAME)
 
         prompt = f"""
-Tailor an ATS Resume Summary and Cover Letter for:
-Applicant: {name}
+Tailor a truthful ATS Resume Summary and 3-paragraph Cover Letter body for:
+Applicant: {name} (Frontend & CMS Software Engineer, 3+ YOE freelance/agency, BS SE 2023-2027)
 Job: {job_title} at {company}
 JD: {job_desc[:2000]}
 CV: {cv_text[:2500]}
 
-Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array), "cover_letter".
+Rules:
+- Do NOT invent fake metrics or claim Senior title.
+- Do NOT include "Sincerely" or signature at the end of cover_letter (added by template).
+
+Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array of 3 strings), "cover_letter".
 """
         try:
             headers = {"Authorization": f"Bearer {self.groq_key}", "Content-Type": "application/json"}
@@ -115,45 +124,34 @@ Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array), "cover_
             else:
                 if resp.status_code == 429:
                     mark_provider_cooldown("groq", 30.0)
+                elif resp.status_code in (400, 401, 403, 404):
+                    mark_provider_cooldown("groq", 300.0)
                 print(f"[DocumentTailor] Groq HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as e:
             print(f"[DocumentTailor] Groq tailoring notice: {e}")
         return None
 
     def _local_tailor(self, job_title: str, company: str, job_desc: str) -> Dict[str, Any]:
-        profile = settings.get_profile()
-        name = profile.get("name", settings.CANDIDATE_NAME)
-        contact = profile.get("contact", {})
-        email = contact.get("email", settings.CANDIDATE_EMAIL)
-        phone = contact.get("phone", settings.CANDIDATE_PHONE)
-        linkedin = contact.get("linkedin", settings.CANDIDATE_LINKEDIN)
-
         summary = (
-            f"Software Engineer &amp; CMS Engineer with 4+ years of practical experience building responsive web applications, "
-            f"custom WordPress/WooCommerce platforms, and modern frontend interfaces tailored for <strong>{job_title}</strong> at <strong>{company}</strong>. "
-            f"Skilled in React.js, Next.js, TypeScript, Tailwind CSS, PHP, and REST APIs, and experienced using AI tools "
-            f"(Claude AI, Antigravity, Cursor, Kiro, and ChatGPT) to deliver clean, maintainable work reliably."
+            f"Frontend &amp; CMS Software Engineer with 3+ years of hands-on freelance and agency experience building "
+            f"responsive web applications, custom WordPress/WooCommerce platforms, and modern user interfaces tailored for "
+            f"<strong>{job_title}</strong> at <strong>{company}</strong>. Skilled in React.js, Next.js, TypeScript, "
+            f"Tailwind CSS, PHP, and RESTful APIs with a focus on clean component architecture and Core Web Vitals."
         )
 
         bullets = [
-            f"Build and maintain responsive web applications and UI components using React.js, Next.js, TypeScript, and Tailwind CSS aligned with {company}'s stack.",
-            "Develop custom WordPress themes, WooCommerce storefronts, and Headless CMS setups integrated with third-party REST APIs.",
-            "Use AI engineering tools (Claude AI, Antigravity, Cursor, Kiro, ChatGPT) to speed up prototyping, debugging, and clean code delivery."
+            f"Build and ship responsive web applications and reusable UI components using React.js, Next.js, TypeScript, and Tailwind CSS aligned with {company}'s stack.",
+            "Integrate third-party RESTful APIs and client-side state management (Redux Toolkit, Zustand) with clean error handling and loading states.",
+            "Develop custom WordPress themes, WooCommerce storefronts, and Headless CMS integrations optimized for Core Web Vitals and Technical SEO."
         ]
 
         cover_letter = f"""Dear Hiring Team at {company},
 
-I am writing to express my interest in the {job_title} position at {company}. As a Software Engineer and CMS Engineer with over 4 years of hands-on experience in React.js, Next.js, TypeScript, Tailwind CSS, WordPress, and PHP, I enjoy building fast, reliable, and easy-to-maintain web products.
+I am writing to express my interest in the {job_title} position at {company}. As a Frontend and CMS Software Engineer with 3+ years of hands-on freelance and agency experience in React.js, Next.js, TypeScript, Tailwind CSS, WordPress, and PHP, I focus on building fast, accessible, and maintainable web applications.
 
-In my recent work, I have built responsive web applications, custom WordPress and WooCommerce platforms, and clean REST API integrations for remote teams and clients. I also actively work with modern AI development tools — including Claude AI, Antigravity, Cursor, Kiro, and ChatGPT — to prototype, debug, and ship production features efficiently while keeping code quality high.
+In my recent work, I have built responsive user interfaces, integrated RESTful APIs with Redux Toolkit and Zustand, and delivered custom WordPress and WooCommerce platforms tuned for Core Web Vitals and Technical SEO. I collaborate effectively in remote workflows using Git/GitHub, Vercel, Jira, and Loom.
 
-The requirements for {job_title} at {company} align well with my background in modern frontend and CMS engineering. I would appreciate the opportunity to discuss how I can contribute to your team.
-
-Sincerely,
-
-{name}
-{phone} | {email}
-{linkedin}"""
+The requirements for {job_title} at {company} align closely with my frontend and CMS engineering background. I would welcome the opportunity to discuss how I can contribute to your team."""
 
         return {
             "resume_summary": summary,

@@ -1,74 +1,56 @@
 {
   "name": "Ebad Ali",
-  "title": "Software Engineer & CMS Engineer",
-  "experience_years": 4,
-  "level": "Mid-to-Senior",
+  "title": "Frontend & CMS Software Engineer (React, Next.js, TypeScript, WordPress)",
+  "experience_years": 3,
+  "level": "Junior-to-Mid",
   "contact": {
     "email": "m.ebaadali007@gmail.com",
     "notification_email": "zaiebad56@gmail.com",
     "phone": "+92 329 3246454",
-    "location": "Karachi, Pakistan (Remote)",
+    "location": "Karachi, Pakistan (Worldwide Remote)",
     "linkedin": "https://linkedin.com/in/ebaad-zai-57024b230",
     "github": "https://github.com/ebadali007",
     "portfolio": "https://ebad-ali-portfolio.surge.sh/remote/index.html"
   },
   "target_preferences": {
     "roles": [
-      "Software Engineer",
-      "CMS Engineer",
       "Frontend Engineer",
       "React Developer",
       "Next.js Developer",
       "TypeScript Developer",
-      "Web Developer",
       "WordPress Developer",
-      "Headless CMS Developer"
+      "CMS Engineer",
+      "Headless CMS Developer",
+      "Web Developer",
+      "Software Engineer"
     ],
     "locations": [
       "Worldwide Remote",
       "Remote",
       "Anywhere",
-      "United States",
-      "Canada",
-      "United Kingdom",
-      "Europe",
-      "Germany",
-      "DACH",
-      "Berlin",
-      "Munich",
-      "Switzerland",
-      "Austria",
-      "Netherlands",
-      "UAE",
-      "Dubai",
-      "Australia",
+      "Global",
+      "International",
+      "EMEA",
       "APAC",
       "Visa Sponsorship",
       "Relocation"
     ],
-    "min_match_score": 55,
+    "min_match_score": 70,
     "job_types": ["Full-time", "Contract", "Remote"]
   },
-  "skill_bars": [
-    {"name": "React.js / Next.js", "level": 90},
-    {"name": "TypeScript / JavaScript", "level": 88},
-    {"name": "WordPress / CMS Engineering", "level": 92},
-    {"name": "HTML5 / CSS3 / Tailwind", "level": 94},
-    {"name": "REST APIs & PHP", "level": 82},
-    {"name": "AI Tools (Claude, Cursor, Antigravity, Kiro, ChatGPT)", "level": 92}
-  ],
   "skills": {
     "frontend": [
       "React.js",
       "Next.js",
       "TypeScript",
       "JavaScript (ES6+)",
-      "HTML5 & CSS3",
+      "HTML5",
+      "CSS3",
       "Tailwind CSS",
-      "Responsive UI"
+      "Responsive Design"
     ],
-    "cms_and_custom_web": [
-      "WordPress Dev",
+    "cms_and_web": [
+      "WordPress",
       "Custom PHP Themes",
       "WooCommerce",
       "Headless CMS",
@@ -82,67 +64,58 @@
       "Axios / Fetch",
       "JSON"
     ],
-    "ai_workflows_and_devops": [
-      "Claude AI",
-      "Antigravity",
-      "Cursor",
-      "Kiro",
-      "ChatGPT",
-      "Git & GitHub",
-      "Vercel / Netlify"
-    ],
-    "engineering_practices": [
+    "practices_and_tools": [
       "Core Web Vitals",
       "Technical SEO",
-      "Performance Tuning",
-      "Cross-Browser QA"
-    ],
-    "collaboration_tools": [
-      "Slack",
-      "Jira",
-      "Loom",
-      "Agile"
+      "Cross-Browser QA",
+      "Git & GitHub",
+      "Vercel / Netlify",
+      "Agile / Jira / Slack",
+      "AI-Assisted Workflows (Cursor, Claude)"
     ],
     "languages": [
       "English (Professional)",
       "Urdu (Native)"
     ]
   },
-  "summary": "Software Engineer and CMS Engineer with 4+ years of practical experience building responsive web applications, custom WordPress/WooCommerce platforms, and modern frontend interfaces using React.js, Next.js, TypeScript, and PHP. Experienced in working with modern AI development tools including Claude AI, Antigravity, Cursor, Kiro, and ChatGPT to ship clean, maintainable features quickly for remote teams.",
+  "summary": "Frontend & CMS Software Engineer with 3+ years of hands-on freelance and agency experience building responsive web applications, Headless CMS & WordPress/WooCommerce platforms, and modern user interfaces with React.js, Next.js, TypeScript, Tailwind CSS, and PHP. Focused on clean component architecture, REST API integration, Core Web Vitals optimization, and reliable delivery for distributed remote teams.",
   "experience": [
     {
-      "company": "Remote / Freelance",
-      "role": "Software Engineer & CMS Engineer",
+      "company": "Independent Freelance & Remote Clients",
+      "role": "Frontend & CMS Software Engineer",
       "period": "2024 – Present",
       "location": "Remote",
       "highlights": [
-        "Build and maintain responsive web applications and reusable UI components using React.js, Next.js, TypeScript, and Tailwind CSS.",
-        "Develop custom WordPress themes, WooCommerce storefronts, and Headless CMS setups integrated with third-party REST APIs.",
-        "Use AI-assisted coding tools (Claude AI, Antigravity, Cursor, Kiro, ChatGPT) to speed up prototyping, debugging, and code reviews while keeping code clean and reliable."
+        "Build and ship responsive web applications and reusable UI component libraries using React.js, Next.js, TypeScript, and Tailwind CSS.",
+        "Integrate third-party RESTful APIs and client-side state management (Redux Toolkit, Zustand) with clean error handling and loading states.",
+        "Architect custom WordPress themes, WooCommerce storefronts, and Headless CMS integrations optimized for Core Web Vitals and Technical SEO.",
+        "Collaborate asynchronously via Git/GitHub, Vercel deployments, Jira, and Loom with cross-browser QA across desktop and mobile viewports."
       ]
     },
     {
-      "company": "Tech Solutions & Web Agency",
+      "company": "Web Development Agency (Karachi)",
       "role": "Frontend & WordPress Developer",
       "period": "2022 – 2024",
       "location": "Karachi, Pakistan",
       "highlights": [
-        "Created custom WordPress websites and WooCommerce stores with tailored PHP templates, responsive CSS Grid/Flexbox layouts, and payment integrations.",
-        "Improved page loading speed, technical SEO structure, and mobile usability across client websites.",
-        "Collaborated with designers and clients to turn requirements into production websites on schedule."
+        "Developed custom WordPress websites and WooCommerce stores with bespoke PHP templates, responsive CSS Grid/Flexbox layouts, and payment gateway integrations.",
+        "Improved page load performance, mobile responsiveness, and semantic HTML/SEO structure across client web properties.",
+        "Partnered with designers and stakeholders to translate Figma mockups into production websites on schedule."
       ]
     }
   ],
   "projects": [
     {
       "name": "Web Application & Analytics Dashboard",
-      "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs",
-      "description": "Responsive web dashboard with dynamic charts, state management, and clean API integration built using modern AI-assisted workflows."
+      "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs, Vercel",
+      "url": "https://ebad-ali-portfolio.surge.sh/remote/index.html",
+      "description": "Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration."
     },
     {
-      "name": "Custom WordPress & WooCommerce Platform",
+      "name": "Custom WordPress & WooCommerce Storefront",
       "tech_stack": "WordPress, WooCommerce, PHP, JavaScript, CSS3",
-      "description": "Bespoke CMS storefront featuring custom PHP templates, AJAX search, payment gateway integration, and mobile-first optimization."
+      "url": "https://github.com/ebadali007",
+      "description": "Bespoke CMS e-commerce platform with custom PHP theme templates, AJAX product search, payment gateway integration, and mobile-first optimization."
     }
   ],
   "education": [
@@ -150,7 +123,7 @@
       "degree": "BS in Software Engineering (In Progress)",
       "institution": "SMI University, Karachi",
       "period": "2023 – 2027",
-      "details": "Coursework: Web Engineering, Data Structures & Algorithms, OOP, Database Systems, and Software Architecture."
+      "details": "Coursework: Web Engineering, Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and Software Architecture."
     }
   ]
 }

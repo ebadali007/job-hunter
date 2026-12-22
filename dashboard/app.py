@@ -237,7 +237,9 @@ async def api_check_email_now():
 
 @app.post("/api/email/digest")
 async def api_send_digest_now():
-    top_jobs = get_jobs(min_score=settings.MATCH_THRESHOLD, limit=5)
+    top_jobs = get_jobs(status="tailored", min_score=settings.MATCH_THRESHOLD, limit=5)
+    if not top_jobs:
+        top_jobs = get_jobs(min_score=settings.MATCH_THRESHOLD, limit=5)
     success = EmailDigestSender().send_daily_digest(top_jobs)
     return {"success": success, "jobs_sent": len(top_jobs)}
 
@@ -317,7 +319,7 @@ async def api_update_profile(payload: ProfileUpdate):
         settings.GEMINI_API_KEY = payload.gemini_api_key
     if payload.groq_api_key is not None:
         updates["GROQ_API_KEY"] = payload.groq_api_key
-        settings.GROQ_MODEL = payload.groq_api_key
+        settings.GROQ_API_KEY = payload.groq_api_key
     if payload.gmail_user is not None:
         updates["GMAIL_USER"] = payload.gmail_user
         settings.GMAIL_USER = payload.gmail_user

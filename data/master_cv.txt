@@ -1,46 +1,46 @@
 EBAD ALI
-Software Engineer & CMS Engineer
-Location: Karachi, Pakistan (Remote) | Phone: +92 329 3246454 | Email: m.ebaadali007@gmail.com
+Frontend & CMS Software Engineer (React, Next.js, TypeScript, WordPress)
+Location: Karachi, Pakistan (Worldwide Remote) | Phone: +92 329 3246454 | Email: m.ebaadali007@gmail.com
 LinkedIn: https://linkedin.com/in/ebaad-zai-57024b230 | GitHub: https://github.com/ebadali007 | Portfolio: https://ebad-ali-portfolio.surge.sh/remote/index.html
 
 ================================================================================
 PROFESSIONAL SUMMARY
 ================================================================================
-Software Engineer and CMS Engineer with 4+ years of practical experience building responsive web applications, custom WordPress/WooCommerce platforms, and modern frontend interfaces using React.js, Next.js, TypeScript, and PHP. Experienced in working with modern AI development tools including Claude AI, Antigravity, Cursor, Kiro, and ChatGPT to ship clean, maintainable features quickly for remote teams.
+Frontend & CMS Software Engineer with 3+ years of hands-on freelance and agency experience building responsive web applications, Headless CMS & WordPress/WooCommerce platforms, and modern user interfaces with React.js, Next.js, TypeScript, Tailwind CSS, and PHP. Focused on clean component architecture, REST API integration, Core Web Vitals optimization, and reliable delivery for distributed remote teams.
 
 ================================================================================
 TECHNICAL SKILLS
 ================================================================================
-• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS
-• CMS & Custom Web: WordPress Development, Custom PHP Themes, WooCommerce, Headless CMS, Gutenberg, Elementor Pro
+• Frontend Engineering: React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Design
+• CMS & Custom Web: WordPress, Custom PHP Themes, WooCommerce, Headless CMS, Gutenberg Blocks, Elementor Pro
 • State & APIs: RESTful APIs, Redux Toolkit, Zustand, Axios, Fetch, JSON
-• AI Development Tools: Claude AI, Antigravity, Cursor, Kiro, ChatGPT
-• Practices & Tools: Core Web Vitals, Technical SEO, Responsive UI, Git & GitHub, Vercel, Netlify, Slack, Jira
+• Practices & Tools: Core Web Vitals, Technical SEO, Cross-Browser QA, Git & GitHub, Vercel, Netlify, Jira, Slack, AI-Assisted Workflows (Cursor, Claude)
 
 ================================================================================
 WORK EXPERIENCE
 ================================================================================
-Software Engineer & CMS Engineer | Remote / Freelance (2024 – Present)
-• Build and maintain responsive web applications and reusable UI components using React.js, Next.js, TypeScript, and Tailwind CSS.
-• Develop custom WordPress themes, WooCommerce storefronts, and Headless CMS setups integrated with third-party REST APIs.
-• Use AI-assisted coding tools (Claude AI, Antigravity, Cursor, Kiro, ChatGPT) to speed up prototyping, debugging, and code reviews while keeping code clean and reliable.
+Frontend & CMS Software Engineer | Independent Freelance & Remote Clients (2024 – Present)
+• Build and ship responsive web applications and reusable UI component libraries using React.js, Next.js, TypeScript, and Tailwind CSS.
+• Integrate third-party RESTful APIs and client-side state management (Redux Toolkit, Zustand) with clean error handling and loading states.
+• Architect custom WordPress themes, WooCommerce storefronts, and Headless CMS integrations optimized for Core Web Vitals and Technical SEO.
+• Collaborate asynchronously via Git/GitHub, Vercel deployments, Jira, and Loom with cross-browser QA across desktop and mobile viewports.
 
-Frontend & WordPress Developer | Tech Solutions & Web Agency, Karachi (2022 – 2024)
-• Created custom WordPress websites and WooCommerce stores with tailored PHP templates, responsive CSS Grid/Flexbox layouts, and payment integrations.
-• Improved page loading speed, technical SEO structure, and mobile usability across client websites.
-• Collaborated with designers and clients to turn requirements into production websites on schedule.
+Frontend & WordPress Developer | Web Development Agency, Karachi (2022 – 2024)
+• Developed custom WordPress websites and WooCommerce stores with bespoke PHP templates, responsive CSS Grid/Flexbox layouts, and payment gateway integrations.
+• Improved page load performance, mobile responsiveness, and semantic HTML/SEO structure across client web properties.
+• Partnered with designers and stakeholders to translate Figma mockups into production websites on schedule.
 
 ================================================================================
-FEATURED PROJECTS
+KEY PROJECTS
 ================================================================================
-• Web Application & Analytics Dashboard (React.js, TypeScript, Tailwind CSS, REST APIs)
-  Responsive web dashboard with dynamic charts, state management, and clean API integration built using modern AI-assisted workflows.
+• Web Application & Analytics Dashboard (React.js, TypeScript, Tailwind CSS, REST APIs, Vercel) — https://ebad-ali-portfolio.surge.sh/remote/index.html
+  Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration.
 
-• Custom WordPress & WooCommerce Platform (WordPress, WooCommerce, PHP, JavaScript, CSS3)
-  Bespoke CMS storefront featuring custom PHP templates, AJAX search, payment gateway integration, and mobile-first optimization.
+• Custom WordPress & WooCommerce Storefront (WordPress, WooCommerce, PHP, JavaScript, CSS3) — https://github.com/ebadali007
+  Bespoke CMS e-commerce platform with custom PHP theme templates, AJAX product search, payment gateway integration, and mobile-first optimization.
 
 ================================================================================
 EDUCATION
 ================================================================================
 • BS in Software Engineering (In Progress, 2023 – 2027) — SMI University, Karachi
-  Coursework: Web Engineering, Data Structures & Algorithms, OOP, Database Systems, Software Architecture.
+  Coursework: Web Engineering, Data Structures & Algorithms, Object-Oriented Programming, Database Systems, Software Architecture.

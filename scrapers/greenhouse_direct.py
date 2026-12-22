@@ -68,9 +68,10 @@ class GreenhouseDirectScraper(BaseScraper):
                 location = (loc_obj.get("name") or "Remote").strip()
                 clean_desc = self.clean_html(item.get("content") or "")
 
+                is_remote = any(k in location.lower() for k in ("remote", "anywhere", "worldwide", "global"))
                 if not self.is_role_match(title, clean_desc, "", target_roles):
                     continue
-                if not self.is_location_match(location, target_locations):
+                if not self.is_remote_eligible(location, is_remote, title, clean_desc, target_locations):
                     continue
 
                 board_results.append({
@@ -79,7 +80,7 @@ class GreenhouseDirectScraper(BaseScraper):
                     "title": title,
                     "company": company_name,
                     "location": location,
-                    "is_remote": "remote" in location.lower() or "anywhere" in location.lower(),
+                    "is_remote": is_remote,
                     "salary": "Competitive / Direct Company Portal",
                     "apply_url": apply_url,
                     "description": clean_desc or f"{title} at {company_name}",

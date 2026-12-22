@@ -40,10 +40,10 @@ class WorkingNomadsScraper(BaseScraper):
                 if not is_fresh:
                     continue
 
-                # Role & Location match
+                # Role & Pakistan-remote eligibility
                 if not self.is_role_match(title, clean_desc, tags, target_roles):
                     continue
-                if not self.is_location_match(location, target_locations):
+                if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
                     continue
 
                 ext_id = f"wn_{apply_url.strip('/').split('/')[-1]}"

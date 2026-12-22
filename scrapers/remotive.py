@@ -37,10 +37,10 @@ class RemotiveScraper(BaseScraper):
                 if not is_fresh:
                     continue
 
-                # Filter by role & location
+                # Filter by role & Pakistan-remote eligibility
                 if not self.is_role_match(title, clean_desc, tags_str, target_roles):
                     continue
-                if not self.is_location_match(location, target_locations):
+                if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
                     continue
 
                 apply_url = item.get("url", "")
