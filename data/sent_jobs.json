@@ -1650,6 +1650,17 @@
       "url_key": "jobs.wordpress.net/job/wordpress-bricks-developer-full-time-freelance-remote-long-term",
       "tc_key": "wordpress employer||wordpress bricks developer full time freelance remote long term",
       "ext_key": "wordpress_jobs||wpj_wordpress-bricks-developer-full-time-freelance-remote-long-term"
+    },
+    {
+      "title": "Engineering & Product Enablement Partner",
+      "company": "GitLab",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8998998002",
+      "match_score": 80,
+      "sent_at": "2026-12-23T23:30:28Z",
+      "url_key": "job-boards.greenhouse.io/gitlab/jobs/8998998002",
+      "tc_key": "gitlab||engineering product enablement partner",
+      "ext_key": "greenhouse_direct||gh_gitlab_8998998002"
     }
   ]
 }
