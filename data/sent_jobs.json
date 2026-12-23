@@ -1639,6 +1639,17 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/sparta-global/junior-software-developer-telford-25th-january-463711",
       "tc_key": "sparta global||junior software developer telford 25th january",
       "ext_key": "arbeitnow||junior-software-developer-telford-25th-january-463711"
+    },
+    {
+      "title": "WordPress / Bricks Developer – Full-time freelance, remote, long-term",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/wordpress-bricks-developer-full-time-freelance-remote-long-term/",
+      "match_score": 85,
+      "sent_at": "2026-12-23T11:22:31Z",
+      "url_key": "jobs.wordpress.net/job/wordpress-bricks-developer-full-time-freelance-remote-long-term",
+      "tc_key": "wordpress employer||wordpress bricks developer full time freelance remote long term",
+      "ext_key": "wordpress_jobs||wpj_wordpress-bricks-developer-full-time-freelance-remote-long-term"
     }
   ]
 }
