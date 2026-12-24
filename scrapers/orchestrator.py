@@ -14,6 +14,7 @@ from scrapers.berlinstartupjobs import BerlinStartupJobsScraper
 from scrapers.greenhouse_direct import GreenhouseDirectScraper
 from scrapers.ashby_direct import AshbyDirectScraper
 from scrapers.wordpress_jobs import WordPressJobsScraper
+from scrapers.weworkremotely import WeWorkRemotelyScraper
 from ai_engine.gemini_matcher import GeminiJobMatcher
 from ai_engine.doc_tailor import DocumentTailor
 from generators.pdf_generator import PDFGenerator
@@ -38,6 +39,7 @@ class JobHunterOrchestrator:
             WorkingNomadsScraper(),
             BerlinStartupJobsScraper(),
             WordPressJobsScraper(),
+            WeWorkRemotelyScraper(),
         ]
         self.matcher = GeminiJobMatcher()
         self.tailor = DocumentTailor()
@@ -185,10 +187,10 @@ class JobHunterOrchestrator:
             except Exception as item_err:
                 self.log(f"⚠️ Error evaluating {job.get('title')}: {item_err}")
 
-        # 4. Rank qualified jobs (freshest tier first: <24h, then 24-72h, then 72h+; within tier highest match first) and pick TOP 10
+        # 4. Rank qualified jobs (freshest tier first: <24h, 24-72h, 72-168h, 168h+; within tier highest match first) and pick TOP 10
         def _rank_key(job: Dict[str, Any]):
             age = float(job.get("age_hours", 999.0))
-            tier = 0 if age < 24.0 else (1 if age < 72.0 else 2)
+            tier = 0 if age < 24.0 else (1 if age < 72.0 else (2 if age < 168.0 else 3))
             return (tier, -int(job.get("match_score", 0)), age)
 
         qualified_jobs.sort(key=_rank_key)

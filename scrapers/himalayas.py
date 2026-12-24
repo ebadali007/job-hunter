@@ -7,14 +7,29 @@ class HimalayasScraper(BaseScraper):
     def __init__(self):
         super().__init__(name="himalayas")
         self.endpoint = "https://himalayas.app/jobs/api"
+        self.search_endpoint = "https://himalayas.app/jobs/api/search"
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
         results: List[Dict[str, Any]] = []
+        seen_ids = set()
 
         try:
             jobs = []
-            # Fetch up to 240 newest jobs via pagination (stops early once older than MAX_JOB_AGE_HOURS)
+            # 1. Targeted Worldwide Remote keyword searches (finds Frontend/React/WordPress jobs directly)
+            for query in ("frontend", "react", "nextjs", "typescript", "wordpress", "javascript", "web developer", "full stack"):
+                try:
+                    resp = requests.get(
+                        f"{self.search_endpoint}?q={query}&worldwide=true",
+                        headers=headers,
+                        timeout=12,
+                    )
+                    if resp.status_code == 200:
+                        jobs.extend(resp.json().get("jobs", []))
+                except Exception:
+                    continue
+
+            # 2. General newest feed pagination (stops early once older than MAX_JOB_AGE_HOURS)
             for offset in range(0, 240, 20):
                 response = requests.get(f"{self.endpoint}?limit=20&offset={offset}", headers=headers, timeout=12)
                 if response.status_code != 200:
@@ -23,7 +38,6 @@ class HimalayasScraper(BaseScraper):
                 if not batch:
                     break
                 jobs.extend(batch)
-                # Stop early once oldest item in batch is already > MAX_JOB_AGE_HOURS
                 last_pub = batch[-1].get("pubDate")
                 still_fresh, _ = self.is_posted_under_24h(last_pub, max_hours=settings.MAX_JOB_AGE_HOURS)
                 if not still_fresh:
@@ -40,6 +54,9 @@ class HimalayasScraper(BaseScraper):
 
                 apply_url = item.get("applicationLink") or f"https://himalayas.app/companies/{item.get('companySlug')}/jobs/{item.get('guid')}"
                 ext_id = str(item.get("guid") or apply_url)
+                if not ext_id or ext_id in seen_ids:
+                    continue
+                seen_ids.add(ext_id)
 
                 min_sal = item.get("minSalary")
                 max_sal = item.get("maxSalary")
