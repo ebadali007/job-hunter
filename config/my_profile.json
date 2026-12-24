@@ -10,7 +10,7 @@
     "location": "Karachi, Pakistan (Worldwide Remote)",
     "linkedin": "https://linkedin.com/in/ebaad-zai-57024b230",
     "github": "https://github.com/ebadali007",
-    "portfolio": "https://ebad-ali-portfolio.surge.sh/remote/index.html"
+    "portfolio": "https://ebad-ali-portfolio.surge.sh/"
   },
   "target_preferences": {
     "roles": [
@@ -108,7 +108,7 @@
     {
       "name": "Web Application & Analytics Dashboard",
       "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs, Vercel",
-      "url": "https://ebad-ali-portfolio.surge.sh/remote/index.html",
+      "url": "https://ebad-ali-portfolio.surge.sh/",
       "description": "Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration."
     },
     {

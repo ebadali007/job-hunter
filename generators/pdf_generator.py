@@ -117,7 +117,7 @@ class PDFGenerator:
             {
                 "name": "Web Application & Analytics Dashboard",
                 "tech_stack": "React.js, TypeScript, Tailwind CSS, REST APIs, Vercel",
-                "url": "https://ebad-ali-portfolio.surge.sh/remote/index.html",
+                "url": "https://ebad-ali-portfolio.surge.sh/",
                 "description": "Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration."
             },
             {

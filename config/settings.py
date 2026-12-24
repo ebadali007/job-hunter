@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     CANDIDATE_LOCATION: str = os.getenv("CANDIDATE_LOCATION", "Karachi, Pakistan (Worldwide Remote)")
     CANDIDATE_LINKEDIN: str = os.getenv("CANDIDATE_LINKEDIN", "https://linkedin.com/in/ebaad-zai-57024b230")
     CANDIDATE_GITHUB: str = os.getenv("CANDIDATE_GITHUB", "https://github.com/ebadali007")
-    CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/remote/index.html")
+    CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/")
 
     # Matching & Search Preferences
     MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "60"))

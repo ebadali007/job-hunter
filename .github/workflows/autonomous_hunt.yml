@@ -52,7 +52,7 @@ jobs:
           CANDIDATE_LOCATION: "Karachi, Pakistan (Worldwide Remote)"
           CANDIDATE_LINKEDIN: "https://linkedin.com/in/ebaad-zai-57024b230"
           CANDIDATE_GITHUB: "https://github.com/ebadali007"
-          CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/remote/index.html"
+          CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/"
           TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
           TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, EMEA, APAC, Visa Sponsorship, Relocation"
           MATCH_THRESHOLD: 60

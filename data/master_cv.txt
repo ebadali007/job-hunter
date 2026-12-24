@@ -1,7 +1,7 @@
 EBAD ALI
 Frontend & CMS Software Engineer (React, Next.js, TypeScript, WordPress)
 Location: Karachi, Pakistan (Worldwide Remote) | Phone: +92 329 3246454 | Email: m.ebaadali007@gmail.com
-LinkedIn: https://linkedin.com/in/ebaad-zai-57024b230 | GitHub: https://github.com/ebadali007 | Portfolio: https://ebad-ali-portfolio.surge.sh/remote/index.html
+LinkedIn: https://linkedin.com/in/ebaad-zai-57024b230 | GitHub: https://github.com/ebadali007 | Portfolio: https://ebad-ali-portfolio.surge.sh/
 
 ================================================================================
 PROFESSIONAL SUMMARY
@@ -33,7 +33,7 @@ Frontend & WordPress Developer | Web Development Agency, Karachi (2022 – 2024)
 ================================================================================
 KEY PROJECTS
 ================================================================================
-• Web Application & Analytics Dashboard (React.js, TypeScript, Tailwind CSS, REST APIs, Vercel) — https://ebad-ali-portfolio.surge.sh/remote/index.html
+• Web Application & Analytics Dashboard (React.js, TypeScript, Tailwind CSS, REST APIs, Vercel) — https://ebad-ali-portfolio.surge.sh/
   Responsive web dashboard featuring dynamic data visualization, modular TypeScript components, state management, and REST API integration.
 
 • Custom WordPress & WooCommerce Storefront (WordPress, WooCommerce, PHP, JavaScript, CSS3) — https://github.com/ebadali007
