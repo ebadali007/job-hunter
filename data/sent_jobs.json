@@ -1661,6 +1661,116 @@
       "url_key": "job-boards.greenhouse.io/gitlab/jobs/8998998002",
       "tc_key": "gitlab||engineering product enablement partner",
       "ext_key": "greenhouse_direct||gh_gitlab_8998998002"
+    },
+    {
+      "title": "Front End Developer | Remote",
+      "company": "Sofueled",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/sofueled/jobs/front-end-developer-remote?utm_source=api",
+      "match_score": 82,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/sofueled/jobs/front-end-developer-remote",
+      "tc_key": "sofueled||front end developer remote",
+      "ext_key": "himalayas||https://himalayas.app/companies/sofueled/jobs/front-end-developer-remote"
+    },
+    {
+      "title": "Frontend Engineer",
+      "company": "micro1",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/micro1/jobs/frontend-engineer-2112035209?utm_source=api",
+      "match_score": 65,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/micro1/jobs/frontend-engineer-2112035209",
+      "tc_key": "micro1||frontend engineer",
+      "ext_key": "himalayas||https://himalayas.app/companies/micro1/jobs/frontend-engineer-2112035209"
+    },
+    {
+      "title": "AI App Developer (ChatGPT, Claude & Grok Connectors) – Elvoro Ltd",
+      "company": "Elvoro",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/elvoro/jobs/ai-app-developer-chatgpt-claude-grok-connectors-elvoro-ltd?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/elvoro/jobs/ai-app-developer-chatgpt-claude-grok-connectors-elvoro-ltd",
+      "tc_key": "elvoro||ai app developer chatgpt claude grok connectors elvoro ltd",
+      "ext_key": "himalayas||https://himalayas.app/companies/elvoro/jobs/ai-app-developer-chatgpt-claude-grok-connectors-elvoro-ltd"
+    },
+    {
+      "title": "Software Engineer | Global, Remote - Contract",
+      "company": "Xperteez Technology",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/xperteez-technology/jobs/software-engineer-global-remote-contract?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/xperteez-technology/jobs/software-engineer-global-remote-contract",
+      "tc_key": "xperteez technology||software engineer global remote contract",
+      "ext_key": "himalayas||https://himalayas.app/companies/xperteez-technology/jobs/software-engineer-global-remote-contract"
+    },
+    {
+      "title": "WordPress Developer Needed for Security Audit and Admin Permission Fix",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/wordpress-developer-needed-for-security-audit-and-admin-permission-fix/",
+      "match_score": 62,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "jobs.wordpress.net/job/wordpress-developer-needed-for-security-audit-and-admin-permission-fix",
+      "tc_key": "wordpress employer||wordpress developer needed for security audit and admin permission fix",
+      "ext_key": "wordpress_jobs||wpj_wordpress-developer-needed-for-security-audit-and-admin-permission-fix"
+    },
+    {
+      "title": "WordPress developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/wordpress-developer-8192708368?utm_source=api",
+      "match_score": 92,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/wordpress-developer-8192708368",
+      "tc_key": "hivex||wordpress developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/wordpress-developer-8192708368"
+    },
+    {
+      "title": "Middle React Developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/middle-react-developer-6818943107?utm_source=api",
+      "match_score": 90,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/middle-react-developer-6818943107",
+      "tc_key": "hivex||middle react developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/middle-react-developer-6818943107"
+    },
+    {
+      "title": "Shopify Developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/shopify-developer-8397197847?utm_source=api",
+      "match_score": 85,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/shopify-developer-8397197847",
+      "tc_key": "hivex||shopify developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/shopify-developer-8397197847"
+    },
+    {
+      "title": "Software Developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/software-developer-8770232741?utm_source=api",
+      "match_score": 85,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/software-developer-8770232741",
+      "tc_key": "hivex||software developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/software-developer-8770232741"
+    },
+    {
+      "title": "Software Engineer Supernetwork",
+      "company": "Twilio",
+      "source": "greenhouse_direct",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8494647",
+      "match_score": 68,
+      "sent_at": "2026-12-24T08:19:50Z",
+      "url_key": "job-boards.greenhouse.io/twilio/jobs/8494647",
+      "tc_key": "twilio||software engineer supernetwork",
+      "ext_key": "greenhouse_direct||gh_twilio_8494647"
     }
   ]
 }
