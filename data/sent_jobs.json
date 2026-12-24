@@ -1771,6 +1771,83 @@
       "url_key": "job-boards.greenhouse.io/twilio/jobs/8494647",
       "tc_key": "twilio||software engineer supernetwork",
       "ext_key": "greenhouse_direct||gh_twilio_8494647"
+    },
+    {
+      "title": "Website developer freelancer",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/website-developer-freelancer/",
+      "match_score": 88,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "jobs.wordpress.net/job/website-developer-freelancer",
+      "tc_key": "wordpress employer||website developer freelancer",
+      "ext_key": "wordpress_jobs||wpj_website-developer-freelancer"
+    },
+    {
+      "title": "Gravity form specific and WordPress specific",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/gravity-form-specific-and-word-press-specific/",
+      "match_score": 85,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "jobs.wordpress.net/job/gravity-form-specific-and-word-press-specific",
+      "tc_key": "wordpress employer||gravity form specific and wordpress specific",
+      "ext_key": "wordpress_jobs||wpj_gravity-form-specific-and-word-press-specific"
+    },
+    {
+      "title": "Software Engineer (Remote)",
+      "company": "M3USA",
+      "source": "weworkremotely",
+      "apply_url": "https://weworkremotely.com/remote-jobs/m3usa-software-engineer-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "match_score": 82,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "weworkremotely.com/remote-jobs/m3usa-software-engineer-remote",
+      "tc_key": "m3usa||software engineer remote",
+      "ext_key": "weworkremotely||https://weworkremotely.com/remote-jobs/m3usa-software-engineer-remote"
+    },
+    {
+      "title": "Fullstack Engineer (Typescript), AI Engineering: Duo Client SDK",
+      "company": "GitLab",
+      "source": "weworkremotely",
+      "apply_url": "https://weworkremotely.com/remote-jobs/gitlab-fullstack-engineer-typescript-ai-engineering-duo-client-sdk?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "match_score": 80,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "weworkremotely.com/remote-jobs/gitlab-fullstack-engineer-typescript-ai-engineering-duo-client-sdk",
+      "tc_key": "gitlab||fullstack engineer typescript ai engineering duo client sdk",
+      "ext_key": "weworkremotely||https://weworkremotely.com/remote-jobs/gitlab-fullstack-engineer-typescript-ai-engineering-duo-client-sdk"
+    },
+    {
+      "title": "React (Three.js) developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/react-three-js-developer-5301128803?utm_source=api",
+      "match_score": 68,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/react-three-js-developer-5301128803",
+      "tc_key": "hivex||react three js developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/react-three-js-developer-5301128803"
+    },
+    {
+      "title": "Contract Full-Stack Engineer (Electron, TypeScript)",
+      "company": "FlexQ",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/flexq/jobs/contract-full-stack-engineer-electron-typescript?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "himalayas.app/companies/flexq/jobs/contract-full-stack-engineer-electron-typescript",
+      "tc_key": "flexq||contract full stack engineer electron typescript",
+      "ext_key": "himalayas||https://himalayas.app/companies/flexq/jobs/contract-full-stack-engineer-electron-typescript"
+    },
+    {
+      "title": "Middle Full stack developer",
+      "company": "Hivex",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/hivex/jobs/middle-full-stack-developer-7114667442?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-24T14:19:06Z",
+      "url_key": "himalayas.app/companies/hivex/jobs/middle-full-stack-developer-7114667442",
+      "tc_key": "hivex||middle full stack developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/middle-full-stack-developer-7114667442"
     }
   ]
 }
