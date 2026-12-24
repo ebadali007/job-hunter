@@ -37,7 +37,7 @@ jobs:
         run: |
           playwright install --with-deps chromium
 
-      - name: Hunt 10 Fresh (<24h) Matching Jobs & Send Tailored Email Pack
+      - name: Hunt 10 Fresh Matching Jobs & Send Tailored Email Pack
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
@@ -55,8 +55,8 @@ jobs:
           CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/remote/index.html"
           TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
           TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, EMEA, APAC, Visa Sponsorship, Relocation"
-          MATCH_THRESHOLD: 70
-          MAX_JOB_AGE_HOURS: 24
+          MATCH_THRESHOLD: 62
+          MAX_JOB_AGE_HOURS: 120
           DAILY_DIGEST_JOB_COUNT: 10
           SKIP_IF_BATCH_RECENT_HOURS: 5
           AUTO_APPLY_ENABLED: "false"

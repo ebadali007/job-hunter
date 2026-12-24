@@ -32,6 +32,12 @@ class AshbyDirectScraper(BaseScraper):
         ("stytch", "Stytch"),
         ("modal", "Modal"),
         ("cal", "Cal.com"),
+        ("webflow", "Webflow"),
+        ("sanity", "Sanity"),
+        ("ghost", "Ghost"),
+        ("buffer", "Buffer"),
+        ("coder", "Coder"),
+        ("inngest", "Inngest"),
     ]
 
     def __init__(self):

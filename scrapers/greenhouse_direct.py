@@ -39,6 +39,11 @@ class GreenhouseDirectScraper(BaseScraper):
         ("okta", "Okta"),
         ("hubspot", "HubSpot"),
         ("automattic", "Automattic"),
+        ("launchdarkly", "LaunchDarkly"),
+        ("mozilla", "Mozilla"),
+        ("wikimedia", "Wikimedia"),
+        ("pantheon", "Pantheon"),
+        ("ghost", "Ghost"),
     ]
 
     def __init__(self):

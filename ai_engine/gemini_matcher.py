@@ -87,7 +87,8 @@ class GeminiJobMatcher:
             "graphic designer", "product manager", "program manager", "project manager", "manager",
             "solutions architect", "solutions engineer", "forward deployed", "security", "embedded",
             "autopilot", "chief engineer", "backend", "electrical", "cad ", "civil engineer",
-            "flight control", "plc", "scada", "hardware", "robotics", "scientific programmer"
+            "flight control", "plc", "scada", "hardware", "robotics", "scientific programmer",
+            "enablement partner", "business partner", "people partner"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
@@ -237,7 +238,7 @@ Output JSON ONLY:
             score = 50
             role_type = "Frontend / CMS Specialist"
         elif any(k in t_lower for k in fullstack_title_keywords):
-            score = 30
+            score = 38
             role_type = "Software / Full-Stack Engineer"
         else:
             score = 15

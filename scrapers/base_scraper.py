@@ -62,7 +62,7 @@ class BaseScraper(ABC):
             "entwickler", "berater", "mitarbeiter", "kundenbetreuung", "schwerpunkt",
             "engineering manager", "head of engineering", "director", "vice president", "chief ",
             "principal", "staff ", "architect", "tech lead", "team lead", "lead engineer", "lead developer",
-            "internship", "graduate"
+            "internship", "graduate", "enablement partner", "business partner", "people partner"
         ]
         if any(bad in title_lower for bad in EXCLUDED_SUBSTRINGS):
             return False
@@ -75,13 +75,12 @@ class BaseScraper(ABC):
         if EXCLUDED_REGEX.search(title_lower):
             return False
 
-        # Ensure title reflects software, web, frontend, or CMS engineering
-        TECH_TITLE_KEYWORDS = [
-            "engineer", "developer", "programmer", "frontend", "front-end", "front end",
-            "web", "software", "react", "next.js", "nextjs", "wordpress", "woocommerce",
-            "fullstack", "full-stack", "full stack", "typescript", "javascript", "coder", "cms", "php"
-        ]
-        if not any(k in title_lower for k in TECH_TITLE_KEYWORDS):
+        # Ensure title reflects software, web, frontend, or CMS engineering (word-boundary to avoid "engineering partner" etc.)
+        TECH_TITLE_REGEX = re.compile(
+            r"\b(engineer|developer|programmer|frontend|front-end|front end|web|software|react|next\.js|nextjs|wordpress|woocommerce|fullstack|full-stack|full stack|typescript|javascript|coder|cms|php)\b",
+            re.IGNORECASE,
+        )
+        if not TECH_TITLE_REGEX.search(title_lower):
             return False
 
         combined = f"{title} {tags} {description[:1200]}".lower()

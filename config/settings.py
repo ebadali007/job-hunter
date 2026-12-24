@@ -30,13 +30,13 @@ class Settings(BaseSettings):
     CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/remote/index.html")
 
     # Matching & Search Preferences
-    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "70"))
+    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "62"))
     TARGET_ROLES_RAW: str = os.getenv("TARGET_ROLES", "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Web Developer, Software Engineer")
     TARGET_LOCATIONS_RAW: str = os.getenv("TARGET_LOCATIONS", "Worldwide Remote, Remote, Anywhere, Global, International, EMEA, APAC, Visa Sponsorship, Relocation")
     MIN_SALARY_USD: int = int(os.getenv("MIN_SALARY_USD", "0"))
 
     # Strict Freshness & Autonomous Auto-Pilot
-    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "24"))
+    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "120"))
     AUTO_PILOT_ENABLED: bool = os.getenv("AUTO_PILOT_ENABLED", "true").lower() in ("true", "1", "yes")
     AUTO_PILOT_INTERVAL_MINUTES: int = int(os.getenv("AUTO_PILOT_INTERVAL_MINUTES", "2"))
     CONTINUOUS_HUNT_MODE: bool = os.getenv("CONTINUOUS_HUNT_MODE", "true").lower() in ("true", "1", "yes")

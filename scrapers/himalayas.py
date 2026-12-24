@@ -14,8 +14,8 @@ class HimalayasScraper(BaseScraper):
 
         try:
             jobs = []
-            # Fetch up to 120 newest jobs via pagination
-            for offset in (0, 20, 40, 60, 80, 100):
+            # Fetch up to 240 newest jobs via pagination (stops early once older than MAX_JOB_AGE_HOURS)
+            for offset in range(0, 240, 20):
                 response = requests.get(f"{self.endpoint}?limit=20&offset={offset}", headers=headers, timeout=12)
                 if response.status_code != 200:
                     break

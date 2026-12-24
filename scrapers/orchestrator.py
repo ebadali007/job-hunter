@@ -185,8 +185,13 @@ class JobHunterOrchestrator:
             except Exception as item_err:
                 self.log(f"⚠️ Error evaluating {job.get('title')}: {item_err}")
 
-        # 4. Rank qualified jobs (highest match first, then freshest first) and pick TOP 10
-        qualified_jobs.sort(key=lambda j: (-int(j.get("match_score", 0)), float(j.get("age_hours", 99.0))))
+        # 4. Rank qualified jobs (freshest tier first: <24h, then 24-72h, then 72h+; within tier highest match first) and pick TOP 10
+        def _rank_key(job: Dict[str, Any]):
+            age = float(job.get("age_hours", 999.0))
+            tier = 0 if age < 24.0 else (1 if age < 72.0 else 2)
+            return (tier, -int(job.get("match_score", 0)), age)
+
+        qualified_jobs.sort(key=_rank_key)
         selected_jobs = qualified_jobs[:daily_limit]
 
         self.log(
