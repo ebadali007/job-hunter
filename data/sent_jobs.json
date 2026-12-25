@@ -1848,6 +1848,17 @@
       "url_key": "himalayas.app/companies/hivex/jobs/middle-full-stack-developer-7114667442",
       "tc_key": "hivex||middle full stack developer",
       "ext_key": "himalayas||https://himalayas.app/companies/hivex/jobs/middle-full-stack-developer-7114667442"
+    },
+    {
+      "title": "Software Engineer, Networks, Product and Enterprise Systems (AI Task Creation)",
+      "company": "G2i Inc.",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-networks-product-and-enterprise-systems-ai-task-creation?utm_source=api",
+      "match_score": 80,
+      "sent_at": "2026-12-25T11:28:29Z",
+      "url_key": "himalayas.app/companies/g2i-inc/jobs/software-engineer-networks-product-and-enterprise-systems-ai-task-creation",
+      "tc_key": "g2i inc||software engineer networks product and enterprise systems ai task creation",
+      "ext_key": "himalayas||https://himalayas.app/companies/g2i-inc/jobs/software-engineer-networks-product-and-enterprise-systems-ai-task-creation"
     }
   ]
 }
