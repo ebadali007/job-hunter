@@ -80,16 +80,17 @@ class EmailDigestSender:
             ("ssl_465", lambda: _IPv4SMTP_SSL(self.smtp_server, self.smtp_ssl_port, timeout=timeout, context=ctx)),
             ("starttls_587", lambda: _IPv4SMTP(self.smtp_server, self.smtp_port, timeout=timeout)),
             ("ssl_465_retry", lambda: _IPv4SMTP_SSL(self.smtp_server, self.smtp_ssl_port, timeout=timeout, context=ctx)),
+            ("starttls_587_retry", lambda: _IPv4SMTP(self.smtp_server, self.smtp_port, timeout=timeout)),
         ]
 
         last_stage = "unknown"
         for idx, (mode, factory) in enumerate(transports):
             if idx > 0:
-                time.sleep(2)
+                time.sleep(min(2 * idx + 1, 8))
             stage = "connect"
             try:
                 with factory() as server:
-                    if mode == "starttls_587":
+                    if mode.startswith("starttls_587"):
                         stage = "ehlo_pre_tls"
                         server.ehlo()
                         stage = "starttls"
@@ -119,7 +120,7 @@ class EmailDigestSender:
         msg = MIMEMultipart("mixed")
         suffix = f" ({part_label})" if part_label else ""
         msg["Subject"] = (
-            f"🎯 {len(top_jobs)} New Fresh Jobs (<24h) + Tailored CVs & Cover Letters{suffix} — {today_str}"
+            f"🎯 {len(top_jobs)} Fresh Matching Jobs + Tailored CVs & Cover Letters{suffix} — {today_str}"
         )
         msg["From"] = f"Global Job Hunter AI <{self.username}>"
         msg["To"] = self.recipient
