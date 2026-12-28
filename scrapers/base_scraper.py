@@ -62,7 +62,10 @@ class BaseScraper(ABC):
             "entwickler", "berater", "mitarbeiter", "kundenbetreuung", "schwerpunkt",
             "engineering manager", "head of engineering", "director", "vice president", "chief ",
             "principal", "staff ", "architect", "tech lead", "team lead", "lead engineer", "lead developer",
-            "internship", "graduate", "enablement partner", "business partner", "people partner"
+            "internship", "graduate", "enablement partner", "business partner", "people partner",
+            "developer advocate", "devrel", "operations research", "flight dynamics", "functional safety",
+            "research engineer", "ai trainer", "ai training", "data annotation", "security observability",
+            "gpu programming"
         ]
         if any(bad in title_lower for bad in EXCLUDED_SUBSTRINGS):
             return False
@@ -90,13 +93,28 @@ class BaseScraper(ABC):
             role_lower = role.lower()
             role_norm = role_lower.replace("-", " ").replace("_", " ")
 
-            # Direct substring match
+            matched = False
             if role_lower in combined or role_norm in combined_norm:
-                return True
+                matched = True
+            else:
+                core_words = [w for w in role_norm.split() if w not in ("developer", "engineer", "dev", "app", "application", "specialist", "mid", "senior", "lead")]
+                if core_words and all(w in combined_norm for w in core_words):
+                    matched = True
 
-            # Semantic developer/engineer interchangeable matching
-            core_words = [w for w in role_norm.split() if w not in ("developer", "engineer", "dev", "app", "application", "specialist", "mid", "senior", "lead")]
-            if core_words and all(w in combined_norm for w in core_words):
+            if matched:
+                # If title is generic ("Software Engineer" / "Full Stack"), verify CV frontend/CMS skills are present
+                explicit_fe_title = any(
+                    k in title_lower
+                    for k in ("frontend", "front-end", "front end", "react", "next.js", "nextjs", "wordpress", "woocommerce", "cms", "typescript", "web developer", "web engineer")
+                )
+                if not explicit_fe_title:
+                    cv_hits = sum(
+                        1
+                        for k in ("react", "next.js", "nextjs", "typescript", "javascript", "wordpress", "woocommerce", "tailwind", "php", "html", "css", "frontend", "front-end", "cms")
+                        if k in combined_norm
+                    )
+                    if cv_hits < 2:
+                        return False
                 return True
 
         return False
@@ -123,53 +141,69 @@ class BaseScraper(ABC):
     ) -> bool:
         """
         Strict eligibility gate for a Pakistan-based remote candidate:
-        - Must be truly remote OR explicitly offer visa sponsorship / relocation.
-        - Rejects domestic tax/residency locks (US-only, Canada-only, EU-only, UK-only, LATAM-only).
-        - Rejects jobs requiring fluent German or local work permits without sponsorship.
+        - Must be truly remote and open to worldwide / international / Pakistan / APAC applicants.
+        - Rejects domestic tax/residency locks (US, Canada, EU, UK, Germany, France, LATAM, etc.).
+        - Rejects jobs requiring fluent German or local work permits.
         """
         loc_lower = (location or "").lower()
         title_lower = (title or "").lower()
         desc_lower = (description or "")[:4000].lower()
         combined = f"{loc_lower} {title_lower} {desc_lower}"
 
-        has_visa_reloc = any(
-            k in combined
-            for k in ("visa sponsorship", "relocation", "sponsor visa", "work visa", "relocate")
-        )
-
-        # 1. Reject on-site / hybrid jobs unless visa sponsorship or relocation is explicitly offered
-        if not is_remote and not has_visa_reloc:
+        # 1. Must be remote (Pakistan remote candidate)
+        if not is_remote and not any(
+            w in loc_lower for w in ("worldwide", "anywhere", "global", "pakistan")
+        ):
             return False
 
-        # 2. Reject explicit regional/domestic residency locks in location or title
-        loc_title = f"{loc_lower} {title_lower}"
-        loc_locks = [
-            "us only", "u.s. only", "usa only", "united states only", "remote - us", "remote (us)",
-            "us remote", "us-remote", "us based", "us-based", "north america", "americas only",
-            "canada only", "uk only", "united kingdom only", "eu only", "europe only",
-            "germany only", "latam", "latin america", "brazil", "mexico", "australia only",
-            "singapore only", "india only", "philippines only"
+        # 2. If location explicitly names a restricted non-Pakistan country/region/city without global/worldwide/pakistan, reject
+        global_markers = ("worldwide", "anywhere", "global", "international", "pakistan", "all countries")
+        has_global_marker = any(g in loc_lower for g in global_markers)
+
+        restricted_geos = [
+            "us only", "u.s. only", "usa only", "united states", "u.s.", "usa", "remote - us", "remote (us)",
+            "us remote", "us-remote", "us based", "us-based", "north america", "americas",
+            "canada", "united kingdom", "uk only", "u.k.", "england", "london", "manchester",
+            "eu only", "europe", "european union", "germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt",
+            "france", "paris", "spain", "madrid", "barcelona", "italy", "netherlands", "amsterdam",
+            "poland", "warsaw", "portugal", "lisbon", "ireland", "dublin", "sweden", "norway", "denmark",
+            "finland", "switzerland", "zurich", "austria", "vienna", "belgium", "czech", "romania",
+            "latam", "latin america", "brazil", "mexico", "argentina", "colombia", "chile",
+            "australia", "sydney", "melbourne", "new zealand", "singapore", "india", "bengaluru", "bangalore", "gurugram",
+            "philippines", "japan", "tokyo", "south korea", "seoul",
+            "california", "san francisco", "new york", "nyc", "texas", "austin", "seattle", "chicago", "boston", "toronto", "vancouver"
         ]
-        if any(lock in loc_title for lock in loc_locks) and not has_visa_reloc:
-            return False
+        loc_title = f"{loc_lower} {title_lower}"
+        if not has_global_marker:
+            # Check word-safe or multi-word geo restrictions
+            for geo in restricted_geos:
+                if len(geo) <= 4:
+                    if re.search(rf"\b{re.escape(geo)}\b", loc_title):
+                        return False
+                elif geo in loc_title:
+                    return False
 
-        # 3. Reject explicit residency / work-auth / no-sponsorship locks in description
+        # 3. Reject explicit residency / work-auth / timezone / tax locks in description
         desc_locks = [
-            "must reside in the us", "must reside in united states", "must be located in the us",
-            "must be located in the united states", "us citizens only", "us citizen", "green card",
-            "security clearance", "us work authorization required", "authorized to work in the us",
-            "authorized to work in the united states", "must reside in canada", "canadian citizens only",
-            "must be located in the uk", "right to work in the uk", "uk tax resident",
-            "must be physically located in germany", "eu work permit", "valid work permit for",
+            "must reside in", "must be located in", "must be based in", "only open to residents",
+            "residents of the united states", "us citizens only", "us citizen", "green card",
+            "security clearance", "us work authorization", "authorized to work in the us",
+            "authorized to work in the united states", "eligible to work in the us",
+            "canadian citizens only", "authorized to work in canada",
+            "right to work in the uk", "uk tax resident", "eligible to work in the uk",
+            "eu work permit", "valid work permit for", "authorized to work in the eu",
             "no visa sponsorship", "unable to sponsor", "cannot sponsor", "will not sponsor",
             "not offering sponsorship", "sponsorship is not available", "no international applicants",
-            "latam only", "must be based in latin america", "us & canada only", "us and canada only",
-            "north america only", "residents of the united states"
+            "latam only", "us & canada only", "us and canada only", "north america only",
+            "us timezone only", "americas only", "w-2 only", "w2 only", "itar ",
+            "european residents", "uk residents", "us residents"
         ]
-        if any(lock in desc_lower for lock in desc_locks) and not has_visa_reloc:
+        if any(lock in desc_lower for lock in desc_locks) and not any(
+            g in desc_lower for g in ("pakistan", "worldwide remote", "hire globally", "anywhere in the world")
+        ):
             return False
 
-        # 4. Reject roles requiring fluent German
+        # 4. Reject roles requiring fluent German or other non-English local languages
         german_reqs = [
             "fließend deutsch", "sehr gute deutschkenntnisse", "gute deutschkenntnisse",
             "deutschkenntnisse", "verhandlungssicheres deutsch", "fluent german",
@@ -178,15 +212,13 @@ class BaseScraper(ABC):
         if any(g in combined for g in german_reqs):
             return False
 
-        # 5. If location is a city/country without 'remote' and not visa/relocation, reject
-        if not has_visa_reloc and not is_remote and not any(
-            w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "emea", "apac", "pakistan")
+        # 5. Confirm remote/global/pakistan alignment
+        if not is_remote and not any(
+            w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "pakistan")
         ):
             return False
 
         if target_locations:
-            if has_visa_reloc:
-                return True
             return self.is_location_match(location or ("Worldwide Remote" if is_remote else ""), target_locations)
         return True
 

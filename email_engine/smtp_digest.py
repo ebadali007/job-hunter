@@ -120,7 +120,7 @@ class EmailDigestSender:
         msg = MIMEMultipart("mixed")
         suffix = f" ({part_label})" if part_label else ""
         msg["Subject"] = (
-            f"🎯 {len(top_jobs)} Fresh Matching Jobs + Tailored CVs & Cover Letters{suffix} — {today_str}"
+            f"🎯 {len(top_jobs)} New Fresh Jobs (<24h) + Tailored CVs & Cover Letters{suffix} — {today_str}"
         )
         msg["From"] = f"Global Job Hunter AI <{self.username}>"
         msg["To"] = self.recipient

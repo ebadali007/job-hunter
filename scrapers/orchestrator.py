@@ -198,10 +198,8 @@ class JobHunterOrchestrator:
         qualified_jobs.sort(key=_rank_key)
         selected_jobs = qualified_jobs[:daily_limit]
 
-        under_24h_count = sum(1 for j in selected_jobs if float(j.get("age_hours", 999.0)) < 24.0)
         self.log(
-            f"🏆 Selected {len(selected_jobs)} top matching jobs (out of {len(qualified_jobs)} qualified: "
-            f"{under_24h_count} posted <24h, {len(selected_jobs) - under_24h_count} from 24-{max_age}h fallback) "
+            f"🏆 Selected {len(selected_jobs)} top matching jobs (out of {len(qualified_jobs)} qualified, all <{max_age}h) "
             f"for today's tailored CV & Cover Letter email pack."
         )
 

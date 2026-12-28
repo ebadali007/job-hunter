@@ -88,7 +88,9 @@ class GeminiJobMatcher:
             "solutions architect", "solutions engineer", "forward deployed", "security", "embedded",
             "autopilot", "chief engineer", "backend", "electrical", "cad ", "civil engineer",
             "flight control", "plc", "scada", "hardware", "robotics", "scientific programmer",
-            "enablement partner", "business partner", "people partner"
+            "enablement partner", "business partner", "people partner", "developer advocate",
+            "devrel", "operations research", "flight dynamics", "functional safety",
+            "research engineer", "ai trainer", "ai training", "data annotation"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
