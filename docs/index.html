@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Job Hunter AI • Autonomous Career Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #f8fafc; }
+    .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.7); }
+    .terminal-scrollbar::-webkit-scrollbar { width: 6px; }
+    .terminal-scrollbar::-webkit-scrollbar-track { background: #0b1120; }
+    .terminal-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-glow { animation: pulse-ring 2s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#0b1120]/90 backdrop-blur-md border-b border-slate-800 px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="crosshair" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold text-slate-100 tracking-tight">Global Job Hunter <span class="text-brand-400 font-extrabold text-xs uppercase bg-brand-500/10 border border-brand-500/30 px-2 py-0.5 rounded-full ml-1.5">Autonomous AI Engine</span></h1>
+          </div>
+          <p class="text-xs text-slate-400 flex items-center space-x-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Ebad Ali</span>
+            <span class="text-slate-600">•</span>
+            <span>Karachi, Pakistan (Worldwide Remote)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <a href="https://github.com/ebadali007/job-hunter" target="_blank" class="hidden sm:flex items-center space-x-2 px-3.5 py-2 text-xs font-medium rounded-lg glass-card hover:bg-slate-700/60 text-slate-300 transition-all border border-slate-700">
+          <i data-lucide="github" class="w-4 h-4 text-brand-400"></i>
+          <span>Source Repo</span>
+        </a>
+        <button onclick="simulateLiveScan()" class="relative group flex items-center space-x-2 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-brand-500 via-indigo-600 to-emerald-500 hover:from-brand-600 hover:to-emerald-600 text-white shadow-lg shadow-brand-500/25 transition-all">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Simulate Hunt Cycle</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-6 flex-1 w-full space-y-6">
+
+    <!-- STATUS BANNER -->
+    <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-emerald-950/20 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-3.5 h-3.5 rounded-full bg-emerald-400 pulse-glow"></div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-bold text-slate-100 uppercase tracking-wider">GitHub Actions Cron Pipeline:</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ACTIVE ($0/mo Serverless)</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
+            <span class="text-brand-400 font-semibold">Freshness: Strictly &lt; 24 Hours Only</span>
+            <span class="text-slate-600">•</span>
+            <span>12 Free ATS &amp; Remote Scrapers</span>
+            <span class="text-slate-600">•</span>
+            <span>Gemini 3.5 + Groq AI Matching &amp; Playwright PDF Tailoring</span>
+          </p>
+        </div>
+      </div>
+      <a href="https://ebad-ali-portfolio.surge.sh/" target="_blank" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+        View Candidate Portfolio →
+      </a>
+    </div>
+
+    <!-- METRICS CARDS -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Zero-Dup Sent History</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div class="text-2xl font-bold text-emerald-400" id="stat-total">—</div>
+        <p class="text-[11px] text-slate-400 mt-1">Tracked in data/sent_jobs.json</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Live Job Sources</span>
+          <i data-lucide="globe-2" class="w-4 h-4 text-brand-400"></i>
+        </div>
+        <div class="text-2xl font-bold text-slate-100">12</div>
+        <p class="text-[11px] text-slate-400 mt-1">Greenhouse, Ashby, Lever, Himalayas, WWR...</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Tailored PDFs / Job</span>
+          <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-400"></i>
+        </div>
+        <div class="text-2xl font-bold text-indigo-400">2 PDFs</div>
+        <p class="text-[11px] text-slate-400 mt-1">ATS Single-Column CV + Cover Letter</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Running Cost</span>
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div class="text-2xl font-bold text-amber-400">$0.00</div>
+        <p class="text-[11px] text-slate-400 mt-1">Free GitHub Actions + Gemini/Groq</p>
+      </div>
+    </div>
+
+    <!-- TERMINAL LOGS -->
+    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+      <div class="bg-slate-900/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center space-x-2 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-mono text-slate-300 font-semibold">Autonomous Hunter Live Terminal (Preview)</span>
+        </div>
+        <span class="text-[11px] font-mono text-slate-500" id="sync-status">Loading live sent_jobs.json...</span>
+      </div>
+      <div id="terminal-drawer" class="bg-[#050914] p-4 font-mono text-xs text-slate-300 space-y-1 max-h-44 overflow-y-auto terminal-scrollbar">
+        <div class="text-slate-500">[System] GitHub Pages Static Showcase connected to ebadali007/job-hunter repository.</div>
+        <div class="text-emerald-400">[Filter] Strict &lt; 24h Post Age • Frontend/CMS Stack Match • Pakistan-Remote Eligibility (UTC+5)</div>
+      </div>
+    </div>
+
+    <!-- SEARCH & SOURCE FILTER -->
+    <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="relative flex-1 min-w-[240px]">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="filter-search" oninput="renderJobs()" placeholder="Filter dispatched jobs by title, company, or source..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500">
+      </div>
+      <select id="filter-source" onchange="renderJobs()" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
+        <option value="all">All Sources</option>
+      </select>
+    </div>
+
+    <!-- RECENT DISPATCHED JOBS -->
+    <div id="jobs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-4 px-6 text-center text-xs text-slate-500">
+    Built by <a href="https://github.com/ebadali007" target="_blank" class="text-brand-400 hover:underline">Ebad Ali</a> • Global Job Hunter AI Automation System
+  </footer>
+
+  <script>
+    const FALLBACK_JOBS = [
+      { title: "Middle React Developer", company: "Hivex", source: "himalayas", sent_at: "2026-12-24", apply_url: "https://himalayas.app" },
+      { title: "WordPress / Bricks Developer", company: "WordPress Employer", source: "wordpress_jobs", sent_at: "2026-12-23", apply_url: "https://jobs.wordpress.net" },
+      { title: "Fullstack Engineer (TypeScript)", company: "GitLab", source: "weworkremotely", sent_at: "2026-12-24", apply_url: "https://weworkremotely.com" },
+      { title: "React (Three.js) Developer", company: "Remote Tech", source: "himalayas", sent_at: "2026-12-24", apply_url: "https://himalayas.app" },
+      { title: "Frontend Engineer", company: "Airalo", source: "arbeitnow", sent_at: "2026-12-22", apply_url: "https://www.arbeitnow.com" },
+      { title: "Software Engineer", company: "Resend", source: "ashby_direct", sent_at: "2026-12-19", apply_url: "https://jobs.ashbyhq.com/resend" }
+    ];
+
+    let allJobs = [];
+
+    async function loadLiveJobs() {
+      const statusEl = document.getElementById('sync-status');
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/ebadali007/job-hunter/main/data/sent_jobs.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allJobs = (data.jobs || []).slice().reverse();
+        statusEl.textContent = `Live synced: ${allJobs.length} dispatched jobs`;
+      } catch (e) {
+        allJobs = FALLBACK_JOBS;
+        statusEl.textContent = `Snapshot preview (${allJobs.length} jobs)`;
+      }
+      document.getElementById('stat-total').textContent = allJobs.length;
+      const sources = [...new Set(allJobs.map(j => j.source).filter(Boolean))];
+      const sel = document.getElementById('filter-source');
+      sources.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        sel.appendChild(opt);
+      });
+      renderJobs();
+    }
+
+    function renderJobs() {
+      const q = (document.getElementById('filter-search').value || '').toLowerCase();
+      const src = document.getElementById('filter-source').value;
+      const filtered = allJobs.filter(j => {
+        if (src !== 'all' && j.source !== src) return false;
+        if (q && !(`${j.title} ${j.company} ${j.source}`.toLowerCase().includes(q))) return false;
+        return true;
+      }).slice(0, 30);
+
+      const container = document.getElementById('jobs-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-2 text-center py-12 text-slate-400 text-xs glass-card rounded-2xl">No matching jobs in filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(j => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-brand-500/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/30 uppercase">${escapeHtml(j.source || 'remote')}</span>
+              <span class="text-[11px] font-mono text-slate-400">${escapeHtml((j.sent_at || '').slice(0, 10))}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-100 leading-snug">${escapeHtml(j.title || 'Frontend Engineer')}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(j.company || 'Remote Company')}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+            <span class="text-[11px] text-emerald-400 font-medium">✓ Tailored CV &amp; CL Dispatched</span>
+            <a href="${escapeHtml(j.apply_url || '#')}" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-400 hover:text-brand-300">Open Posting ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function simulateLiveScan() {
+      const term = document.getElementById('terminal-drawer');
+      const lines = [
+        "[Hunter] Scanning Greenhouse, Ashby, Lever, Himalayas, Remotive, RemoteOK, Jobicy, Arbeitnow, WWR, WordPress Jobs...",
+        "[Gate] Enforcing <24h post age + CV Frontend/CMS stack + Pakistan UTC+5 remote eligibility...",
+        "[AI Engine] Scoring with Gemini 3.5 Flash Lite / Groq & generating 2-PDF tailored application packs...",
+        "[Done] Zero-duplicate pack synced to data/sent_jobs.json & dispatched via Gmail SMTP."
+      ];
+      lines.forEach((txt, i) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = i === lines.length - 1 ? "text-emerald-400" : "text-sky-300";
+          div.textContent = txt;
+          term.appendChild(div);
+          term.scrollTop = term.scrollHeight;
+        }, i * 350);
+      });
+    }
+
+    lucide.createIcons();
+    loadLiveJobs();
+  </script>
+</body>
+</html>
