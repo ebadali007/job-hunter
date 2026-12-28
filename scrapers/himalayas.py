@@ -49,8 +49,21 @@ class HimalayasScraper(BaseScraper):
                 raw_desc = item.get("description", "")
                 clean_desc = self.clean_html(raw_desc)
 
-                loc_restrictions = item.get("locationRestrictions", [])
+                loc_restrictions = item.get("locationRestrictions") or []
+                if loc_restrictions:
+                    lr_lower = " ".join(str(x).lower() for x in loc_restrictions)
+                    if not any(g in lr_lower for g in ("worldwide", "global", "anywhere", "international", "pakistan", "asia", "apac")):
+                        continue
                 location = ", ".join(loc_restrictions) if loc_restrictions else "Worldwide Remote"
+
+                tz_restrictions = item.get("timezoneRestrictions") or []
+                if tz_restrictions:
+                    try:
+                        tz_vals = [float(t) for t in tz_restrictions]
+                        if 5.0 not in tz_vals:
+                            continue
+                    except (TypeError, ValueError):
+                        pass
 
                 apply_url = item.get("applicationLink") or f"https://himalayas.app/companies/{item.get('companySlug')}/jobs/{item.get('guid')}"
                 ext_id = str(item.get("guid") or apply_url)
