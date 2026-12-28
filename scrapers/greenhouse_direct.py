@@ -44,6 +44,20 @@ class GreenhouseDirectScraper(BaseScraper):
         ("wikimedia", "Wikimedia"),
         ("pantheon", "Pantheon"),
         ("ghost", "Ghost"),
+        ("brex", "Brex"),
+        ("robinhood", "Robinhood"),
+        ("coinbase", "Coinbase"),
+        ("reddit", "Reddit"),
+        ("asana", "Asana"),
+        ("gusto", "Gusto"),
+        ("duolingo", "Duolingo"),
+        ("mercury", "Mercury"),
+        ("squarespace", "Squarespace"),
+        ("discord", "Discord"),
+        ("cockroachlabs", "Cockroach Labs"),
+        ("planetscale", "PlanetScale"),
+        ("khanacademy", "Khan Academy"),
+        ("remote", "Remote"),
     ]
 
     def __init__(self):

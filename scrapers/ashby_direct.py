@@ -38,6 +38,12 @@ class AshbyDirectScraper(BaseScraper):
         ("buffer", "Buffer"),
         ("coder", "Coder"),
         ("inngest", "Inngest"),
+        ("langchain", "LangChain"),
+        ("sentry", "Sentry"),
+        ("openrouter", "OpenRouter"),
+        ("railway", "Railway"),
+        ("llamaindex", "LlamaIndex"),
+        ("neon", "Neon"),
     ]
 
     def __init__(self):

@@ -13,6 +13,7 @@ from scrapers.workingnomads import WorkingNomadsScraper
 from scrapers.berlinstartupjobs import BerlinStartupJobsScraper
 from scrapers.greenhouse_direct import GreenhouseDirectScraper
 from scrapers.ashby_direct import AshbyDirectScraper
+from scrapers.lever_direct import LeverDirectScraper
 from scrapers.wordpress_jobs import WordPressJobsScraper
 from scrapers.weworkremotely import WeWorkRemotelyScraper
 from ai_engine.gemini_matcher import GeminiJobMatcher
@@ -30,6 +31,7 @@ class JobHunterOrchestrator:
             # Direct Company ATS Portals (100% Free, Zero Middleman)
             GreenhouseDirectScraper(),
             AshbyDirectScraper(),
+            LeverDirectScraper(),
             # Free Remote & Europe/DACH Boards
             ArbeitnowScraper(),
             HimalayasScraper(),
@@ -196,8 +198,10 @@ class JobHunterOrchestrator:
         qualified_jobs.sort(key=_rank_key)
         selected_jobs = qualified_jobs[:daily_limit]
 
+        under_24h_count = sum(1 for j in selected_jobs if float(j.get("age_hours", 999.0)) < 24.0)
         self.log(
-            f"🏆 Selected {len(selected_jobs)} top matching jobs (out of {len(qualified_jobs)} qualified) "
+            f"🏆 Selected {len(selected_jobs)} top matching jobs (out of {len(qualified_jobs)} qualified: "
+            f"{under_24h_count} posted <24h, {len(selected_jobs) - under_24h_count} from 24-72h fallback) "
             f"for today's tailored CV & Cover Letter email pack."
         )
 
