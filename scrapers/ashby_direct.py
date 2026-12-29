@@ -16,7 +16,6 @@ class AshbyDirectScraper(BaseScraper):
         ("supabase", "Supabase"),
         ("linear", "Linear"),
         ("posthog", "PostHog"),
-        ("deel", "Deel"),
         ("zapier", "Zapier"),
         ("kraken.com", "Kraken"),
         ("replit", "Replit"),
@@ -25,13 +24,11 @@ class AshbyDirectScraper(BaseScraper):
         ("notion", "Notion"),
         ("render", "Render"),
         ("clerk", "Clerk"),
-        ("raycast", "Raycast"),
         ("resend", "Resend"),
         ("elevenlabs", "ElevenLabs"),
         ("perplexity", "Perplexity"),
         ("stytch", "Stytch"),
         ("modal", "Modal"),
-        ("cal", "Cal.com"),
         ("webflow", "Webflow"),
         ("sanity", "Sanity"),
         ("ghost", "Ghost"),
@@ -44,6 +41,11 @@ class AshbyDirectScraper(BaseScraper):
         ("railway", "Railway"),
         ("llamaindex", "LlamaIndex"),
         ("neon", "Neon"),
+        ("n8n", "n8n"),
+        ("lovable", "Lovable"),
+        ("workos", "WorkOS"),
+        ("knock", "Knock"),
+        ("vapi", "Vapi"),
     ]
 
     def __init__(self):
@@ -51,11 +53,10 @@ class AshbyDirectScraper(BaseScraper):
 
     def _fetch_board(self, slug: str, company_name: str, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         board_results: List[Dict[str, Any]] = []
-        headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
         try:
             url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}"
-            resp = requests.get(url, headers=headers, timeout=10)
-            if resp.status_code != 200:
+            resp = self.safe_get(url, headers={"Accept": "application/json"}, timeout=10, retries=1)
+            if not resp or resp.status_code != 200:
                 return board_results
 
             for item in resp.json().get("jobs", []):
@@ -101,7 +102,7 @@ class AshbyDirectScraper(BaseScraper):
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=12) as pool:
             futures = [
                 pool.submit(self._fetch_board, slug, comp, target_roles, target_locations)
                 for slug, comp in self.BOARDS

@@ -18,9 +18,10 @@ class BerlinStartupJobsScraper(BaseScraper):
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
         try:
-            resp = requests.get(self.feed_url, headers={"User-Agent": USER_AGENTS[0]}, timeout=15)
-            if resp.status_code != 200:
-                print(f"[BerlinStartupJobsScraper] Feed HTTP {resp.status_code}")
+            resp = self.safe_get(self.feed_url, timeout=15)
+            if not resp or resp.status_code != 200:
+                if resp:
+                    print(f"[BerlinStartupJobsScraper] Feed HTTP {resp.status_code}")
                 return results
 
             soup = BeautifulSoup(resp.content, "xml")

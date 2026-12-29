@@ -27,8 +27,8 @@ class LeverDirectScraper(BaseScraper):
         headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
         try:
             url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
-            resp = requests.get(url, headers=headers, timeout=10)
-            if resp.status_code != 200:
+            resp = self.safe_get(url, headers={"Accept": "application/json"}, timeout=10, retries=1)
+            if not resp or resp.status_code != 200:
                 return board_results
 
             items = resp.json()

@@ -2,7 +2,7 @@ name: Daily 20 Fresh Jobs Curated Email Pack (10 Morning + 10 Night)
 
 on:
   schedule:
-    # MORNING batch: 9:07 AM PKT (04:07 UTC)  + backup retry at 11:37 AM PKT
+    # MORNING batch: 9:07 AM PKT (04:07 UTC) + backup retry at 11:37 AM PKT
     - cron: '7 4 * * *'
     - cron: '37 6 * * *'
     # NIGHT batch: 9:07 PM PKT (16:07 UTC) + backup retry at 11:37 PM PKT
@@ -12,11 +12,44 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   daily-curated-jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-2.5-flash-lite
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_MODEL: openai/gpt-oss-20b
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      RESEND_FROM: ${{ secrets.RESEND_FROM }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CANDIDATE_NAME: "Ebad Ali"
+      CANDIDATE_EMAIL: "m.ebaadali007@gmail.com"
+      CANDIDATE_PHONE: "+923293246454"
+      CANDIDATE_LOCATION: "Karachi, Pakistan (Worldwide Remote)"
+      CANDIDATE_LINKEDIN: "https://linkedin.com/in/ebaad-zai-57024b230"
+      CANDIDATE_GITHUB: "https://github.com/ebadali007"
+      CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/"
+      TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
+      TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC, EMEA, Visa Sponsorship, Relocation"
+      MATCH_THRESHOLD: 60
+      MAX_JOB_AGE_HOURS: 336
+      DAILY_DIGEST_JOB_COUNT: 10
+      SKIP_IF_BATCH_RECENT_HOURS: 5
+      AUTO_APPLY_ENABLED: "false"
+      ENABLE_EMAIL_DIGEST: "true"
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout Repository
@@ -37,36 +70,54 @@ jobs:
         run: |
           playwright install --with-deps chromium
 
-      - name: Hunt 10 Fresh (<24h) Matching Jobs & Send Tailored Email Pack
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: openai/gpt-oss-20b
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
-          CANDIDATE_NAME: "Ebad Ali"
-          CANDIDATE_EMAIL: "m.ebaadali007@gmail.com"
-          CANDIDATE_PHONE: "+923293246454"
-          CANDIDATE_LOCATION: "Karachi, Pakistan (Worldwide Remote)"
-          CANDIDATE_LINKEDIN: "https://linkedin.com/in/ebaad-zai-57024b230"
-          CANDIDATE_GITHUB: "https://github.com/ebadali007"
-          CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/"
-          TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
-          TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC"
-          MATCH_THRESHOLD: 65
-          MAX_JOB_AGE_HOURS: 24
-          DAILY_DIGEST_JOB_COUNT: 10
-          SKIP_IF_BATCH_RECENT_HOURS: 5
-          AUTO_APPLY_ENABLED: "false"
-          ENABLE_EMAIL_DIGEST: "true"
-          PYTHONUNBUFFERED: "1"
+      - name: Run Unit Tests & Hunt Fresh Matching Jobs
+        id: hunt
+        continue-on-error: true
         run: |
           mkdir -p data applications
-          python run.py --hunt
+          set +e
+          python -m unittest discover -s tests -v 2>&1 | tee data/last_run.log
+          TEST_RC=${PIPESTATUS[0]}
+          if [ "$TEST_RC" -ne 0 ]; then
+            echo "hunt_outcome=test_failed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python run.py --hunt 2>&1 | tee -a data/last_run.log
+          HUNT_RC=${PIPESTATUS[0]}
+          if [ "$HUNT_RC" -eq 0 ]; then
+            echo "hunt_outcome=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "hunt_outcome=failed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Autonomous Self-Healer (Diagnose, Patch, Verify & Retry)
+        id: self_heal
+        if: steps.hunt.outputs.hunt_outcome != 'success'
+        run: |
+          set +e
+          python scripts/self_heal.py --log data/last_run.log
+          HEAL_RC=$?
+          echo "heal_rc=$HEAL_RC" >> "$GITHUB_OUTPUT"
+          if [ "$HEAL_RC" -eq 0 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add scrapers/ ai_engine/ email_engine/ generators/ database/ config/settings.py run.py
+            if ! git diff --staged --quiet; then
+              git commit -m "fix(self-heal): auto-repair verified runtime/test error [skip ci]"
+              git pull --rebase origin main || true
+              git push origin HEAD:main
+            fi
+            echo "Retrying job hunt after verified self-heal..."
+            python run.py --hunt 2>&1 | tee -a data/last_run.log
+            RETRY_RC=${PIPESTATUS[0]}
+            echo "retry_rc=$RETRY_RC" >> "$GITHUB_OUTPUT"
+            exit "$RETRY_RC"
+          fi
+          echo "retry_rc=1" >> "$GITHUB_OUTPUT"
+          exit 1
 
       - name: Persist Zero-Duplicate Sent History
+        if: steps.hunt.outputs.hunt_outcome == 'success' || steps.self_heal.outputs.retry_rc == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -74,14 +125,68 @@ jobs:
             git add data/sent_jobs.json
             if ! git diff --staged --quiet; then
               git commit -m "chore: update sent_jobs.json zero-duplicate history [skip ci]"
+              git pull --rebase origin main || true
               git push origin HEAD:main
             fi
           fi
 
-      - name: Save Generated Tailored CVs & Cover Letters as Artifacts
+      - name: Publish Step Summary
+        if: always()
+        run: |
+          {
+            if [ -f data/self_heal_report.md ]; then
+              cat data/self_heal_report.md
+              echo ""
+            fi
+            if [ -f data/latest_digest.md ]; then
+              cat data/latest_digest.md
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Notify via GitHub Issue on External Block or Unresolved Error
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[Job Hunter Alert] Action Needed / Latest Jobs"
+          BODY_FILE="data/alert_issue.md"
+          {
+            echo "Automated run on $(date -u '+%Y-%m-%d %H:%M UTC') did not complete cleanly."
+            echo "Run URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo ""
+            if [ -f data/self_heal_report.md ]; then
+              cat data/self_heal_report.md
+              echo ""
+            fi
+            if [ -f data/latest_digest.md ]; then
+              cat data/latest_digest.md
+            fi
+          } > "$BODY_FILE"
+
+          EXISTING=$(gh issue list --state open --limit 30 --json number,title --jq '[.[] | select(.title == "[Job Hunter Alert] Action Needed / Latest Jobs")][0].number' || true)
+          if [ -n "$EXISTING" ] && [ "$EXISTING" != "null" ]; then
+            gh issue edit "$EXISTING" --body-file "$BODY_FILE"
+          else
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+
+      - name: Auto-Close Previous Alert Issue on Recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTING=$(gh issue list --state open --limit 30 --json number,title --jq '[.[] | select(.title == "[Job Hunter Alert] Action Needed / Latest Jobs")][0].number' || true)
+          if [ -n "$EXISTING" ] && [ "$EXISTING" != "null" ]; then
+            gh issue close "$EXISTING" --comment "✅ Job Hunter recovered and completed cleanly on ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+          fi
+
+      - name: Save Generated Tailored CVs, Cover Letters & Digest as Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: daily-tailored-cv-pack
-          path: applications/
+          path: |
+            applications/
+            data/latest_digest.md
+            data/self_heal_report.md
           if-no-files-found: ignore

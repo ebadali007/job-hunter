@@ -1,7 +1,9 @@
-import requests
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote
 from typing import List, Dict, Any
-from scrapers.base_scraper import BaseScraper, USER_AGENTS
+from scrapers.base_scraper import BaseScraper
 from config.settings import settings
+
 
 class HimalayasScraper(BaseScraper):
     def __init__(self):
@@ -10,29 +12,54 @@ class HimalayasScraper(BaseScraper):
         self.search_endpoint = "https://himalayas.app/jobs/api/search"
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
-        headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
+        headers = {"Accept": "application/json"}
         results: List[Dict[str, Any]] = []
         seen_ids = set()
 
         try:
             jobs = []
-            # 1. Targeted Worldwide Remote keyword searches (finds Frontend/React/WordPress jobs directly)
-            for query in ("frontend", "react", "nextjs", "typescript", "wordpress", "javascript", "web developer", "full stack"):
-                try:
-                    resp = requests.get(
-                        f"{self.search_endpoint}?q={query}&worldwide=true",
-                        headers=headers,
-                        timeout=12,
-                    )
-                    if resp.status_code == 200:
-                        jobs.extend(resp.json().get("jobs", []))
-                except Exception:
-                    continue
+            # 1. Targeted Worldwide Remote keyword searches across pages 1-2 in parallel
+            queries = ("frontend", "react", "nextjs", "typescript", "wordpress", "javascript", "web developer", "full stack")
 
-            # 2. General newest feed pagination (stops early once older than MAX_JOB_AGE_HOURS)
-            for offset in range(0, 240, 20):
-                response = requests.get(f"{self.endpoint}?limit=20&offset={offset}", headers=headers, timeout=12)
-                if response.status_code != 200:
+            def _search_query(query: str) -> List[Dict[str, Any]]:
+                out: List[Dict[str, Any]] = []
+                q_enc = quote(query)
+                for page in (1, 2):
+                    resp = self.safe_get(
+                        f"{self.search_endpoint}?q={q_enc}&worldwide=true&page={page}",
+                        headers=headers,
+                        timeout=10,
+                        retries=1,
+                    )
+                    if not resp or resp.status_code != 200:
+                        break
+                    batch = resp.json().get("jobs", [])
+                    if not batch:
+                        break
+                    out.extend(batch)
+                    if len(batch) < 20:
+                        break
+                return out
+
+            def _search_general(query: str) -> List[Dict[str, Any]]:
+                resp = self.safe_get(
+                    f"{self.search_endpoint}?q={quote(query)}&page=1",
+                    headers=headers,
+                    timeout=10,
+                    retries=1,
+                )
+                return resp.json().get("jobs", []) if resp and resp.status_code == 200 else []
+
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for batch in pool.map(_search_query, queries):
+                    jobs.extend(batch)
+                for batch in pool.map(_search_general, ("frontend", "react", "wordpress", "typescript")):
+                    jobs.extend(batch)
+
+            # 2. General newest feed pagination (top 100 newest, stops early once older than MAX_JOB_AGE_HOURS)
+            for offset in range(0, 100, 20):
+                response = self.safe_get(f"{self.endpoint}?limit=20&offset={offset}", headers=headers, timeout=10, retries=1)
+                if not response or response.status_code != 200:
                     break
                 batch = response.json().get("jobs", [])
                 if not batch:
@@ -44,15 +71,23 @@ class HimalayasScraper(BaseScraper):
                     break
 
             for item in jobs:
-                title = item.get("title", "").strip()
-                company = item.get("companyName", "Unknown").strip()
-                raw_desc = item.get("description", "")
-                clean_desc = self.clean_html(raw_desc)
+                title = (item.get("title") or "").strip()
+                company = (item.get("companyName") or "Unknown").strip()
+                apply_url = item.get("applicationLink") or f"https://himalayas.app/companies/{item.get('companySlug')}/jobs/{item.get('guid')}"
+                ext_id = str(item.get("guid") or apply_url)
+                if not title or not ext_id or ext_id in seen_ids:
+                    continue
+                seen_ids.add(ext_id)
+
+                pub_epoch = item.get("pubDate")
+                is_fresh, age_hours = self.is_posted_under_24h(pub_epoch, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not is_fresh:
+                    continue
 
                 loc_restrictions = item.get("locationRestrictions") or []
                 if loc_restrictions:
                     lr_lower = " ".join(str(x).lower() for x in loc_restrictions)
-                    if not any(g in lr_lower for g in ("worldwide", "global", "anywhere", "international", "pakistan", "asia", "apac")):
+                    if not any(g in lr_lower for g in ("worldwide", "global", "anywhere", "international", "pakistan", "asia", "apac", "emea")):
                         continue
                 location = ", ".join(loc_restrictions) if loc_restrictions else "Worldwide Remote"
 
@@ -60,16 +95,19 @@ class HimalayasScraper(BaseScraper):
                 if tz_restrictions:
                     try:
                         tz_vals = [float(t) for t in tz_restrictions]
-                        if 5.0 not in tz_vals:
+                        # Allow UTC+5 (Pakistan) or overlapping EMEA/APAC timezones (UTC+0..+7)
+                        if not any(0.0 <= tz <= 7.0 for tz in tz_vals):
                             continue
                     except (TypeError, ValueError):
                         pass
 
-                apply_url = item.get("applicationLink") or f"https://himalayas.app/companies/{item.get('companySlug')}/jobs/{item.get('guid')}"
-                ext_id = str(item.get("guid") or apply_url)
-                if not ext_id or ext_id in seen_ids:
+                raw_desc = item.get("description", "")
+                clean_desc = self.clean_html(raw_desc)
+
+                if not self.is_role_match(title, clean_desc, "", target_roles):
                     continue
-                seen_ids.add(ext_id)
+                if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
+                    continue
 
                 min_sal = item.get("minSalary")
                 max_sal = item.get("maxSalary")
@@ -80,16 +118,6 @@ class HimalayasScraper(BaseScraper):
                     salary = f"{cur} {min_sal:,}+"
                 else:
                     salary = "Competitive / Disclosed in JD"
-
-                pub_epoch = item.get("pubDate")
-                is_fresh, age_hours = self.is_posted_under_24h(pub_epoch, max_hours=settings.MAX_JOB_AGE_HOURS)
-                if not is_fresh:
-                    continue
-
-                if not self.is_role_match(title, clean_desc, "", target_roles):
-                    continue
-                if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
-                    continue
 
                 results.append({
                     "source": self.name,

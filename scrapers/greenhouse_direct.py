@@ -12,7 +12,7 @@ class GreenhouseDirectScraper(BaseScraper):
     — zero paywall, zero middleman, zero account required.
     """
 
-    # Curated remote-friendly & global tech companies on Greenhouse
+    # Curated remote-friendly & global tech companies on Greenhouse (verified active boards)
     BOARDS = [
         ("gitlab", "GitLab"),
         ("cloudflare", "Cloudflare"),
@@ -21,24 +21,17 @@ class GreenhouseDirectScraper(BaseScraper):
         ("datadog", "Datadog"),
         ("figma", "Figma"),
         ("stripe", "Stripe"),
-        ("webflow", "Webflow"),
         ("airtable", "Airtable"),
-        ("retool", "Retool"),
         ("canonical", "Canonical"),
         ("elastic", "Elastic"),
-        ("sentry", "Sentry"),
         ("dropbox", "Dropbox"),
         ("twilio", "Twilio"),
         ("mongodb", "MongoDB"),
-        ("postman", "Postman"),
-        ("miro", "Miro"),
         ("contentful", "Contentful"),
         ("algolia", "Algolia"),
         ("intercom", "Intercom"),
         ("klaviyo", "Klaviyo"),
         ("okta", "Okta"),
-        ("hubspot", "HubSpot"),
-        ("automattic", "Automattic"),
         ("launchdarkly", "LaunchDarkly"),
         ("mozilla", "Mozilla"),
         ("wikimedia", "Wikimedia"),
@@ -58,6 +51,12 @@ class GreenhouseDirectScraper(BaseScraper):
         ("planetscale", "PlanetScale"),
         ("khanacademy", "Khan Academy"),
         ("remote", "Remote"),
+        ("grafanalabs", "Grafana Labs"),
+        ("fivetran", "Fivetran"),
+        ("mixpanel", "Mixpanel"),
+        ("typeform", "Typeform"),
+        ("calendly", "Calendly"),
+        ("descript", "Descript"),
     ]
 
     def __init__(self):
@@ -65,11 +64,10 @@ class GreenhouseDirectScraper(BaseScraper):
 
     def _fetch_board(self, slug: str, company_name: str, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         board_results: List[Dict[str, Any]] = []
-        headers = {"User-Agent": USER_AGENTS[0], "Accept": "application/json"}
         try:
             url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
-            resp = requests.get(url, headers=headers, timeout=10)
-            if resp.status_code != 200:
+            resp = self.safe_get(url, headers={"Accept": "application/json"}, timeout=10, retries=1)
+            if not resp or resp.status_code != 200:
                 return board_results
 
             for item in resp.json().get("jobs", []):
@@ -113,7 +111,7 @@ class GreenhouseDirectScraper(BaseScraper):
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=12) as pool:
             futures = [
                 pool.submit(self._fetch_board, slug, comp, target_roles, target_locations)
                 for slug, comp in self.BOARDS

@@ -14,14 +14,20 @@ class RemotiveScraper(BaseScraper):
         results: List[Dict[str, Any]] = []
 
         try:
-            response = requests.get(self.endpoint, params=params, headers=headers, timeout=12)
-            if response.status_code != 200:
+            response = self.safe_get(self.endpoint, params=params, timeout=12)
+            if not response or response.status_code != 200:
                 return results
 
             data = response.json()
             jobs = data.get("jobs", [])
 
             for item in jobs:
+                # Filter by freshness first
+                pub_date = item.get("publication_date", "")
+                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not is_fresh:
+                    continue
+
                 title = item.get("title", "").strip()
                 company = item.get("company_name", "Unknown").strip()
                 raw_desc = item.get("description", "")
@@ -30,12 +36,6 @@ class RemotiveScraper(BaseScraper):
                 tags_list = item.get("tags", [])
                 tags_str = ", ".join(tags_list) if isinstance(tags_list, list) else str(tags_list)
                 salary = item.get("salary", "") or "Competitive / Disclosed in Interview"
-
-                # Filter by 24h freshness
-                pub_date = item.get("publication_date", "")
-                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
-                if not is_fresh:
-                    continue
 
                 # Filter by role & Pakistan-remote eligibility
                 if not self.is_role_match(title, clean_desc, tags_str, target_roles):

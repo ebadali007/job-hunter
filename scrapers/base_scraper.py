@@ -1,5 +1,7 @@
 import re
+import time
 import html
+import requests
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime, timezone
@@ -11,9 +13,9 @@ from bs4 import BeautifulSoup
 from config.settings import settings
 
 USER_AGENTS = [
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
 ]
 
 class BaseScraper(ABC):
@@ -24,6 +26,34 @@ class BaseScraper(ABC):
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         """Fetch jobs and return standardized dictionary list."""
         pass
+
+    def safe_get(
+        self,
+        url: str,
+        params: Optional[Dict[str, Any]] = None,
+        headers: Optional[Dict[str, str]] = None,
+        timeout: int = 12,
+        retries: int = 2,
+    ) -> Optional[requests.Response]:
+        """Resilient HTTP GET with User-Agent rotation and exponential backoff retries."""
+        for attempt in range(retries + 1):
+            hdrs = {"User-Agent": USER_AGENTS[attempt % len(USER_AGENTS)]}
+            if headers:
+                hdrs.update(headers)
+            try:
+                resp = requests.get(url, params=params, headers=hdrs, timeout=timeout)
+                if resp.status_code == 200:
+                    return resp
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
+                    time.sleep(1.0 * (attempt + 1))
+                    continue
+                return resp
+            except requests.RequestException:
+                if attempt < retries:
+                    time.sleep(1.0 * (attempt + 1))
+                    continue
+                return None
+        return None
 
     def clean_html(self, raw_html: str) -> str:
         """Strip HTML tags, decode entities, and normalize whitespace."""
@@ -37,14 +67,22 @@ class BaseScraper(ABC):
         text = re.sub(r'\s+', ' ', text).strip()
         return text
 
-    def is_role_match(self, title: str, description: str, tags: str, target_roles: List[str]) -> bool:
+    def is_role_match(
+        self,
+        title: str,
+        description: str,
+        tags: str,
+        target_roles: List[str],
+        allow_senior: bool = False,
+        min_cv_hits: int = 1,
+    ) -> bool:
         """Check if job matches target frontend/CMS/web engineering roles and excludes mismatches."""
         if not target_roles:
             return True
 
         title_lower = title.lower()
 
-        # Strict exclusion of non-developer, non-web, unpaid, student, translation, and senior-overreach roles
+        # Strict exclusion of non-developer, non-web, unpaid, student, translation, and executive roles
         EXCLUDED_SUBSTRINGS = [
             "sales", "account executive", "legal", "counsel", "recruiter", "talent acquisition",
             "marketing", "data entry", "office assistant", "copywriter", "content creator",
@@ -58,6 +96,8 @@ class BaseScraper(ABC):
             "data analyst", "data engineer", "data scientist", "devops", "site reliability",
             "platform engineer", "infrastructure engineer", "solutions engineer", "support engineer",
             "it support", "systems administrator", "network engineer", "security engineer",
+            "software engineer in test", "sdet", "machine learning", "applied ai", "ml engineer",
+            "backend developer", "backend engineer", "back-end developer", "back-end engineer",
             "embedded", "firmware", "robotics", "hardware", "electrical", "mechanical", "civil engineer",
             "entwickler", "berater", "mitarbeiter", "kundenbetreuung", "schwerpunkt",
             "engineering manager", "head of engineering", "director", "vice president", "chief ",
@@ -65,14 +105,16 @@ class BaseScraper(ABC):
             "internship", "graduate", "enablement partner", "business partner", "people partner",
             "developer advocate", "devrel", "operations research", "flight dynamics", "functional safety",
             "research engineer", "ai trainer", "ai training", "data annotation", "security observability",
-            "gpu programming"
+            "gpu programming", "sap ", "abap", "salesforce"
         ]
         if any(bad in title_lower for bad in EXCLUDED_SUBSTRINGS):
             return False
 
         # Word-boundary exclusions (prevent false positives like "internal" or "cloud" or "seniority")
+        allow_sr = allow_senior or getattr(settings, "ALLOW_SENIOR_ROLES", False)
+        senior_pat = "" if allow_sr else "|senior|sr\\.?"
         EXCLUDED_REGEX = re.compile(
-            r"\b(intern|senior|sr\.?|lead|l3|l4|iii|iv|qa|sre|vp|c\+\+|c#|rust|golang|solidity|sap|abap|salesforce|ios|android|flutter|react native|mobile)\b",
+            rf"\b(intern|lead|l3|l4|iii|iv|qa|sre|vp|c\+\+|c#|rust|golang|solidity|sap|abap|salesforce|ios|android|flutter|react native|mobile{senior_pat})\b",
             re.IGNORECASE,
         )
         if EXCLUDED_REGEX.search(title_lower):
@@ -86,7 +128,7 @@ class BaseScraper(ABC):
         if not TECH_TITLE_REGEX.search(title_lower):
             return False
 
-        combined = f"{title} {tags} {description[:1200]}".lower()
+        combined = f"{title} {tags} {description[:4000]}".lower()
         combined_norm = combined.replace("-", " ").replace("_", " ")
 
         for role in target_roles:
@@ -110,10 +152,10 @@ class BaseScraper(ABC):
                 if not explicit_fe_title:
                     cv_hits = sum(
                         1
-                        for k in ("react", "next.js", "nextjs", "typescript", "javascript", "wordpress", "woocommerce", "tailwind", "php", "html", "css", "frontend", "front-end", "cms")
+                        for k in ("react", "next.js", "nextjs", "typescript", "javascript", "wordpress", "woocommerce", "tailwind", "php", "html", "css", "frontend", "front-end", "cms", "web", "rest")
                         if k in combined_norm
                     )
-                    if cv_hits < 2:
+                    if cv_hits < min_cv_hits:
                         return False
                 return True
 
@@ -124,7 +166,7 @@ class BaseScraper(ABC):
         if not target_locations:
             return True
         loc_lower = (location or "remote").lower()
-        if any(w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international")):
+        if any(w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "apac", "emea")):
             return True
         for target in target_locations:
             if target.lower() in loc_lower:
@@ -140,24 +182,29 @@ class BaseScraper(ABC):
         target_locations: Optional[List[str]] = None
     ) -> bool:
         """
-        Strict eligibility gate for a Pakistan-based remote candidate:
-        - Must be truly remote and open to worldwide / international / Pakistan / APAC applicants.
-        - Rejects domestic tax/residency locks (US, Canada, EU, UK, Germany, France, LATAM, etc.).
-        - Rejects jobs requiring fluent German or local work permits.
+        Eligibility gate for a Pakistan-based candidate:
+        - Accepts truly remote roles open to Worldwide / Global / International / Pakistan / APAC / EMEA-overlap.
+        - Also accepts international roles explicitly offering Visa Sponsorship or Relocation.
+        - Rejects domestic tax/residency locks (US-only, Canada-only, EU-only, UK-only, LATAM-only) and fluent-German locks.
         """
         loc_lower = (location or "").lower()
         title_lower = (title or "").lower()
         desc_lower = (description or "")[:4000].lower()
         combined = f"{loc_lower} {title_lower} {desc_lower}"
 
-        # 1. Must be remote (Pakistan remote candidate)
-        if not is_remote and not any(
-            w in loc_lower for w in ("worldwide", "anywhere", "global", "pakistan")
+        has_visa_reloc = any(
+            k in combined
+            for k in ("visa sponsorship", "relocation", "sponsor visa", "work visa", "relocate")
+        )
+
+        # 1. Must be remote OR explicitly offer visa sponsorship / relocation
+        if not is_remote and not has_visa_reloc and not any(
+            w in loc_lower for w in ("worldwide", "anywhere", "global", "pakistan", "remote")
         ):
             return False
 
-        # 2. If location explicitly names a restricted non-Pakistan country/region/city without global/worldwide/pakistan, reject
-        global_markers = ("worldwide", "anywhere", "global", "international", "pakistan", "all countries")
+        # 2. If location explicitly names a restricted non-Pakistan country/region/city without global/worldwide/pakistan/apac/relocation, reject
+        global_markers = ("worldwide", "anywhere", "global", "international", "pakistan", "all countries", "apac", "asia")
         has_global_marker = any(g in loc_lower for g in global_markers)
 
         restricted_geos = [
@@ -174,8 +221,7 @@ class BaseScraper(ABC):
             "california", "san francisco", "new york", "nyc", "texas", "austin", "seattle", "chicago", "boston", "toronto", "vancouver"
         ]
         loc_title = f"{loc_lower} {title_lower}"
-        if not has_global_marker:
-            # Check word-safe or multi-word geo restrictions
+        if not has_global_marker and not has_visa_reloc:
             for geo in restricted_geos:
                 if len(geo) <= 4:
                     if re.search(rf"\b{re.escape(geo)}\b", loc_title):
@@ -183,8 +229,8 @@ class BaseScraper(ABC):
                 elif geo in loc_title:
                     return False
 
-        # 3. Reject explicit residency / work-auth / timezone / tax locks in description
-        desc_locks = [
+        # 3. Reject explicit domestic residency / work-auth / timezone locks in description
+        hard_residency_locks = [
             "must reside in", "must be located in", "must be based in", "only open to residents",
             "residents of the united states", "us citizens only", "us citizen", "green card",
             "security clearance", "us work authorization", "authorized to work in the us",
@@ -192,16 +238,21 @@ class BaseScraper(ABC):
             "canadian citizens only", "authorized to work in canada",
             "right to work in the uk", "uk tax resident", "eligible to work in the uk",
             "eu work permit", "valid work permit for", "authorized to work in the eu",
-            "no visa sponsorship", "unable to sponsor", "cannot sponsor", "will not sponsor",
-            "not offering sponsorship", "sponsorship is not available", "no international applicants",
-            "latam only", "us & canada only", "us and canada only", "north america only",
-            "us timezone only", "americas only", "w-2 only", "w2 only", "itar ",
-            "european residents", "uk residents", "us residents"
+            "no international applicants", "latam only", "us & canada only", "us and canada only",
+            "north america only", "us timezone only", "americas only", "w-2 only", "w2 only", "itar "
         ]
-        if any(lock in desc_lower for lock in desc_locks) and not any(
-            g in desc_lower for g in ("pakistan", "worldwide remote", "hire globally", "anywhere in the world")
-        ):
-            return False
+        global_override = any(
+            g in desc_lower for g in ("pakistan", "worldwide remote", "hire globally", "anywhere in the world", "international contractor")
+        )
+        if not global_override and not has_visa_reloc:
+            if any(lock in desc_lower for lock in hard_residency_locks):
+                return False
+            # For non-remote/relocation roles, "no visa sponsorship" is a hard blocker;
+            # for 100% remote contractor roles, companies often clarify they don't sponsor work visas.
+            if not is_remote and any(
+                vp in desc_lower for vp in ("no visa sponsorship", "unable to sponsor", "cannot sponsor", "will not sponsor", "not offering sponsorship", "sponsorship is not available")
+            ):
+                return False
 
         # 4. Reject roles requiring fluent German or other non-English local languages
         german_reqs = [
@@ -212,13 +263,7 @@ class BaseScraper(ABC):
         if any(g in combined for g in german_reqs):
             return False
 
-        # 5. Confirm remote/global/pakistan alignment
-        if not is_remote and not any(
-            w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "pakistan")
-        ):
-            return False
-
-        if target_locations:
+        if target_locations and not has_visa_reloc:
             return self.is_location_match(location or ("Worldwide Remote" if is_remote else ""), target_locations)
         return True
 

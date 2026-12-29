@@ -18,8 +18,8 @@ class WordPressJobsScraper(BaseScraper):
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
         try:
-            resp = requests.get(self.feed_url, headers={"User-Agent": USER_AGENTS[0]}, timeout=12)
-            if resp.status_code != 200:
+            resp = self.safe_get(self.feed_url, timeout=12)
+            if not resp or resp.status_code != 200:
                 return results
 
             soup = BeautifulSoup(resp.content, "xml")

@@ -2,18 +2,51 @@
 import json
 import re
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
-# Shared per-run cooldown timestamps so 429 quota errors stop hammering the same provider
-_COOLDOWN_UNTIL: Dict[str, float] = {"gemini": 0.0, "groq": 0.0}
+# Shared per-(provider, model) cooldown timestamps so 429/503/404 errors immediately fail over cleanly
+_COOLDOWN_UNTIL: Dict[str, float] = {}
+
+DEFAULT_GEMINI_MODELS = [
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-3.5-flash-lite",
+]
+
+DEFAULT_GROQ_MODELS = [
+    "openai/gpt-oss-20b",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+]
 
 
-def is_provider_in_cooldown(provider: str) -> bool:
-    return time.monotonic() < _COOLDOWN_UNTIL.get(provider, 0.0)
+def _key(provider: str, model: str = "") -> str:
+    return f"{provider}:{model}" if model else provider
 
 
-def mark_provider_cooldown(provider: str, seconds: float = 65.0) -> None:
-    _COOLDOWN_UNTIL[provider] = max(_COOLDOWN_UNTIL.get(provider, 0.0), time.monotonic() + seconds)
+def is_provider_in_cooldown(provider: str, model: str = "") -> bool:
+    now = time.monotonic()
+    if now < _COOLDOWN_UNTIL.get(provider, 0.0):
+        return True
+    if model and now < _COOLDOWN_UNTIL.get(_key(provider, model), 0.0):
+        return True
+    return False
+
+
+def mark_provider_cooldown(provider: str, seconds: float = 65.0, model: str = "") -> None:
+    target = _key(provider, model) if model else provider
+    _COOLDOWN_UNTIL[target] = max(_COOLDOWN_UNTIL.get(target, 0.0), time.monotonic() + seconds)
+
+
+def get_candidate_models(provider: str, primary: str = "") -> List[str]:
+    base = DEFAULT_GEMINI_MODELS if provider == "gemini" else DEFAULT_GROQ_MODELS
+    ordered: List[str] = []
+    for m in [primary] + base:
+        clean = (m or "").strip()
+        if clean and clean not in ordered and not is_provider_in_cooldown(provider, clean):
+            ordered.append(clean)
+    return ordered
 
 
 def parse_llm_json(text: str) -> Optional[Dict[str, Any]]:
@@ -36,4 +69,3 @@ def parse_llm_json(text: str) -> Optional[Dict[str, Any]]:
             except json.JSONDecodeError:
                 return None
         return None
-

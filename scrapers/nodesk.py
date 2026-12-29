@@ -18,8 +18,8 @@ class NoDeskScraper(BaseScraper):
         results: List[Dict[str, Any]] = []
 
         try:
-            resp = requests.get(self.endpoint, headers=headers, timeout=12)
-            if resp.status_code != 200:
+            resp = self.safe_get(self.endpoint, headers={"Accept": "application/xml"}, timeout=12)
+            if not resp or resp.status_code != 200:
                 return results
 
             soup = BeautifulSoup(resp.text, "xml")
@@ -29,11 +29,15 @@ class NoDeskScraper(BaseScraper):
                 raw_title = it.title.text if it.title else ""
                 link = it.link.text if it.link else ""
                 pub_date = it.pubDate.text if it.pubDate else ""
-                raw_desc = it.description.text if it.description else ""
-                clean_desc = self.clean_html(raw_desc)
-
                 if not link or not raw_title:
                     continue
+
+                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not is_fresh:
+                    continue
+
+                raw_desc = it.description.text if it.description else ""
+                clean_desc = self.clean_html(raw_desc)
 
                 # Title format: "Title at Company"
                 title = raw_title
@@ -43,13 +47,9 @@ class NoDeskScraper(BaseScraper):
                     title = parts[0].strip()
                     company = parts[1].strip()
 
-                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
-                if not is_fresh:
-                    continue
-
                 if not self.is_role_match(title, clean_desc, "", target_roles):
                     continue
-                if not self.is_location_match("Worldwide Remote", target_locations):
+                if not self.is_remote_eligible("Worldwide Remote", True, title, clean_desc, target_locations):
                     continue
 
                 ext_id = f"nd_{link.strip('/').split('/')[-1]}"

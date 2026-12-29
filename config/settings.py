@@ -1,12 +1,13 @@
 import os
 import json
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 from pydantic_settings import BaseSettings
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+
 
 class Settings(BaseSettings):
     BASE_DIR: Path = BASE_DIR
@@ -14,11 +15,11 @@ class Settings(BaseSettings):
     APPLICATIONS_DIR: Path = BASE_DIR / "applications"
     DB_PATH: Path = BASE_DIR / "data" / "job_hunter.db"
 
-    # AI Brain (Zero-cost Free Tiers)
+    # AI Brain (Zero-cost Free Tiers with multi-model self-healing cascade)
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
-    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
     # Candidate details
     CANDIDATE_NAME: str = os.getenv("CANDIDATE_NAME", "Ebad Ali")
@@ -30,15 +31,22 @@ class Settings(BaseSettings):
     CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/")
 
     # Matching & Search Preferences
-    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "65"))
-    TARGET_ROLES_RAW: str = os.getenv("TARGET_ROLES", "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Web Developer, Software Engineer")
-    TARGET_LOCATIONS_RAW: str = os.getenv("TARGET_LOCATIONS", "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC")
+    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "60"))
+    ALLOW_SENIOR_ROLES: bool = os.getenv("ALLOW_SENIOR_ROLES", "false").lower() in ("true", "1", "yes")
+    TARGET_ROLES_RAW: str = os.getenv(
+        "TARGET_ROLES",
+        "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
+    )
+    TARGET_LOCATIONS_RAW: str = os.getenv(
+        "TARGET_LOCATIONS",
+        "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC, EMEA, Visa Sponsorship, Relocation"
+    )
     MIN_SALARY_USD: int = int(os.getenv("MIN_SALARY_USD", "0"))
 
-    # Strict Freshness & Autonomous Auto-Pilot
-    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "24"))
+    # Tiered Freshness (<24h prioritized first, up to MAX_JOB_AGE_HOURS fallback) & Auto-Pilot
+    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "336"))
     AUTO_PILOT_ENABLED: bool = os.getenv("AUTO_PILOT_ENABLED", "true").lower() in ("true", "1", "yes")
-    AUTO_PILOT_INTERVAL_MINUTES: int = int(os.getenv("AUTO_PILOT_INTERVAL_MINUTES", "2"))
+    AUTO_PILOT_INTERVAL_MINUTES: int = int(os.getenv("AUTO_PILOT_INTERVAL_MINUTES", "60"))
     CONTINUOUS_HUNT_MODE: bool = os.getenv("CONTINUOUS_HUNT_MODE", "true").lower() in ("true", "1", "yes")
     CONTINUOUS_COOLDOWN_SECONDS: int = int(os.getenv("CONTINUOUS_COOLDOWN_SECONDS", "120"))
     AUTO_APPLY_ENABLED: bool = os.getenv("AUTO_APPLY_ENABLED", "false").lower() in ("true", "1", "yes")
@@ -46,10 +54,17 @@ class Settings(BaseSettings):
     DAILY_APPLY_TARGET: int = int(os.getenv("DAILY_APPLY_TARGET", "10"))
     DAILY_DIGEST_JOB_COUNT: int = int(os.getenv("DAILY_DIGEST_JOB_COUNT", "10"))
 
-    # Gmail SMTP & IMAP
+    # Gmail SMTP & IMAP + HTTPS Email / Webhook Fallbacks
     GMAIL_USER: str = os.getenv("GMAIL_USER", "")
     GMAIL_APP_PASSWORD: str = os.getenv("GMAIL_APP_PASSWORD", "")
     NOTIFY_EMAIL: str = os.getenv("NOTIFY_EMAIL", "")
+    RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "")
+    RESEND_FROM: str = os.getenv("RESEND_FROM", "Global Job Hunter AI <onboarding@resend.dev>")
+    BREVO_API_KEY: str = os.getenv("BREVO_API_KEY", "")
+    NTFY_TOPIC: str = os.getenv("NTFY_TOPIC", "")
+    DISCORD_WEBHOOK_URL: str = os.getenv("DISCORD_WEBHOOK_URL", "")
+    TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    TELEGRAM_CHAT_ID: str = os.getenv("TELEGRAM_CHAT_ID", "")
     ENABLE_EMAIL_DIGEST: bool = os.getenv("ENABLE_EMAIL_DIGEST", "false").lower() in ("true", "1", "yes")
     ENABLE_RECRUITER_TRACKER: bool = os.getenv("ENABLE_RECRUITER_TRACKER", "false").lower() in ("true", "1", "yes")
     DAILY_DIGEST_TIME: str = os.getenv("DAILY_DIGEST_TIME", "09:00")
@@ -97,6 +112,7 @@ class Settings(BaseSettings):
             except Exception:
                 pass
         return f"{self.CANDIDATE_NAME} - Frontend & CMS Software Engineer"
+
 
 settings = Settings()
 

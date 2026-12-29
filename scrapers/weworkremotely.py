@@ -22,8 +22,8 @@ class WeWorkRemotelyScraper(BaseScraper):
 
         for feed_url in self.FEEDS:
             try:
-                response = requests.get(feed_url, headers=headers, timeout=12)
-                if response.status_code != 200:
+                response = self.safe_get(feed_url, timeout=12)
+                if not response or response.status_code != 200:
                     continue
 
                 root = ET.fromstring(response.content)

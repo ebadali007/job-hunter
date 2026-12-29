@@ -13,8 +13,8 @@ class WorkingNomadsScraper(BaseScraper):
         results: List[Dict[str, Any]] = []
 
         try:
-            response = requests.get(self.endpoint, headers=headers, timeout=14)
-            if response.status_code != 200:
+            response = self.safe_get(self.endpoint, headers={"Accept": "application/json"}, timeout=14)
+            if not response or response.status_code != 200:
                 return results
 
             items = response.json()
@@ -22,23 +22,22 @@ class WorkingNomadsScraper(BaseScraper):
                 return results
 
             for item in items:
-                category = item.get("category_name", "").lower()
+                apply_url = item.get("url", "")
+                pub_date = item.get("pub_date", "")
+                if not apply_url:
+                    continue
+
+                # Freshness filter first
+                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                if not is_fresh:
+                    continue
+
                 title = item.get("title", "").strip()
                 company = item.get("company_name", "Unknown").strip()
                 raw_desc = item.get("description", "")
                 clean_desc = self.clean_html(raw_desc)
                 location = item.get("location", "") or "Worldwide Remote"
-                apply_url = item.get("url", "")
                 tags = item.get("tags", "")
-                pub_date = item.get("pub_date", "")
-
-                if not apply_url:
-                    continue
-
-                # Freshness filter
-                is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
-                if not is_fresh:
-                    continue
 
                 # Role & Pakistan-remote eligibility
                 if not self.is_role_match(title, clean_desc, tags, target_roles):

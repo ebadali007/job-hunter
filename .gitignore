@@ -16,6 +16,11 @@ venv/
 # Database & Generated Files
 data/*.db
 data/*.sqlite
+data/last_run.log
+data/health_status.json
+data/latest_digest.md
+data/self_heal_report.md
+data/alert_issue.md
 applications/*.pdf
 
 # OS & Editor

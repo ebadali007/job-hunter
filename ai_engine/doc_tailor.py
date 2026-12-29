@@ -1,7 +1,12 @@
 import requests
 from typing import Dict, Any, Optional
 from config.settings import settings
-from ai_engine import is_provider_in_cooldown, mark_provider_cooldown, parse_llm_json
+from ai_engine import (
+    get_candidate_models,
+    is_provider_in_cooldown,
+    mark_provider_cooldown,
+    parse_llm_json,
+)
 
 
 class DocumentTailor:
@@ -67,27 +72,33 @@ Respond with valid JSON ONLY:
   "cover_letter": "<3 concise paragraphs addressed to Hiring Team at {company}, highlighting relevant React/Next.js/TypeScript/WordPress experience. Do NOT add Sincerely or signature at the end.>"
 }}
 """
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.gemini_model}:generateContent?key={self.gemini_key}"
-            payload = {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.3, "response_mime_type": "application/json"}
-            }
-            resp = requests.post(url, json=payload, timeout=18)
-            if resp.status_code == 200:
-                data = resp.json()
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = parse_llm_json(text)
-                if parsed:
-                    return parsed
-            else:
-                if resp.status_code == 429:
-                    mark_provider_cooldown("gemini", 65.0)
-                elif resp.status_code in (400, 401, 403, 404):
-                    mark_provider_cooldown("gemini", 300.0)
-                print(f"[DocumentTailor] Gemini HTTP {resp.status_code}: {resp.text[:200]}")
-        except Exception as e:
-            print(f"[DocumentTailor] Gemini tailoring notice: {e}")
+        for model in get_candidate_models("gemini", self.gemini_model):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={self.gemini_key}"
+                payload = {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.3, "response_mime_type": "application/json"}
+                }
+                resp = requests.post(url, json=payload, timeout=18)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    text = data["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = parse_llm_json(text)
+                    if parsed:
+                        return parsed
+                else:
+                    if resp.status_code == 429:
+                        mark_provider_cooldown("gemini", 65.0, model=model)
+                    elif resp.status_code in (500, 502, 503, 504):
+                        mark_provider_cooldown("gemini", 120.0, model=model)
+                    elif resp.status_code in (401, 403):
+                        mark_provider_cooldown("gemini", 600.0)
+                        return None
+                    elif resp.status_code in (400, 404):
+                        mark_provider_cooldown("gemini", 600.0, model=model)
+                    print(f"[DocumentTailor] Gemini ({model}) HTTP {resp.status_code}: {resp.text[:160]}")
+            except Exception as e:
+                print(f"[DocumentTailor] Gemini ({model}) tailoring notice: {e}")
         return None
 
     def _tailor_via_groq(self, job_title: str, company: str, job_desc: str, cv_text: str) -> Optional[Dict[str, Any]]:
@@ -107,28 +118,34 @@ Rules:
 
 Output JSON ONLY with keys "resume_summary", "tailored_bullets" (array of 3 strings), "cover_letter".
 """
-        try:
-            headers = {"Authorization": f"Bearer {self.groq_key}", "Content-Type": "application/json"}
-            payload = {
-                "model": self.groq_model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.3,
-                "response_format": {"type": "json_object"}
-            }
-            resp = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=14)
-            if resp.status_code == 200:
-                data = resp.json()
-                parsed = parse_llm_json(data["choices"][0]["message"]["content"])
-                if parsed:
-                    return parsed
-            else:
-                if resp.status_code == 429:
-                    mark_provider_cooldown("groq", 30.0)
-                elif resp.status_code in (400, 401, 403, 404):
-                    mark_provider_cooldown("groq", 300.0)
-                print(f"[DocumentTailor] Groq HTTP {resp.status_code}: {resp.text[:200]}")
-        except Exception as e:
-            print(f"[DocumentTailor] Groq tailoring notice: {e}")
+        for model in get_candidate_models("groq", self.groq_model):
+            try:
+                headers = {"Authorization": f"Bearer {self.groq_key}", "Content-Type": "application/json"}
+                payload = {
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.3,
+                    "response_format": {"type": "json_object"}
+                }
+                resp = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=14)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    parsed = parse_llm_json(data["choices"][0]["message"]["content"])
+                    if parsed:
+                        return parsed
+                else:
+                    if resp.status_code == 429:
+                        mark_provider_cooldown("groq", 35.0, model=model)
+                    elif resp.status_code in (500, 502, 503, 504):
+                        mark_provider_cooldown("groq", 90.0, model=model)
+                    elif resp.status_code in (401, 403):
+                        mark_provider_cooldown("groq", 600.0)
+                        return None
+                    elif resp.status_code in (400, 404):
+                        mark_provider_cooldown("groq", 600.0, model=model)
+                    print(f"[DocumentTailor] Groq ({model}) HTTP {resp.status_code}: {resp.text[:160]}")
+            except Exception as e:
+                print(f"[DocumentTailor] Groq ({model}) tailoring notice: {e}")
         return None
 
     def _local_tailor(self, job_title: str, company: str, job_desc: str) -> Dict[str, Any]:
