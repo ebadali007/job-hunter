@@ -126,7 +126,7 @@ class TestAIEngineAndPDF(unittest.TestCase):
         mark_provider_cooldown("gemini", 30.0, model="gemini-3.5-flash-lite")
         models = get_candidate_models("gemini", "gemini-3.5-flash-lite")
         self.assertNotIn("gemini-3.5-flash-lite", models)
-        self.assertIn("gemini-2.5-flash-lite", models)
+        self.assertIn("gemini-3.8-flash", models)
 
     def test_matcher_and_tailor_local(self):
         matcher = GeminiJobMatcher()
