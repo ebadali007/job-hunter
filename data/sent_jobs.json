@@ -1859,6 +1859,72 @@
       "url_key": "himalayas.app/companies/g2i-inc/jobs/software-engineer-networks-product-and-enterprise-systems-ai-task-creation",
       "tc_key": "g2i inc||software engineer networks product and enterprise systems ai task creation",
       "ext_key": "himalayas||https://himalayas.app/companies/g2i-inc/jobs/software-engineer-networks-product-and-enterprise-systems-ai-task-creation"
+    },
+    {
+      "title": "Full Stack Software Engineer — AI & Automation",
+      "company": "Utility Profit",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/utility-profit/jobs/full-stack-software-engineer-ai-automation?utm_source=api",
+      "match_score": 80,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "himalayas.app/companies/utility-profit/jobs/full-stack-software-engineer-ai-automation",
+      "tc_key": "utility profit||full stack software engineer ai automation",
+      "ext_key": "himalayas||https://himalayas.app/companies/utility-profit/jobs/full-stack-software-engineer-ai-automation"
+    },
+    {
+      "title": "Frontend Developer",
+      "company": "Yestonite LTD",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/yestonite-ltd/jobs/frontend-developer?utm_source=api",
+      "match_score": 90,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "himalayas.app/companies/yestonite-ltd/jobs/frontend-developer",
+      "tc_key": "yestonite ltd||frontend developer",
+      "ext_key": "himalayas||https://himalayas.app/companies/yestonite-ltd/jobs/frontend-developer"
+    },
+    {
+      "title": "Full-Stack Engineer - Ads Engine",
+      "company": "ElevenLabs",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-ads-engine-267944",
+      "match_score": 85,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-ads-engine-267944",
+      "tc_key": "elevenlabs||full stack engineer ads engine",
+      "ext_key": "arbeitnow||remote-full-stack-engineer-ads-engine-267944"
+    },
+    {
+      "title": "Full-Stack Engineer - Creative Agents",
+      "company": "ElevenLabs",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-creative-agents-126813",
+      "match_score": 85,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "arbeitnow.com/jobs/companies/elevenlabs/remote-full-stack-engineer-creative-agents-126813",
+      "tc_key": "elevenlabs||full stack engineer creative agents",
+      "ext_key": "arbeitnow||remote-full-stack-engineer-creative-agents-126813"
+    },
+    {
+      "title": "Senior WordPress and TYPO3 developer, freelance missions, Dombivli (Mumbai)",
+      "company": "WordPress Employer",
+      "source": "wordpress_jobs",
+      "apply_url": "https://jobs.wordpress.net/job/senior-wordpress-and-typo3-developer-freelance-missions-dombivli-mumbai/",
+      "match_score": 80,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "jobs.wordpress.net/job/senior-wordpress-and-typo3-developer-freelance-missions-dombivli-mumbai",
+      "tc_key": "wordpress employer||senior wordpress and typo3 developer freelance missions dombivli mumbai",
+      "ext_key": "wordpress_jobs||wpj_senior-wordpress-and-typo3-developer-freelance-missions-dombivli-mumbai"
+    },
+    {
+      "title": "Full Stack Software Engineer",
+      "company": "SkyCell AG",
+      "source": "remoteok",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
+      "match_score": 80,
+      "sent_at": "2026-12-30T08:17:09Z",
+      "url_key": "remoteok.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
+      "tc_key": "skycell ag||full stack software engineer",
+      "ext_key": "remoteok||1139530"
     }
   ]
 }
