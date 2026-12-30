@@ -1925,6 +1925,39 @@
       "url_key": "remoteok.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
       "tc_key": "skycell ag||full stack software engineer",
       "ext_key": "remoteok||1139530"
+    },
+    {
+      "title": "Product Engineer",
+      "company": "Stratos",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/stratos/product-engineer-london-156697",
+      "match_score": 80,
+      "sent_at": "2026-12-30T21:59:35Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/stratos/product-engineer-london-156697",
+      "tc_key": "stratos||product engineer",
+      "ext_key": "arbeitnow||product-engineer-london-156697"
+    },
+    {
+      "title": "Software Engineer II, Risk Engineering",
+      "company": "Flex",
+      "source": "jobicy",
+      "apply_url": "https://jobicy.com/jobs/173461-software-engineer-ii-risk-engineering",
+      "match_score": 80,
+      "sent_at": "2026-12-30T21:59:35Z",
+      "url_key": "jobicy.com/jobs/173461-software-engineer-ii-risk-engineering",
+      "tc_key": "flex||software engineer ii risk engineering",
+      "ext_key": "jobicy||173461"
+    },
+    {
+      "title": "Founding Software Engineer",
+      "company": "Neuroscale AI",
+      "source": "remoteok",
+      "apply_url": "https://remoteOK.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578",
+      "match_score": 80,
+      "sent_at": "2026-12-30T21:59:35Z",
+      "url_key": "remoteok.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578",
+      "tc_key": "neuroscale ai||founding software engineer",
+      "ext_key": "remoteok||1139578"
     }
   ]
 }
