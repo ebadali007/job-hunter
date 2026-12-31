@@ -1958,6 +1958,28 @@
       "url_key": "remoteok.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578",
       "tc_key": "neuroscale ai||founding software engineer",
       "ext_key": "remoteok||1139578"
+    },
+    {
+      "title": "Senior Full Stack Engineer - Verve for Advertisers (VFA) (contract)",
+      "company": "Verve Group",
+      "source": "himalayas",
+      "apply_url": "https://himalayas.app/companies/verve-group/jobs/senior-full-stack-engineer-verve-for-advertisers-vfa-contract?utm_source=api",
+      "match_score": 62,
+      "sent_at": "2026-12-31T12:12:39Z",
+      "url_key": "himalayas.app/companies/verve-group/jobs/senior-full-stack-engineer-verve-for-advertisers-vfa-contract",
+      "tc_key": "verve group||senior full stack engineer verve for advertisers vfa contract",
+      "ext_key": "himalayas||https://himalayas.app/companies/verve-group/jobs/senior-full-stack-engineer-verve-for-advertisers-vfa-contract"
+    },
+    {
+      "title": "Senior React Full-stack Developer",
+      "company": "Lemon.io",
+      "source": "weworkremotely",
+      "apply_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "match_score": 68,
+      "sent_at": "2026-12-31T12:12:39Z",
+      "url_key": "weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9",
+      "tc_key": "lemon io||senior react full stack developer",
+      "ext_key": "weworkremotely||https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9"
     }
   ]
 }
