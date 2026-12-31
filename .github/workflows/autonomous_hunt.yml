@@ -47,7 +47,7 @@ jobs:
       ALLOW_SENIOR_ROLES: "false"
       MAX_JOB_AGE_HOURS: 24
       DAILY_DIGEST_JOB_COUNT: 10
-      SKIP_IF_BATCH_RECENT_HOURS: 5
+      SKIP_IF_BATCH_RECENT_HOURS: ${{ github.event_name == 'schedule' && '5' || '0' }}
       AUTO_APPLY_ENABLED: "false"
       ENABLE_EMAIL_DIGEST: "true"
       PYTHONUNBUFFERED: "1"
