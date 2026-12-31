@@ -1980,6 +1980,28 @@
       "url_key": "weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9",
       "tc_key": "lemon io||senior react full stack developer",
       "ext_key": "weworkremotely||https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-9"
+    },
+    {
+      "title": "Software Engineer (f/m/d)",
+      "company": "Manex AI GmbH",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.com/jobs/companies/manex-ai-gmbh/software-engineer-munich-301659",
+      "match_score": 68,
+      "sent_at": "2026-12-31T21:49:49Z",
+      "url_key": "arbeitnow.com/jobs/companies/manex-ai-gmbh/software-engineer-munich-301659",
+      "tc_key": "manex ai gmbh||software engineer f m d",
+      "ext_key": "arbeitnow||software-engineer-munich-301659"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Fleetcraft",
+      "source": "arbeitnow",
+      "apply_url": "https://www.arbeitnow.co.uk/jobs/companies/fleetcraft/software-engineer-london-246747",
+      "match_score": 68,
+      "sent_at": "2026-12-31T21:49:49Z",
+      "url_key": "arbeitnow.co.uk/jobs/companies/fleetcraft/software-engineer-london-246747",
+      "tc_key": "fleetcraft||software engineer",
+      "ext_key": "arbeitnow||software-engineer-london-246747"
     }
   ]
 }
