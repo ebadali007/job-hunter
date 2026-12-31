@@ -17,11 +17,14 @@ from scrapers.berlinstartupjobs import BerlinStartupJobsScraper
 from scrapers.greenhouse_direct import GreenhouseDirectScraper
 from scrapers.ashby_direct import AshbyDirectScraper
 from scrapers.lever_direct import LeverDirectScraper
+from scrapers.workable_direct import WorkableDirectScraper
+from scrapers.mustakbil import MustakbilScraper
 from scrapers.wordpress_jobs import WordPressJobsScraper
 from scrapers.weworkremotely import WeWorkRemotelyScraper
 from scrapers.nodesk import NoDeskScraper
 from scrapers.realworkfromanywhere import RealWorkFromAnywhereScraper
 from scrapers.hn_hiring import HNHiringScraper
+from scrapers.base_scraper import BaseScraper
 from ai_engine.gemini_matcher import GeminiJobMatcher
 from ai_engine.doc_tailor import DocumentTailor
 from generators.pdf_generator import PDFGenerator
@@ -33,11 +36,14 @@ class JobHunterOrchestrator:
     def __init__(self, log_callback: Optional[Callable[[str], None]] = None):
         self.log_callback = log_callback or (lambda msg: print(f"[Hunter] {msg}"))
         self.scrapers = [
+            # Pakistan & Pakistan-Hiring Direct Sources
+            MustakbilScraper(),
+            WorkableDirectScraper(),
             # Direct Company ATS Portals (100% Free, Zero Middleman)
             GreenhouseDirectScraper(),
             AshbyDirectScraper(),
             LeverDirectScraper(),
-            # Free Worldwide Remote & Relocation Boards
+            # Free Worldwide & Pakistan Remote Boards
             HimalayasScraper(),
             ArbeitnowScraper(),
             JobicyScraper(),
@@ -89,7 +95,7 @@ class JobHunterOrchestrator:
             return scraper, scraper.fetch_jobs(target_roles, target_locations)
 
         try:
-            self.log(f"🔎 Scanning {len(self.scrapers)} global ATS & remote sources (<{max_age}h) in parallel...")
+            self.log(f"🔎 Scanning {len(self.scrapers)} Pakistan & Global Remote/ATS sources (<{max_age}h) in parallel...")
             with ThreadPoolExecutor(max_workers=6) as pool:
                 futures = [pool.submit(_run_scraper, sc) for sc in self.scrapers]
                 for fut in as_completed(futures):
@@ -252,16 +258,16 @@ class JobHunterOrchestrator:
                 self.log(f"⏭️ Batch already emailed {since:.1f}h ago (< {skip_hours}h). Backup run skipped.")
                 return {"scraped": 0, "new": 0, "high_matches": 0, "tailored": 0, "emailed": 0, "auto_applied": 0, "duration": 0}
 
-        self.log("🚀 Initializing Daily Curated Job Hunter Pipeline (Zero-Duplicate + Adaptive Fallback)...")
-        self.log(f"🕒 [Freshness Priority] <24h first, fallback window up to {max_age}h")
-        self.log(f"🎯 [Daily Target] Top {daily_limit} NEW matching jobs (Match >= {threshold}%)")
+        self.log("🚀 Initializing Curated Job Hunter Pipeline (Pakistan Remote + Global Pakistan-Eligible, Strict <24h)...")
+        self.log(f"🕒 [Strict Freshness] Only jobs posted < {max_age}h ago are accepted")
+        self.log(f"🎯 [Daily Target] Up to {daily_limit} NEW matching jobs (Match >= {threshold}%)")
         self.log(f"🛡️ [Duplicate Guard] {len(self.sent_history.data.get('jobs', []))} previously sent jobs blocked from repeating")
 
         target_roles = settings.target_roles
         target_locations = settings.target_locations
         master_cv = settings.get_master_cv()
 
-        # Pass 1: Primary scan (<24h prioritized first, expanding up to MAX_JOB_AGE_HOURS)
+        # Primary & strict scan: only jobs posted under max_age (24h) matching user skills & Pakistan eligibility
         candidate_jobs, sources_list, scraper_errors, skipped_old, skipped_dups = self._collect_fresh_candidates(
             max_age=max_age,
             target_roles=target_roles,
@@ -287,47 +293,27 @@ class JobHunterOrchestrator:
             existing_job_ids=selected_job_ids,
         )
 
-        # Pass 2 (Self-Healing Adaptive Fallback): if slow day/holiday left < daily_limit jobs,
-        # expand window up to 336h and allow compatible senior-titled frontend/CMS roles at >= max(52, threshold - 8)
-        if len(qualified_jobs) < daily_limit and not settings.ALLOW_SENIOR_ROLES:
-            fallback_age = max(max_age, 336)
-            fallback_threshold = max(52, threshold - 8)
-            self.log(
-                f"🔄 [Adaptive Fallback] Found {len(qualified_jobs)}/{daily_limit} jobs in primary pass; "
-                f"expanding up to {fallback_age}h with adaptive match threshold ({fallback_threshold}%)..."
+        # Tag Pakistan Remote vs Overseas accepting Pakistan and rank best match + freshest first
+        for job in qualified_jobs:
+            is_pk = BaseScraper.is_pakistan_location(
+                job.get("location", ""), job.get("title", ""), job.get("description", "")
             )
-            fb_candidates, _, fb_errors, _, _ = self._collect_fresh_candidates(
-                max_age=fallback_age,
-                target_roles=target_roles,
-                target_locations=target_locations,
-                allow_senior=True,
-            )
-            scraper_errors.extend(fb_errors)
-            fb_qualified, fb_new = self._evaluate_candidates(
-                candidate_jobs=fb_candidates,
-                master_cv=master_cv,
-                daily_limit=daily_limit - len(qualified_jobs),
-                threshold=fallback_threshold,
-                allow_senior=True,
-                existing_selected_keys=selected_keys,
-                existing_tc_keys=selected_tc_keys,
-                existing_job_ids=selected_job_ids,
-            )
-            qualified_jobs.extend(fb_qualified)
-            new_jobs_count += fb_new
+            job["region_bucket"] = "🇵🇰 Pakistan Remote" if is_pk else "🌍 Global (Accepts Pakistan)"
 
-        # Rank qualified jobs: freshest tier first (<24h, 24-72h, 72-168h, 168h+), then highest match score
         def _rank_key(job: Dict[str, Any]):
             age = float(job.get("age_hours", 999.0))
-            return (self._age_tier(age), -int(job.get("match_score", 0)), age)
+            is_pk = 0 if BaseScraper.is_pakistan_location(
+                job.get("location", ""), job.get("title", ""), job.get("description", "")
+            ) else 1
+            return (-int(job.get("match_score", 0)), is_pk, age)
 
         qualified_jobs.sort(key=_rank_key)
         selected_jobs = qualified_jobs[:daily_limit]
 
-        under_24h_count = sum(1 for j in selected_jobs if float(j.get("age_hours", 999.0)) < 24.0)
+        pk_count = sum(1 for j in selected_jobs if "Pakistan Remote" in (j.get("region_bucket") or ""))
         self.log(
-            f"🏆 Selected {len(selected_jobs)} top matching jobs (out of {len(qualified_jobs)} qualified: "
-            f"{under_24h_count} posted <24h, {len(selected_jobs) - under_24h_count} from adaptive fallback) "
+            f"🏆 Selected {len(selected_jobs)} strict <{max_age}h matching jobs "
+            f"({pk_count} Pakistan Remote, {len(selected_jobs) - pk_count} Overseas accepting Pakistan) "
             f"for today's tailored CV & Cover Letter email pack."
         )
 

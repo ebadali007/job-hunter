@@ -89,7 +89,7 @@ class GeminiJobMatcher:
             "compiler engineer", "kernel", "solidity", "web3 smart contract", "sap ", "abap",
             "appian", "guidewire", "salesforce", "mainframe", "cobol", "servicenow", "golang",
             "outsystems", "ios engineer", "android engineer", "swift", "kotlin", "flutter",
-            "react native", "mechanical"
+            "react native", "mechanical", "angular", "django", "ruby on rails", "typo3", "odoo", "drupal", "magento"
         ]
         for it in incompatible_tech:
             if it in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "react ", "next.js", "wordpress")):
@@ -110,21 +110,24 @@ class GeminiJobMatcher:
             "flight control", "plc", "scada", "hardware", "robotics", "scientific programmer",
             "enablement partner", "business partner", "people partner", "developer advocate",
             "devrel", "operations research", "flight dynamics", "functional safety",
-            "research engineer", "ai trainer", "ai training", "data annotation"
+            "research engineer", "ai trainer", "ai training", "data annotation",
+            "quality engineer", "observability", "ai model training", "network automation"
         ]
         for nd in non_dev:
             if nd in t_lower and not any(fe in t_lower for fe in ("frontend", "front-end", "full stack", "fullstack", "full-stack", "wordpress", "react")):
                 return f"Role mismatch: {job_title} does not align with Frontend/CMS Developer CV."
 
-        # 4. Strict Domestic Residency / Tax Locks / German Fluency
+        # 4. Strict Domestic Residency / Tax Locks / German Fluency / Non-Pakistan Cities
         strict_loc_patterns = [
             "must reside in canada", "canada only", "canadian citizens only",
             "must reside in the us", "us citizens only", "green card", "us only", "usa only",
             "united states only", "must be located in the us", "authorized to work in the us",
+            "us region", "u.s. region", "us hours only", "us timezone only",
             "must be located in the uk", "uk tax resident only", "right to work in the uk", "uk only",
             "latam only", "must be based in latin america", "north america only",
             "must be physically located in germany", "eu only", "europe only", "eu work permit",
-            "no international applicants",
+            "based in europe", "eu resident", "eea resident",
+            "no international applicants", "excluding pakistan", "not hiring in pakistan",
             "fließend deutsch", "deutschkenntnisse", "fluent german", "fluent in german",
             "c1 german", "b2 german"
         ]
@@ -300,7 +303,7 @@ Output JSON ONLY:
             score = min(score, 40)
 
         # Step 3: Penalties for unaligned backend/infra/mobile stacks
-        penalty_tech = ["c++", "golang", "rust", "c#", ".net", "solidity", "kubernetes", "terraform", "java ", "spring boot", "ruby on rails", "django", "ios ", "android ", "flutter", "react native"]
+        penalty_tech = ["c++", "golang", "rust", "c#", ".net", "solidity", "kubernetes", "terraform", "java ", "spring boot", "ruby on rails", "django", "angular", "typo3", "odoo", "ios ", "android ", "flutter", "react native"]
         missing_skills = []
         for p_tech in penalty_tech:
             if p_tech in t_lower:

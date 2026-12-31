@@ -41,10 +41,11 @@ jobs:
       CANDIDATE_LINKEDIN: "https://linkedin.com/in/ebaad-zai-57024b230"
       CANDIDATE_GITHUB: "https://github.com/ebadali007"
       CANDIDATE_PORTFOLIO: "https://ebad-ali-portfolio.surge.sh/"
-      TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
-      TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC, EMEA, Visa Sponsorship, Relocation"
-      MATCH_THRESHOLD: 60
-      MAX_JOB_AGE_HOURS: 336
+      TARGET_ROLES: "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, JavaScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, MERN Stack Developer, Full Stack Developer, UI Developer, Web Developer, Software Engineer"
+      TARGET_LOCATIONS: "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, Karachi, Lahore, Islamabad, Visa Sponsorship, Relocation"
+      MATCH_THRESHOLD: 65
+      ALLOW_SENIOR_ROLES: "false"
+      MAX_JOB_AGE_HOURS: 24
       DAILY_DIGEST_JOB_COUNT: 10
       SKIP_IF_BATCH_RECENT_HOURS: 5
       AUTO_APPLY_ENABLED: "false"
@@ -126,7 +127,7 @@ jobs:
             if ! git diff --staged --quiet; then
               git commit -m "chore: update sent_jobs.json zero-duplicate history [skip ci]"
               git pull --rebase origin main || true
-              git push origin HEAD:main
+              git push origin HEAD:main || (sleep 3 && git pull --rebase origin main && git push origin HEAD:main)
             fi
           fi
 

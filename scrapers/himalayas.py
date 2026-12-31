@@ -41,6 +41,15 @@ class HimalayasScraper(BaseScraper):
                         break
                 return out
 
+            def _search_pk(page: int) -> List[Dict[str, Any]]:
+                resp = self.safe_get(
+                    f"{self.search_endpoint}?country=PK&page={page}",
+                    headers=headers,
+                    timeout=10,
+                    retries=1,
+                )
+                return resp.json().get("jobs", []) if resp and resp.status_code == 200 else []
+
             def _search_general(query: str) -> List[Dict[str, Any]]:
                 resp = self.safe_get(
                     f"{self.search_endpoint}?q={quote(query)}&page=1",
@@ -51,9 +60,11 @@ class HimalayasScraper(BaseScraper):
                 return resp.json().get("jobs", []) if resp and resp.status_code == 200 else []
 
             with ThreadPoolExecutor(max_workers=6) as pool:
+                for batch in pool.map(_search_pk, (1, 2, 3)):
+                    jobs.extend(batch)
                 for batch in pool.map(_search_query, queries):
                     jobs.extend(batch)
-                for batch in pool.map(_search_general, ("frontend", "react", "wordpress", "typescript")):
+                for batch in pool.map(_search_general, ("frontend", "react", "wordpress", "typescript", "Pakistan")):
                     jobs.extend(batch)
 
             # 2. General newest feed pagination (top 100 newest, stops early once older than MAX_JOB_AGE_HOURS)
@@ -87,7 +98,7 @@ class HimalayasScraper(BaseScraper):
                 loc_restrictions = item.get("locationRestrictions") or []
                 if loc_restrictions:
                     lr_lower = " ".join(str(x).lower() for x in loc_restrictions)
-                    if not any(g in lr_lower for g in ("worldwide", "global", "anywhere", "international", "pakistan", "asia", "apac", "emea")):
+                    if not any(g in lr_lower for g in ("worldwide", "global", "anywhere", "international", "all countries", "pakistan", "south asia")):
                         continue
                 location = ", ".join(loc_restrictions) if loc_restrictions else "Worldwide Remote"
 

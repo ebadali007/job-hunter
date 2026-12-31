@@ -57,6 +57,15 @@ class GreenhouseDirectScraper(BaseScraper):
         ("typeform", "Typeform"),
         ("calendly", "Calendly"),
         ("descript", "Descript"),
+        # Pakistan-hiring & global distributed tech teams
+        ("gomotive", "Motive"),
+        ("careem", "Careem"),
+        ("vectara", "Vectara"),
+        ("karat", "Karat"),
+        ("turing", "Turing"),
+        ("mattermost", "Mattermost"),
+        ("bitwarden", "Bitwarden"),
+        ("tailscale", "Tailscale"),
     ]
 
     def __init__(self):

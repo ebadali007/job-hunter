@@ -42,9 +42,21 @@ class WeWorkRemotelyScraper(BaseScraper):
                     pub_date = pub_elem.text if pub_elem is not None else ""
                     ext_id = guid_elem.text if guid_elem is not None else apply_url
 
+                    region_elem = item.find("region")
+                    country_elem = item.find("country")
+                    skills_elem = item.find("skills")
+                    region_txt = (region_elem.text or "").strip() if region_elem is not None else ""
+                    country_txt = (country_elem.text or "").strip() if country_elem is not None else ""
+                    skills_txt = (skills_elem.text or "").strip() if skills_elem is not None else "full-stack, frontend, remote"
+
                     if not apply_url or apply_url in seen_urls:
                         continue
                     seen_urls.add(apply_url)
+
+                    # Check freshness first
+                    is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
+                    if not is_fresh:
+                        continue
 
                     # WWR title format is typically "Company Name: Job Title"
                     company = "Unknown"
@@ -55,14 +67,12 @@ class WeWorkRemotelyScraper(BaseScraper):
                         title = parts[1].strip()
 
                     clean_desc = self.clean_html(raw_desc)
-                    location = "Worldwide Remote"
+                    loc_parts = [p for p in (country_txt, region_txt) if p]
+                    location = ", ".join(loc_parts) if loc_parts else "Worldwide Remote"
+                    if "anywhere" in location.lower() and "worldwide" not in location.lower():
+                        location = "Worldwide Remote"
 
-                    # Filter by 24h freshness
-                    is_fresh, age_hours = self.is_posted_under_24h(pub_date, max_hours=settings.MAX_JOB_AGE_HOURS)
-                    if not is_fresh:
-                        continue
-
-                    if not self.is_role_match(title, clean_desc, "", target_roles):
+                    if not self.is_role_match(title, clean_desc, skills_txt, target_roles):
                         continue
                     if not self.is_remote_eligible(location, True, title, clean_desc, target_locations):
                         continue
@@ -77,7 +87,7 @@ class WeWorkRemotelyScraper(BaseScraper):
                         "salary": "Competitive / Disclosed in JD",
                         "apply_url": apply_url,
                         "description": clean_desc,
-                        "tags": "full-stack, frontend, remote",
+                        "tags": skills_txt,
                         "posted_at": pub_date,
                         "age_hours": age_hours
                     })

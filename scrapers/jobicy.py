@@ -6,19 +6,21 @@ from config.settings import settings
 class JobicyScraper(BaseScraper):
     def __init__(self):
         super().__init__(name="jobicy")
-        self.endpoint = "https://jobicy.com/api/v2/remote-jobs"
+        self.endpoint = "https://jobicy.com/api/jobs"
 
     def fetch_jobs(self, target_roles: List[str], target_locations: List[str]) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
         seen_ids = set()
 
         param_sets = [
-            {"count": 50, "tag": "dev"},
             {"count": 50, "tag": "react"},
             {"count": 50, "tag": "frontend"},
             {"count": 50, "tag": "wordpress"},
             {"count": 50, "tag": "javascript"},
-            {"count": 50},
+            {"count": 50, "tag": "typescript"},
+            {"count": 50, "industry": "dev"},
+            {"count": 50, "geo": "pakistan"},
+            {"count": 50, "geo": "anywhere"},
         ]
 
         for params in param_sets:

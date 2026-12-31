@@ -74,29 +74,33 @@ class BaseScraper(ABC):
         tags: str,
         target_roles: List[str],
         allow_senior: bool = False,
-        min_cv_hits: int = 1,
+        min_cv_hits: int = 2,
     ) -> bool:
-        """Check if job matches target frontend/CMS/web engineering roles and excludes mismatches."""
+        """Check if job matches Ebad Ali's Frontend/React/Next/TS/WordPress/CMS skills and excludes mismatches."""
         if not target_roles:
             return True
 
         title_lower = title.lower()
+        has_primary_fe_stack = any(
+            k in title_lower
+            for k in ("frontend", "front-end", "front end", "react", "next.js", "nextjs", "wordpress", "woocommerce")
+        )
 
-        # Strict exclusion of non-developer, non-web, unpaid, student, translation, and executive roles
+        # Strict exclusion of non-developer, non-web, unpaid, student, translation, backend-only, and executive roles
         EXCLUDED_SUBSTRINGS = [
             "sales", "account executive", "legal", "counsel", "recruiter", "talent acquisition",
             "marketing", "data entry", "office assistant", "copywriter", "content creator",
             "customer support", "customer service", "receptionist", "financial analyst", "accountant",
             "business development", "bdr", "sdr", "sales manager", "commercial lead", "purchasing", "pricing",
-            "warehouse", "driver", "nurse", "therapist", "cashier", "clerk",
+            "warehouse", "driver", "nurse", "therapist", "cashier", "clerk", "tutor", "teacher", "narrator",
             "designer", "product manager", "program manager", "project manager", "solutions architect",
-            "product owner", "scrum master", "quality assurance", "qa engineer", "test engineer",
+            "product owner", "scrum master", "quality assurance", "quality engineer", "qa engineer", "test engineer",
             "translator", "translation", "localization", "proofread", "werkstudent", "working student",
             "ehrenamt", "volunteer", "praktikum", "ausbildung", "unpaid", "outsystems", "founding engineer",
             "data analyst", "data engineer", "data scientist", "devops", "site reliability",
             "platform engineer", "infrastructure engineer", "solutions engineer", "support engineer",
-            "it support", "systems administrator", "network engineer", "security engineer",
-            "software engineer in test", "sdet", "machine learning", "applied ai", "ml engineer",
+            "it support", "systems administrator", "network engineer", "security engineer", "cybersecurity",
+            "software engineer in test", "sdet", "machine learning", "applied ai", "ml engineer", "ai model training",
             "backend developer", "backend engineer", "back-end developer", "back-end engineer",
             "embedded", "firmware", "robotics", "hardware", "electrical", "mechanical", "civil engineer",
             "entwickler", "berater", "mitarbeiter", "kundenbetreuung", "schwerpunkt",
@@ -104,23 +108,30 @@ class BaseScraper(ABC):
             "principal", "staff ", "architect", "tech lead", "team lead", "lead engineer", "lead developer",
             "internship", "graduate", "enablement partner", "business partner", "people partner",
             "developer advocate", "devrel", "operations research", "flight dynamics", "functional safety",
-            "research engineer", "ai trainer", "ai training", "data annotation", "security observability",
-            "gpu programming", "sap ", "abap", "salesforce"
+            "research engineer", "ai trainer", "ai training", "data annotation", "observability",
+            "gpu programming", "sap ", "abap", "salesforce", "dynamics 365", "odoo", "typo3", "drupal", "magento",
+            "angular", "django", "ruby on rails", "spring boot"
         ]
         if any(bad in title_lower for bad in EXCLUDED_SUBSTRINGS):
-            return False
+            # Only spare Django/Angular/Odoo if title explicitly highlights React/Next.js/WordPress frontend
+            if not (has_primary_fe_stack and any(s in title_lower for s in ("angular", "django"))):
+                return False
 
         # Word-boundary exclusions (prevent false positives like "internal" or "cloud" or "seniority")
         allow_sr = allow_senior or getattr(settings, "ALLOW_SENIOR_ROLES", False)
         senior_pat = "" if allow_sr else "|senior|sr\\.?"
         EXCLUDED_REGEX = re.compile(
-            rf"\b(intern|lead|l3|l4|iii|iv|qa|sre|vp|c\+\+|c#|rust|golang|solidity|sap|abap|salesforce|ios|android|flutter|react native|mobile{senior_pat})\b",
+            rf"\b(intern|lead|l3|l4|l5|iii|iv|qa|sre|vp|c\+\+|c#|\.net|rust|golang|solidity|sap|abap|salesforce|ios|android|flutter|react native|mobile|python|java|ruby|rails{senior_pat})\b",
             re.IGNORECASE,
         )
         if EXCLUDED_REGEX.search(title_lower):
-            return False
+            if not has_primary_fe_stack:
+                return False
+            # Even with primary stack in title, block senior/intern/mobile/lead unless allow_sr
+            if re.search(rf"\b(intern|lead|l3|l4|l5|iii|iv|vp|react native|ios|android|flutter|mobile{senior_pat})\b", title_lower):
+                return False
 
-        # Ensure title reflects software, web, frontend, or CMS engineering (word-boundary to avoid "engineering partner" etc.)
+        # Ensure title reflects software, web, frontend, or CMS engineering
         TECH_TITLE_REGEX = re.compile(
             r"\b(engineer|developer|programmer|frontend|front-end|front end|web|software|react|next\.js|nextjs|wordpress|woocommerce|fullstack|full-stack|full stack|typescript|javascript|coder|cms|php)\b",
             re.IGNORECASE,
@@ -130,6 +141,10 @@ class BaseScraper(ABC):
 
         combined = f"{title} {tags} {description[:4000]}".lower()
         combined_norm = combined.replace("-", " ").replace("_", " ")
+
+        # Reject senior-heavy YOE requirements (6+ / 7+ / 8+ / 10+ years) when Junior-to-Mid is targeted
+        if not allow_sr and re.search(r"\b(?:6|7|8|9|10)\+?\s*(?:years|yrs)\b", combined_norm):
+            return False
 
         for role in target_roles:
             role_lower = role.lower()
@@ -144,29 +159,39 @@ class BaseScraper(ABC):
                     matched = True
 
             if matched:
-                # If title is generic ("Software Engineer" / "Full Stack"), verify CV frontend/CMS skills are present
-                explicit_fe_title = any(
-                    k in title_lower
-                    for k in ("frontend", "front-end", "front end", "react", "next.js", "nextjs", "wordpress", "woocommerce", "cms", "typescript", "web developer", "web engineer")
+                # Require concrete CV frontend/CMS tech signals (never rely on generic "web" or "rest" alone)
+                cv_hits = sum(
+                    1
+                    for k in ("react", "next.js", "nextjs", "typescript", "javascript", "wordpress", "woocommerce", "tailwind", "php", "html5", "css3", "html", "css", "redux", "zustand", "headless cms", "gutenberg", "elementor", "frontend", "front end")
+                    if k in combined_norm
                 )
-                if not explicit_fe_title:
-                    cv_hits = sum(
-                        1
-                        for k in ("react", "next.js", "nextjs", "typescript", "javascript", "wordpress", "woocommerce", "tailwind", "php", "html", "css", "frontend", "front-end", "cms", "web", "rest")
-                        if k in combined_norm
-                    )
-                    if cv_hits < min_cv_hits:
-                        return False
+                required_hits = 1 if has_primary_fe_stack else min_cv_hits
+                if cv_hits < required_hits:
+                    return False
                 return True
 
         return False
 
+    @staticmethod
+    def is_pakistan_location(location: str, title: str = "", description: str = "") -> bool:
+        """True if job explicitly targets Pakistan or Pakistani cities."""
+        loc_title = f"{location} {title}".lower()
+        pk_markers = ("pakistan", "karachi", "lahore", "islamabad", "rawalpindi", "faisalabad", "multan", "peshawar", "sialkot")
+        if any(m in loc_title for m in pk_markers):
+            return True
+        desc_head = (description or "")[:1500].lower()
+        if any(p in desc_head for p in ("remote from pakistan", "based in pakistan", "anywhere in pakistan", "open to pakistan", "hiring in pakistan", "candidates in pakistan", "residents of pakistan")):
+            return True
+        return False
+
     def is_location_match(self, location: str, target_locations: List[str]) -> bool:
-        """Check if location aligns with target regions or remote status."""
+        """Check if location explicitly supports Worldwide/Global/Remote-Anywhere or Pakistan."""
         if not target_locations:
             return True
         loc_lower = (location or "remote").lower()
-        if any(w in loc_lower for w in ("remote", "anywhere", "worldwide", "global", "international", "apac", "emea")):
+        if any(w in loc_lower for w in ("worldwide", "anywhere", "global", "international", "all countries", "pakistan", "karachi", "lahore", "islamabad")):
+            return True
+        if loc_lower in ("remote", "100% remote", "fully remote", "remote work", "work from home", "telecommute"):
             return True
         for target in target_locations:
             if target.lower() in loc_lower:
@@ -182,10 +207,10 @@ class BaseScraper(ABC):
         target_locations: Optional[List[str]] = None
     ) -> bool:
         """
-        Eligibility gate for a Pakistan-based candidate:
-        - Accepts truly remote roles open to Worldwide / Global / International / Pakistan / APAC / EMEA-overlap.
-        - Also accepts international roles explicitly offering Visa Sponsorship or Relocation.
-        - Rejects domestic tax/residency locks (US-only, Canada-only, EU-only, UK-only, LATAM-only) and fluent-German locks.
+        Strict eligibility gate for a Pakistan-based candidate:
+        1. Inside Pakistan: MUST explicitly be Remote / WFH / Anywhere in Pakistan (rejects Pakistan on-site only).
+        2. Outside Pakistan: MUST accept Pakistani employees (Worldwide / Anywhere / Global / explicitly includes Pakistan / Visa Sponsorship / Relocation).
+           Rejects country-locked or regional-resident-locked roles (US, US region, UK, Europe, EU, EMEA-only, India/Mumbai, LATAM, etc.).
         """
         loc_lower = (location or "").lower()
         title_lower = (title or "").lower()
@@ -196,28 +221,47 @@ class BaseScraper(ABC):
             k in combined
             for k in ("visa sponsorship", "relocation", "sponsor visa", "work visa", "relocate")
         )
+        is_pk = self.is_pakistan_location(location, title, description)
 
-        # 1. Must be remote OR explicitly offer visa sponsorship / relocation
-        if not is_remote and not has_visa_reloc and not any(
-            w in loc_lower for w in ("worldwide", "anywhere", "global", "pakistan", "remote")
-        ):
+        # Explicitly reject negative Pakistan statements
+        if any(neg in desc_lower for neg in ("excluding pakistan", "not hiring in pakistan", "not open to pakistan", "except pakistan")):
             return False
 
-        # 2. If location explicitly names a restricted non-Pakistan country/region/city without global/worldwide/pakistan/apac/relocation, reject
-        global_markers = ("worldwide", "anywhere", "global", "international", "pakistan", "all countries", "apac", "asia")
+        # For Pakistan jobs: reject strictly on-site roles unless remote/WFH/telecommute or visa sponsorship
+        explicit_onsite = any(o in f"{loc_lower} {title_lower} {desc_lower[:600]}" for o in ("on-site", "onsite", "in-house", "in-office", "office-based"))
+        explicit_remote_signal = is_remote or any(
+            r in combined for r in ("remote", "work from home", "wfh", "telecommute", "anywhere in pakistan", "worldwide", "anywhere")
+        )
+        if is_pk:
+            if not explicit_remote_signal:
+                return False
+            if explicit_onsite and "remote" not in loc_lower and "remote" not in title_lower and "anywhere in pakistan" not in combined:
+                return False
+            return True
+
+        # For Overseas (Non-Pakistan) jobs: MUST be remote or offer visa sponsorship / relocation
+        if not explicit_remote_signal and not has_visa_reloc:
+            return False
+
+        # Check explicit global markers ("emea" and bare "asia" are NOT assumed open to Pakistan!)
+        global_markers = ("worldwide", "anywhere in the world", "anywhere", "global", "all countries", "pakistan", "south asia", "work from anywhere")
         has_global_marker = any(g in loc_lower for g in global_markers)
 
+        # Reject US/UK/EU/EMEA/India/LATAM/APAC country/region-locked jobs unless global/Pakistan/visa marker overrides
         restricted_geos = [
-            "us only", "u.s. only", "usa only", "united states", "u.s.", "usa", "remote - us", "remote (us)",
-            "us remote", "us-remote", "us based", "us-based", "north america", "americas",
+            "us only", "u.s. only", "usa only", "united states", "us region", "u.s. region", "u.s.", "usa",
+            "remote - us", "remote (us)", "us remote", "us-remote", "us based", "us-based",
+            "north america", "americas", "emea", "eea",
             "canada", "united kingdom", "uk only", "u.k.", "england", "london", "manchester",
             "eu only", "europe", "european union", "germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt",
             "france", "paris", "spain", "madrid", "barcelona", "italy", "netherlands", "amsterdam",
             "poland", "warsaw", "portugal", "lisbon", "ireland", "dublin", "sweden", "norway", "denmark",
             "finland", "switzerland", "zurich", "austria", "vienna", "belgium", "czech", "romania",
             "latam", "latin america", "brazil", "mexico", "argentina", "colombia", "chile",
-            "australia", "sydney", "melbourne", "new zealand", "singapore", "india", "bengaluru", "bangalore", "gurugram",
-            "philippines", "japan", "tokyo", "south korea", "seoul",
+            "australia", "sydney", "melbourne", "new zealand", "singapore", "india", "bengaluru", "bangalore",
+            "gurugram", "mumbai", "dombivli", "delhi", "noida", "pune", "hyderabad", "chennai", "kolkata", "ahmedabad",
+            "philippines", "japan", "tokyo", "south korea", "seoul", "vietnam", "indonesia", "malaysia", "thailand",
+            "dubai", "uae", "saudi", "riyadh", "israel", "tel aviv",
             "california", "san francisco", "new york", "nyc", "texas", "austin", "seattle", "chicago", "boston", "toronto", "vancouver"
         ]
         loc_title = f"{loc_lower} {title_lower}"
@@ -229,17 +273,18 @@ class BaseScraper(ABC):
                 elif geo in loc_title:
                     return False
 
-        # 3. Reject explicit domestic residency / work-auth / timezone locks in description
+        # Reject domestic residency, work-auth, or strict foreign timezone locks in description
         hard_residency_locks = [
-            "must reside in", "must be located in", "must be based in", "only open to residents",
+            "must reside in", "must be located in", "must be based in", "based in europe", "based in the uk",
+            "based in the us", "based in india", "eu resident", "eea resident", "only open to residents",
             "residents of the united states", "us citizens only", "us citizen", "green card",
-            "security clearance", "us work authorization", "authorized to work in the us",
-            "authorized to work in the united states", "eligible to work in the us",
-            "canadian citizens only", "authorized to work in canada",
-            "right to work in the uk", "uk tax resident", "eligible to work in the uk",
-            "eu work permit", "valid work permit for", "authorized to work in the eu",
+            "security clearance", "us work authorization", "authorized to work in", "eligible to work in the us",
+            "work permit for", "work permit required", "canadian citizens only", "uk tax resident",
+            "right to work in the uk", "eligible to work in the uk", "eu work permit",
             "no international applicants", "latam only", "us & canada only", "us and canada only",
-            "north america only", "us timezone only", "americas only", "w-2 only", "w2 only", "itar "
+            "north america only", "us timezone only", "us hours only", "americas only", "europe only",
+            "european timezone", "cet timezone only", "w-2 only", "w2 only", "itar ",
+            "citizens or permanent residents"
         ]
         global_override = any(
             g in desc_lower for g in ("pakistan", "worldwide remote", "hire globally", "anywhere in the world", "international contractor")
@@ -247,20 +292,19 @@ class BaseScraper(ABC):
         if not global_override and not has_visa_reloc:
             if any(lock in desc_lower for lock in hard_residency_locks):
                 return False
-            # For non-remote/relocation roles, "no visa sponsorship" is a hard blocker;
-            # for 100% remote contractor roles, companies often clarify they don't sponsor work visas.
             if not is_remote and any(
                 vp in desc_lower for vp in ("no visa sponsorship", "unable to sponsor", "cannot sponsor", "will not sponsor", "not offering sponsorship", "sponsorship is not available")
             ):
                 return False
 
-        # 4. Reject roles requiring fluent German or other non-English local languages
-        german_reqs = [
+        # Reject roles requiring fluent non-English local languages (German, French, Spanish, Dutch, etc.)
+        non_english_reqs = [
             "fließend deutsch", "sehr gute deutschkenntnisse", "gute deutschkenntnisse",
             "deutschkenntnisse", "verhandlungssicheres deutsch", "fluent german",
-            "fluent in german", "german language required", "c1 german", "b2 german"
+            "fluent in german", "german language required", "c1 german", "b2 german",
+            "fluent in french", "fluent french", "fluent in spanish", "fluent spanish"
         ]
-        if any(g in combined for g in german_reqs):
+        if any(g in combined for g in non_english_reqs):
             return False
 
         if target_locations and not has_visa_reloc:

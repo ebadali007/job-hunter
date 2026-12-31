@@ -24,9 +24,9 @@ def print_banner():
 ========================================================================
   • Candidate:     {settings.CANDIDATE_NAME}
   • Target Roles:  {', '.join(settings.target_roles[:3])}
-  • Modalities:    Worldwide Remote + APAC/EMEA + Visa/Relocation
+  • Modalities:    Pakistan Remote + Global Overseas (Accepts Pakistan) | Strict <24h
   • AI Brain:      Google Gemini Multi-Model Cascade / Groq Free API
-  • Job Feeds:     Greenhouse, Ashby, Lever, Himalayas, Arbeitnow, Jobicy, RemoteOK, WordPress, NoDesk, RWFA, WorkingNomads, WWR, BerlinStartup, Remotive, HN
+  • Job Feeds:     Mustakbil PK, Workable, Greenhouse, Ashby, Lever, Himalayas PK/Global, Arbeitnow, Jobicy, RemoteOK, WordPress, NoDesk, RWFA, WorkingNomads, WWR, BerlinStartup, Remotive, HN
   • Dashboard:     http://{settings.HOST}:{settings.PORT}
 ========================================================================
 """

@@ -333,7 +333,8 @@ class EmailDigestSender:
             comp = str(job.get("company", "")).replace("|", "/")
             loc = str(job.get("location", "Remote")).replace("|", "/")
             url = str(job.get("apply_url", "#"))
-            lines.append(f"| {idx:02d} | {int(job.get('match_score', 0))}% | {age_s} | {title} | {comp} | {loc} | [Apply Link]({url}) |")
+            bucket = str(job.get("region_bucket") or ("🇵🇰 Pakistan Remote" if "pakistan" in loc.lower() else "🌍 Global (Accepts Pakistan)"))
+            lines.append(f"| {idx:02d} | {int(job.get('match_score', 0))}% | {age_s} | {title} | {comp} | {bucket} ({loc}) | [Apply Link]({url}) |")
 
         lines.append("")
         for idx, job in enumerate(top_jobs, start=1):
@@ -485,6 +486,7 @@ class EmailDigestSender:
             apply_url = html.escape(str(job.get("apply_url", "#")))
             age_hours = job.get("age_hours")
             age_badge = f"🕒 Posted {age_hours}h ago" if age_hours is not None else "🕒 Fresh"
+            bucket = html.escape(str(job.get("region_bucket") or ("🇵🇰 Pakistan Remote" if "pakistan" in str(job.get("location", "")).lower() else "🌍 Global (Accepts Pakistan)")))
 
             cv_name = html.escape(os.path.basename(job["tailored_cv_path"])) if job.get("tailored_cv_path") else "Not generated"
             cl_name = html.escape(os.path.basename(job["tailored_cl_path"])) if job.get("tailored_cl_path") else "Not generated"
@@ -506,7 +508,7 @@ class EmailDigestSender:
                     <tr>
                         <td style="vertical-align:top;">
                             <span style="display:inline-block; background:#0f172a; color:#38bdf8; font-weight:700; font-size:12px; padding:3px 9px; border-radius:4px; margin-bottom:6px;">
-                                JOB #{num_label} • {source} • {age_badge}
+                                JOB #{num_label} • {bucket} • {source} • {age_badge}
                             </span>
                             <h3 style="margin:4px 0 0 0; font-size:18px; color:#f8fafc;">{title}</h3>
                             <p style="margin:4px 0 0 0; color:#38bdf8; font-weight:600; font-size:14px;">{company} • <span style="color:#94a3b8; font-weight:normal;">{location}</span></p>
@@ -552,7 +554,7 @@ class EmailDigestSender:
             <div style="max-width:740px; margin:0 auto;">
                 <div style="text-align:center; padding-bottom:20px; border-bottom:1px solid #334155; margin-bottom:22px;">
                     <h1 style="color:#38bdf8; margin:0 0 8px 0; font-size:24px;">🎯 Daily Fresh Jobs Pack ({len(jobs)} New Jobs)</h1>
-                    <p style="color:#94a3b8; margin:0; font-size:14px;">{today_str} • Freshness Priority (&lt;24h First) • Zero Duplicates • Separate Tailored CV &amp; Cover Letter Attached</p>
+                    <p style="color:#94a3b8; margin:0; font-size:14px;">{today_str} • Strict &lt;24h Fresh • Pakistan Remote + Accepts Pakistan Global • Zero Duplicates</p>
                 </div>
 
                 <div style="margin-bottom:24px;">

@@ -15,8 +15,11 @@ from email_engine.smtp_digest import EmailDigestSender
 from generators.pdf_generator import PDFGenerator
 from scrapers.base_scraper import BaseScraper
 from scrapers.hn_hiring import HNHiringScraper
+from scrapers.mustakbil import MustakbilScraper
 from scrapers.orchestrator import JobHunterOrchestrator
 from scrapers.realworkfromanywhere import RealWorkFromAnywhereScraper
+from scrapers.weworkremotely import WeWorkRemotelyScraper
+from scrapers.workable_direct import WorkableDirectScraper
 from scripts import self_heal
 
 
@@ -41,16 +44,39 @@ class TestFiltersAndFreshness(unittest.TestCase):
 
     def test_role_match_primary_and_senior_fallback(self):
         roles = settings.target_roles
-        desc = "We build modern apps using React, Next.js, TypeScript, Tailwind CSS, and REST APIs."
+        desc = "We build modern apps using React, Next.js, TypeScript, Tailwind CSS, and WordPress."
         self.assertTrue(self.s.is_role_match("Frontend Engineer", desc, "", roles, allow_senior=False))
         self.assertTrue(self.s.is_role_match("WordPress Developer", "Custom WordPress & PHP themes", "", roles))
         self.assertFalse(self.s.is_role_match("Senior Frontend Engineer", desc, "", roles, allow_senior=False))
         self.assertTrue(self.s.is_role_match("Senior Frontend Engineer", desc, "", roles, allow_senior=True))
+        self.assertFalse(self.s.is_role_match("Full-Stack Developer (Angular/Django)", "Angular and Django REST", "", roles, allow_senior=True))
+        self.assertFalse(self.s.is_role_match("Software Engineer", "Building Python REST microservices and Kubernetes", "", roles))
+        self.assertFalse(self.s.is_role_match("Frontend Engineer", desc + " Requires 7+ years of experience.", "", roles))
         self.assertFalse(self.s.is_role_match("Staff Security Engineer", desc, "", roles, allow_senior=True))
         self.assertFalse(self.s.is_role_match("AI Trainer - Coding", desc, "", roles, allow_senior=True))
 
     def test_remote_eligibility_pakistan_and_relocation(self):
         locs = settings.target_locations
+        # Pakistan Remote must PASS
+        self.assertTrue(
+            self.s.is_remote_eligible(
+                "Pakistan (Remote)",
+                True,
+                "React Developer",
+                "Remote role anywhere in Pakistan.",
+                locs,
+            )
+        )
+        # Pakistan purely on-site must FAIL when remote is required
+        self.assertFalse(
+            self.s.is_remote_eligible(
+                "Lahore, Pakistan",
+                False,
+                "Frontend Engineer",
+                "Full-time on-site role at our Lahore office.",
+                locs,
+            )
+        )
         # Worldwide remote even with "no visa sponsorship" clarification must PASS
         self.assertTrue(
             self.s.is_remote_eligible(
@@ -71,26 +97,19 @@ class TestFiltersAndFreshness(unittest.TestCase):
                 locs,
             )
         )
-        # US-only domestic lock must FAIL
-        self.assertFalse(
-            self.s.is_remote_eligible(
-                "Remote - US",
-                True,
-                "Frontend Engineer",
-                "Must reside in the United States.",
-                locs,
+        # Regional/country locks (US region, EMEA-only, Mumbai, Excluding Pakistan) must FAIL
+        for title, loc, desc in [
+            ("Frontend Engineer", "Remote - US", "Must reside in the United States."),
+            ("Monitoring and observability - US region - Software Engineer", "Remote", "Full time US role."),
+            ("Frontend Engineer", "EMEA", "Remote within EMEA."),
+            ("WordPress Developer, Dombivli (Mumbai)", "Remote", "Freelance missions in Mumbai."),
+            ("React Developer", "Worldwide Remote", "Hiring globally excluding Pakistan."),
+            ("Frontend Engineer", "Worldwide Remote", "Sehr gute Deutschkenntnisse (C1 German) required."),
+        ]:
+            self.assertFalse(
+                self.s.is_remote_eligible(loc, True, title, desc, locs),
+                f"Expected rejection for {title} ({loc})",
             )
-        )
-        # Fluent German lock must FAIL
-        self.assertFalse(
-            self.s.is_remote_eligible(
-                "Worldwide Remote",
-                True,
-                "Frontend Engineer",
-                "Sehr gute Deutschkenntnisse (C1 German) required.",
-                locs,
-            )
-        )
 
 
 class TestSentHistory(unittest.TestCase):
@@ -224,6 +243,126 @@ class TestScrapersMocked(unittest.TestCase):
             jobs = sc.fetch_jobs(settings.target_roles, settings.target_locations)
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0]["company"], "CoolStartup")
+
+    def test_weworkremotely_region_xml_filtering(self):
+        now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
+        rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+        <rss><channel>
+          <item>
+            <title>GlobalCo: Frontend Engineer</title>
+            <region>Anywhere in the World</region>
+            <skills>React, TypeScript, Next.js</skills>
+            <link>https://weworkremotely.com/remote-jobs/globalco-fe</link>
+            <guid>wwr-1</guid>
+            <pubDate>{now_rfc}</pubDate>
+            <description>React, TypeScript, Tailwind CSS web app developer.</description>
+          </item>
+          <item>
+            <title>USCo: Frontend Engineer</title>
+            <region>USA Only</region>
+            <skills>React, TypeScript</skills>
+            <link>https://weworkremotely.com/remote-jobs/usco-fe</link>
+            <guid>wwr-2</guid>
+            <pubDate>{now_rfc}</pubDate>
+            <description>React, TypeScript frontend role.</description>
+          </item>
+        </channel></rss>""".encode("utf-8")
+        sc = WeWorkRemotelyScraper()
+        mock_resp = MagicMock(status_code=200, content=rss_xml)
+        with patch.object(sc, "safe_get", side_effect=[mock_resp, None, None, None]):
+            jobs = sc.fetch_jobs(settings.target_roles, settings.target_locations)
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["company"], "GlobalCo")
+
+    def test_mustakbil_mocked_pakistan_remote(self):
+        now_iso = (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
+        list_html = """
+        <html><body>
+          <div class="job-card">
+            <a href="/jobs/job/101">React Frontend Developer</a> | TechPK | Anywhere in Pakistan | Remote | Posted | 3 hours ago
+          </div>
+          <div class="job-card">
+            <a href="/jobs/job/102">WordPress Developer</a> | OnsitePK | Karachi, Pakistan | On-site | Posted | 2 hours ago
+          </div>
+          <div class="job-card">
+            <a href="/jobs/job/103">Next.js Developer</a> | OldPK | Anywhere in Pakistan | Remote | Posted | 5 days ago
+          </div>
+        </body></html>
+        """
+        detail_html = f"""
+        <html><head><script type="application/ld+json">
+        {{
+          "@type": "JobPosting",
+          "title": "React Frontend Developer",
+          "datePosted": "{now_iso}",
+          "jobLocationType": "TELECOMMUTE",
+          "hiringOrganization": {{"name": "TechPK"}},
+          "description": "Remote role in Pakistan building React, Next.js, TypeScript, Tailwind CSS apps."
+        }}
+        </script></head><body></body></html>
+        """
+        sc = MustakbilScraper()
+        list_resp = MagicMock(status_code=200, text=list_html)
+        det_resp = MagicMock(status_code=200, text=detail_html)
+        empty_resp = MagicMock(status_code=200, text="<html></html>")
+        with patch.object(sc, "safe_get", side_effect=[list_resp, det_resp, empty_resp, empty_resp]):
+            jobs = sc.fetch_jobs(settings.target_roles, settings.target_locations)
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["location"], "Pakistan (Remote)")
+        self.assertEqual(jobs[0]["company"], "TechPK")
+
+    def test_workable_direct_mocked_pakistan_and_overseas(self):
+        today_iso = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        old_iso = (datetime.now(timezone.utc) - timedelta(hours=40)).strftime("%Y-%m-%d")
+        widget_payload = {
+            "jobs": [
+                {
+                    "title": "WordPress Developer",
+                    "shortcode": "PKWP01",
+                    "country": "Pakistan",
+                    "city": "",
+                    "telecommuting": True,
+                    "published_on": today_iso,
+                    "url": "https://apply.workable.com/j/PKWP01",
+                    "application_url": "https://apply.workable.com/j/PKWP01/apply",
+                    "department": "Engineering",
+                },
+                {
+                    "title": "WordPress Developer",
+                    "shortcode": "OLD02",
+                    "country": "Pakistan",
+                    "city": "",
+                    "telecommuting": True,
+                    "published_on": old_iso,
+                    "url": "https://apply.workable.com/j/OLD02",
+                },
+                {
+                    "title": "Accountant",
+                    "shortcode": "MXACC03",
+                    "country": "Mexico",
+                    "city": "",
+                    "telecommuting": True,
+                    "published_on": today_iso,
+                    "url": "https://apply.workable.com/j/MXACC03",
+                },
+            ]
+        }
+        det_payload = {
+            "published": today_iso,
+            "remote": True,
+            "workplace": "remote",
+            "description": "<p>Build WordPress, WooCommerce, PHP, React, Tailwind sites remotely from Pakistan.</p>",
+            "requirements": "",
+        }
+        sc = WorkableDirectScraper()
+        sc.BOARDS = [("pavago", "Pavago")]
+        w_resp = MagicMock(status_code=200, json=lambda: widget_payload)
+        d_resp = MagicMock(status_code=200, json=lambda: det_payload)
+        with patch.object(sc, "safe_get", side_effect=[w_resp, d_resp]):
+            jobs = sc.fetch_jobs(settings.target_roles, settings.target_locations)
+        self.assertEqual(len(jobs), 1)
+        self.assertIn("Pakistan", jobs[0]["location"])
+        self.assertEqual(jobs[0]["company"], "Pavago")
 
 
 class TestSelfHealer(unittest.TestCase):

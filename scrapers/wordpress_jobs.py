@@ -37,9 +37,15 @@ class WordPressJobsScraper(BaseScraper):
                 if not is_fresh:
                     continue
 
+                combined_wp = f"{title} {clean_desc}".lower()
+                explicit_onsite = any(w in combined_wp for w in ("on-site", "onsite", "in-office", "local only", "relocate to"))
+                explicit_remote = any(w in combined_wp for w in ("remote", "anywhere", "worldwide", "telecommute", "work from home"))
+                is_remote = explicit_remote and not explicit_onsite
+                location = "Pakistan (Remote)" if "pakistan" in combined_wp else ("Worldwide Remote" if is_remote else "Location Specified in JD")
+
                 if not self.is_role_match(title, clean_desc, "wordpress, php, frontend, web", target_roles):
                     continue
-                if not self.is_remote_eligible("Worldwide Remote", True, title, clean_desc, target_locations):
+                if not self.is_remote_eligible(location, is_remote, title, clean_desc, target_locations):
                     continue
 
                 ext_id = f"wpj_{apply_url.strip('/').split('/')[-1]}"
@@ -48,8 +54,8 @@ class WordPressJobsScraper(BaseScraper):
                     "external_id": ext_id,
                     "title": title,
                     "company": "WordPress Employer",
-                    "location": "Worldwide Remote",
-                    "is_remote": True,
+                    "location": location,
+                    "is_remote": is_remote,
                     "salary": "Disclosed in JD",
                     "apply_url": apply_url,
                     "description": clean_desc or title,

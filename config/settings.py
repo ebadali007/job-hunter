@@ -31,20 +31,20 @@ class Settings(BaseSettings):
     CANDIDATE_PORTFOLIO: str = os.getenv("CANDIDATE_PORTFOLIO", "https://ebad-ali-portfolio.surge.sh/")
 
     # Matching & Search Preferences
-    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "60"))
+    MATCH_THRESHOLD: int = int(os.getenv("MATCH_THRESHOLD", "65"))
     ALLOW_SENIOR_ROLES: bool = os.getenv("ALLOW_SENIOR_ROLES", "false").lower() in ("true", "1", "yes")
     TARGET_ROLES_RAW: str = os.getenv(
         "TARGET_ROLES",
-        "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, Web Developer, Software Engineer"
+        "Frontend Engineer, React Developer, Next.js Developer, TypeScript Developer, JavaScript Developer, WordPress Developer, CMS Engineer, Headless CMS Developer, MERN Stack Developer, Full Stack Developer, UI Developer, Web Developer, Software Engineer"
     )
     TARGET_LOCATIONS_RAW: str = os.getenv(
         "TARGET_LOCATIONS",
-        "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, APAC, EMEA, Visa Sponsorship, Relocation"
+        "Worldwide Remote, Remote, Anywhere, Global, International, Pakistan, Karachi, Lahore, Islamabad, Visa Sponsorship, Relocation"
     )
     MIN_SALARY_USD: int = int(os.getenv("MIN_SALARY_USD", "0"))
 
-    # Tiered Freshness (<24h prioritized first, up to MAX_JOB_AGE_HOURS fallback) & Auto-Pilot
-    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "336"))
+    # Strict <24h Freshness & Auto-Pilot
+    MAX_JOB_AGE_HOURS: int = int(os.getenv("MAX_JOB_AGE_HOURS", "24"))
     AUTO_PILOT_ENABLED: bool = os.getenv("AUTO_PILOT_ENABLED", "true").lower() in ("true", "1", "yes")
     AUTO_PILOT_INTERVAL_MINUTES: int = int(os.getenv("AUTO_PILOT_INTERVAL_MINUTES", "60"))
     CONTINUOUS_HUNT_MODE: bool = os.getenv("CONTINUOUS_HUNT_MODE", "true").lower() in ("true", "1", "yes")

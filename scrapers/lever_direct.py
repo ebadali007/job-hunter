@@ -17,6 +17,8 @@ class LeverDirectScraper(BaseScraper):
         ("swile", "Swile"),
         ("blablacar", "BlaBlaCar"),
         ("binance", "Binance"),
+        ("kinsta", "Kinsta"),
+        ("toptal", "Toptal"),
     ]
 
     def __init__(self):

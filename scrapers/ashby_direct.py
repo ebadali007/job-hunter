@@ -46,6 +46,8 @@ class AshbyDirectScraper(BaseScraper):
         ("workos", "WorkOS"),
         ("knock", "Knock"),
         ("vapi", "Vapi"),
+        ("qlub", "Qlub"),
+        ("triggerdev", "Trigger.dev"),
     ]
 
     def __init__(self):
