@@ -2002,6 +2002,17 @@
       "url_key": "arbeitnow.co.uk/jobs/companies/fleetcraft/software-engineer-london-246747",
       "tc_key": "fleetcraft||software engineer",
       "ext_key": "arbeitnow||software-engineer-london-246747"
+    },
+    {
+      "title": "All-stack Engineer",
+      "company": "Chess.com",
+      "source": "realworkfromanywhere",
+      "apply_url": "https://www.realworkfromanywhere.com/jobs/all-stack-engineer-chess-com-9864",
+      "match_score": 68,
+      "sent_at": "2027-01-01T12:34:48Z",
+      "url_key": "realworkfromanywhere.com/jobs/all-stack-engineer-chess-com-9864",
+      "tc_key": "chess com||all stack engineer",
+      "ext_key": "realworkfromanywhere||rwfa_all-stack-engineer-chess-com-9864"
     }
   ]
 }
